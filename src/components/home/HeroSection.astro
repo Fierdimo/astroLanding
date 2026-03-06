@@ -1,0 +1,93 @@
+---
+/**
+ * HeroSlider — Full-viewport hero section with rotating background images.
+ * Video or image assets must be placed in public/hero/
+ *
+ * This component uses Framer Motion (client:load) for slide transitions
+ * and GSAP for the scroll-hint parallax.
+ */
+import HeroSliderIsland from './HeroSliderIsland';
+import SearchWidget from '@/components/search/SearchWidget';
+import { loadMessages } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+
+export interface Props {
+  locale: Locale;
+  /** Override hero images (default: /hero/slide-{1..4}.jpg) */
+  slides?: { src: string; alt: string }[];
+}
+
+const { locale, slides } = Astro.props;
+const t = await loadMessages(locale);
+const hero = t.hero as Record<string, string>;
+const search = t.search as Record<string, unknown>;
+const common = t.common as Record<string, string>;
+
+const searchLabels = {
+  title: (search.title as string) ?? '',
+  checkin: (search.placeholder as Record<string, string>).checkin,
+  checkout: (search.placeholder as Record<string, string>).checkout,
+  adults: (search.placeholder as Record<string, string>).adults,
+  search: common.search,
+  errorCheckout: (search.errors as Record<string, string>).checkoutBeforeCheckin,
+  errorCheckin: (search.errors as Record<string, string>).checkinPast,
+  errorNoAdults: (search.errors as Record<string, string>).noAdults,
+};
+
+const defaultSlides = [
+  { src: '/hero/slide-1.jpg', alt: 'Swadeshi Hotels — Sardegna' },
+  { src: '/hero/slide-2.jpg', alt: 'Swadeshi Hotels — Lago di Garda' },
+  { src: '/hero/slide-3.jpg', alt: 'Swadeshi Hotels — Rimini' },
+  { src: '/hero/slide-4.jpg', alt: 'SPA Relaksasi — Wellness' },
+];
+---
+
+<section class="relative h-screen-svh min-h-[600px] overflow-hidden" aria-label="Hero">
+  <!-- Slide backgrounds (React island) -->
+  <HeroSliderIsland
+    client:load
+    slides={slides ?? defaultSlides}
+  />
+
+  <!-- Gradient overlay -->
+  <div class="gradient-hero-full pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center sm:px-6">
+    <!-- Eyebrow -->
+    <p
+      class="mb-4 text-xs font-medium uppercase tracking-[0.35em] text-brand-accent"
+      data-scroll-reveal
+    >
+      Swadeshi Club Hotels
+    </p>
+
+    <!-- Main heading -->
+    <h1
+      class="font-display text-fluid-4xl font-light leading-tight text-brand-white sm:text-fluid-5xl"
+      data-scroll-reveal
+      data-scroll-delay="0.1"
+    >
+      L&apos;Anima del Territorio<br />
+      <em class="font-light not-italic text-brand-accent">il Cuore dell&apos;Ospitalità</em>
+    </h1>
+
+    <!-- Search widget -->
+    <div class="mt-10 w-full max-w-2xl" data-scroll-reveal data-scroll-delay="0.2">
+      <SearchWidget
+        client:load
+        {locale}
+        variant="hero"
+        labels={searchLabels}
+      />
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
+      <span class="block text-[10px] uppercase tracking-[0.3em] text-brand-white/40 mb-2">
+        {hero.scrollHint}
+      </span>
+      <div class="mx-auto h-8 w-px bg-gradient-to-b from-brand-white/40 to-transparent animate-bounce" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,161 @@
+{
+  "common": {
+    "bookNow": "Book now",
+    "discoverMore": "Discover more",
+    "discoverRooms": "Discover rooms",
+    "backToHotels": "All hotels",
+    "from": "from",
+    "perNight": "per night",
+    "nights": "nights",
+    "adults": "adults",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "search": "Search availability",
+    "loading": "Loading...",
+    "close": "Close",
+    "viewAll": "View all"
+  },
+  "nav": {
+    "home": "Home",
+    "hotels": "Destinations",
+    "wellness": "Wellness",
+    "events": "Events",
+    "offers": "Offers",
+    "careers": "Careers"
+  },
+  "hero": {
+    "scrollHint": "Scroll"
+  },
+  "home": {
+    "welcomeTitle": "WELCOME TO THE SWADESHI WORLD",
+    "brandTagline": "The Soul of the Territory, the Heart of Hospitality",
+    "brandBody": "Nine unique properties, one philosophy: placing the guest, the territory, and authentic experiences at the centre.",
+    "proposalsTitle": "OUR PROPOSALS",
+    "roomsTitle": "Rooms for every way of travelling",
+    "offersTitle": "Featured offers",
+    "instagramTitle": "Follow us on Instagram",
+    "instagramHandle": "@swadeshi_hotels",
+    "hotelsTitle": "Our Destinations"
+  },
+  "search": {
+    "title": "Find your accommodation",
+    "placeholder": {
+      "checkin": "Check-in",
+      "checkout": "Check-out",
+      "adults": "Guests"
+    },
+    "errors": {
+      "checkoutBeforeCheckin": "Check-out must be after check-in",
+      "checkinPast": "Check-in date cannot be in the past",
+      "noAdults": "Please select at least 1 guest"
+    }
+  },
+  "hotels": {
+    "pageTitle": "Our Hotels",
+    "pageDescription": "Discover the 9 properties of the Swadeshi Group across Italy",
+    "features": {
+      "spa": "Relaksasi SPA",
+      "pool": "Swimming pool",
+      "sea": "Sea view",
+      "mountain": "Mountain view",
+      "congress": "Congress centre",
+      "restaurant": "Restaurant"
+    }
+  },
+  "offers": {
+    "pageTitle": "Offers & Packages",
+    "pageDescription": "The best offers from Swadeshi Hotels properties",
+    "minStay": "{nights} nights minimum",
+    "validUntil": "Valid until {date}",
+    "noOffers": "No offers available at this time"
+  },
+  "wellness": {
+    "pageTitle": "Wellness & Relaksasi SPA",
+    "pageDescription": "Eastern philosophy and Mediterranean hospitality at Swadeshi Hotels Relaksasi SPAs",
+    "philosophy": "Entering a Relaksasi SPA means choosing to stop. It is not just entertainment — it is a return home to oneself.",
+    "featuresTitle": "An experience for the senses",
+    "features": {
+      "hydro": "Hydromassage pools",
+      "sauna": "Sauna and steam bath",
+      "shower": "Emotional showers",
+      "tisane": "Herbal tea lounge",
+      "treatment": "Body treatments",
+      "gym": "Fitness centre"
+    }
+  },
+  "events": {
+    "pageTitle": "Congresses & Events",
+    "pageDescription": "Meeting rooms, conferences and corporate events at Swadeshi Hotels",
+    "rooms": "Available rooms",
+    "capacity": "Capacity",
+    "contactTitle": "Plan your event",
+    "contactCta": "Request information"
+  },
+  "careers": {
+    "pageTitle": "Work With Us",
+    "pageDescription": "Join the Swadeshi Hotels team",
+    "intro": "At Swadeshi Hotels, hospitality is made of people, smiles, and attention to detail. We are looking for professionals who share this passion.",
+    "apply": "Apply",
+    "departments": {
+      "management": "Management",
+      "sales": "Sales, Marketing & Booking",
+      "frontoffice": "Reception & Guest Services",
+      "kitchen": "Kitchen Brigade",
+      "restaurant": "Restaurant & Bar Staff",
+      "housekeeping": "Housekeeping & Maintenance"
+    }
+  },
+  "footer": {
+    "tagline": "The Soul of the Territory, the Heart of Hospitality",
+    "newsletter": {
+      "title": "Stay updated",
+      "placeholder": "Your email",
+      "cta": "Subscribe",
+      "success": "Successfully subscribed!",
+      "successMsg": "Thank you! You are now subscribed to our newsletter.",
+      "errorMsg": "Something went wrong. Please try again."
+    },
+    "links": {
+      "title": "Quick links"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "legal": {
+      "privacy": "Privacy Policy",
+      "ethics": "Code of Ethics",
+      "corporate": "Corporate Data"
+    },
+    "copyright": "© {year} Swadeshi S.p.A. — All rights reserved",
+    "fundNotice": "Project co-funded by the Campania Regional Growth Fund"
+  },
+  "whatsapp": {
+    "message": "Hello! I would like information about your hotels."
+  },
+  "metadata": {
+    "home": {
+      "title": "Swadeshi Hotels — The Soul of the Territory, the Heart of Hospitality",
+      "description": "Italian hotel group with 9 properties across Sardinia, Rimini, Verona and the Dolomites. Relaksasi SPA, events and unique experiences."
+    },
+    "hotels": {
+      "title": "Our Hotels | Swadeshi Hotels",
+      "description": "Discover the 9 Swadeshi Group destinations: from the Sardinian coast to the Dolomites, from Lake Garda to the Adriatic."
+    },
+    "offers": {
+      "title": "Offers & Packages | Swadeshi Hotels",
+      "description": "The best offers from Swadeshi Hotels. Book direct and save."
+    },
+    "wellness": {
+      "title": "Relaksasi SPA | Wellness | Swadeshi Hotels",
+      "description": "Eastern philosophy meets Mediterranean hospitality. Discover Relaksasi SPAs at 6 Swadeshi Group properties."
+    },
+    "events": {
+      "title": "Congresses & Events | Swadeshi Hotels",
+      "description": "Congress rooms and corporate event spaces at Swadeshi Hotels properties."
+    },
+    "careers": {
+      "title": "Work With Us | Swadeshi Hotels",
+      "description": "Join the Swadeshi Hotels team. Open positions across all properties."
+    }
+  }
+}

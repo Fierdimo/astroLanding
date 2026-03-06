@@ -1,0 +1,162 @@
+---
+import { LOCALES, LOCALE_LABELS, getLocalePath, getHomeUrl, getAlternateUrl, type Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+import NewsletterForm from '@/components/layout/NewsletterForm';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = await loadMessages(locale);
+const footer = t.footer as Record<string, unknown>;
+const nav    = t.nav    as Record<string, string>;
+
+const footerLinks = [
+  { label: nav.hotels,   href: getLocalePath('hotels', locale)   },
+  { label: nav.wellness, href: getLocalePath('wellness', locale)  },
+  { label: nav.events,   href: getLocalePath('events', locale)    },
+  { label: nav.offers,   href: getLocalePath('offers', locale)    },
+  { label: nav.careers,  href: getLocalePath('careers', locale)   },
+];
+
+const currentYear = new Date().getFullYear();
+const currentPath = Astro.url.pathname;
+const alternateUrls = Object.fromEntries(
+  LOCALES.map((loc) => [loc, getAlternateUrl(currentPath, locale, loc)])
+) as Record<string, string>;
+const legalSection = footer.legal as Record<string, string>;
+const newsletterSection = footer.newsletter as Record<string, string>;
+const linksSection = footer.links as Record<string, string>;
+const contactSection = footer.contact as Record<string, string>;
+---
+
+<footer class="bg-brand-deep text-brand-white/80">
+  <!-- Top strip -->
+  <div class="border-b border-brand-white/10">
+    <div class="container mx-auto grid grid-cols-1 gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+
+      <!-- Brand column -->
+      <div class="flex flex-col gap-6">
+        <a href={getHomeUrl(locale)} aria-label="Swadeshi Hotels">
+          <img src="/logo-light.svg" alt="Swadeshi Hotels" width="140" height="36" class="h-9 w-auto" />
+        </a>
+        <p class="text-sm leading-relaxed text-brand-white/60 font-display italic">
+          {String(footer.tagline)}
+        </p>
+        <!-- Social icons -->
+        <div class="flex gap-4">
+          <a href="https://www.instagram.com/swadeshi_hotels/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-brand-white/50 hover:text-brand-accent transition-colors">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/SwadeshiHotels" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-brand-white/50 hover:text-brand-accent transition-colors">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          {linksSection.title}
+        </h3>
+        <ul class="space-y-2">
+          {footerLinks.map(({ label, href }) => (
+            <li>
+              <a href={href} class="text-sm text-brand-white/60 transition-colors hover:text-brand-white">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          {contactSection.title}
+        </h3>
+        <address class="not-italic space-y-2 text-sm text-brand-white/60">
+          <p>Swadeshi S.p.A.</p>
+          <p>Via S. Maria di Costantinopoli, 104<br />80138 Napoli (NA)</p>
+          <p>
+            <a href="tel:+390815442579" class="hover:text-brand-white transition-colors">+39 081 544 25 79</a>
+          </p>
+          <p>
+            <a href="mailto:info@swadeshi.it" class="hover:text-brand-white transition-colors">info@swadeshi.it</a>
+          </p>
+        </address>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          {newsletterSection.title}
+        </h3>
+        <NewsletterForm
+          client:visible
+          placeholder={newsletterSection.placeholder}
+          cta={newsletterSection.cta}
+          successMsg={newsletterSection.successMsg ?? '¡Gracias! Te has suscrito.'}
+          errorMsg={newsletterSection.errorMsg ?? 'Error. Por favor, inténtalo de nuevo.'}
+        />
+
+        <!-- Language switcher -->
+        <div class="mt-6">
+          <ul class="flex flex-wrap gap-2">
+            {LOCALES.map((loc) => (
+              <li>
+                <a
+                  href={alternateUrls[loc]}
+                  class:list={[
+                    'text-xs uppercase tracking-widest transition-colors',
+                    loc === locale
+                      ? 'text-brand-accent font-semibold'
+                      : 'text-brand-white/40 hover:text-brand-white',
+                  ]}
+                >
+                  {LOCALE_LABELS[loc]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="container mx-auto flex flex-col items-center justify-between gap-3 px-4 py-6 text-center sm:flex-row sm:px-6 lg:px-8">
+    <p class="text-xs text-brand-white/40">
+      {String(footer.copyright).replace('{year}', String(currentYear))}
+    </p>
+    <ul class="flex items-center gap-4">
+      <li>
+        <a href="/privacy-policy" class="text-xs text-brand-white/40 hover:text-brand-white transition-colors">
+          {legalSection.privacy}
+        </a>
+      </li>
+      <li class="h-3 w-px bg-brand-white/20" aria-hidden="true"></li>
+      <li>
+        <a href="/codice-etico" class="text-xs text-brand-white/40 hover:text-brand-white transition-colors">
+          {legalSection.ethics}
+        </a>
+      </li>
+      <li class="h-3 w-px bg-brand-white/20" aria-hidden="true"></li>
+      <li>
+        <a href="/dati-societari" class="text-xs text-brand-white/40 hover:text-brand-white transition-colors">
+          {legalSection.corporate}
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Fund notice -->
+  <div class="border-t border-brand-white/5 py-3 text-center">
+    <p class="text-xs text-brand-white/25">{String(footer.fundNotice)}</p>
+  </div>
+</footer>

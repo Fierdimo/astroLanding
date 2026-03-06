@@ -1,0 +1,104 @@
+---
+import { loadMessages } from '@/i18n/utils';
+import { getLocalePath, type Locale } from '@/i18n/config';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = await loadMessages(locale);
+const home = t.home as Record<string, string>;
+const common = t.common as Record<string, string>;
+---
+
+<section class="py-section bg-brand-white" aria-labelledby="brand-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+
+      <!-- Text column -->
+      <div class="flex flex-col gap-6" data-scroll-reveal>
+        <!-- Decorative rule -->
+        <div class="flex items-center gap-3" aria-hidden="true">
+          <span class="h-px w-8 bg-brand-accent" data-scroll-line></span>
+          <span class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">
+            Swadeshi S.p.A.
+          </span>
+        </div>
+
+        <h2
+          id="brand-heading"
+          class="font-display text-fluid-3xl font-light leading-tight text-brand-deep"
+        >
+          {home.welcomeTitle}
+        </h2>
+
+        <p class="font-display text-lg italic font-light text-brand-accent leading-snug">
+          {home.brandTagline}
+        </p>
+
+        <p class="text-base leading-relaxed text-brand-deep/70">
+          {home.brandBody}
+        </p>
+
+        <a
+          href={getLocalePath('hotels', locale)}
+          class="group inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-brand-primary hover:text-brand-accent transition-colors self-start"
+        >
+          {common.discoverMore}
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Image mosaic -->
+      <div class="grid grid-cols-2 grid-rows-2 gap-3 h-[420px]" data-scroll-reveal data-scroll-delay="0.2">
+        <div class="row-span-2 overflow-hidden rounded-2xl">
+          <img
+            src="/brand/mosaic-1.jpg"
+            alt="Swadeshi Hotels — Cortile interno"
+            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="560"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl">
+          <img
+            src="/brand/mosaic-2.jpg"
+            alt="SPA Relaksasi"
+            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="270"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl">
+          <img
+            src="/brand/mosaic-3.jpg"
+            alt="Ristorazione"
+            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="270"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

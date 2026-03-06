@@ -1,0 +1,104 @@
+---
+import type { Hotel } from '@/types/hotel';
+import type { Locale } from '@/i18n/config';
+import { PATHNAMES } from '@/i18n/config';
+
+export interface Props {
+  hotel: Hotel;
+  locale: Locale;
+  /** Icon labels for features (from messages.hotels.features) */
+  featureLabels: Record<string, string>;
+  bookLabel: string;
+  discoverLabel: string;
+}
+
+const { hotel, locale, featureLabels, bookLabel, discoverLabel } = Astro.props;
+
+const hotelHref = `/${locale}/${PATHNAMES.hotels[locale]}/${hotel.slug}`;
+const bookHref = `https://be.bookingexpert.it/book/simple/step1?layout=${hotel.layoutId}&lang=${locale}`;
+
+// Feature icon map
+const featureIcons: Record<string, string> = {
+  spa: '✦',
+  pool: '◎',
+  sea: '〜',
+  mountain: '▲',
+  congress: '⊞',
+  restaurant: '✿',
+};
+---
+
+<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-brand-white shadow-sm hover:shadow-xl transition-shadow duration-300">
+  <!-- Image -->
+  <a href={hotelHref} class="block overflow-hidden" aria-label={hotel.name} tabindex="-1">
+    <div class="relative aspect-[4/3] overflow-hidden">
+      <img
+        src={hotel.coverImage}
+        alt={hotel.name}
+        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        loading="lazy"
+        decoding="async"
+        width="640"
+        height="480"
+      />
+      <!-- SPA badge -->
+      {hotel.hasRelaksasiSpa && (
+        <span class="absolute top-3 right-3 rounded-full bg-brand-deep/80 backdrop-blur-sm px-3 py-1 text-[10px] font-medium uppercase tracking-widest text-brand-accent">
+          SPA Relaksasi
+        </span>
+      )}
+    </div>
+  </a>
+
+  <!-- Content -->
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <!-- Location -->
+    <p class="text-xs font-medium uppercase tracking-widest text-brand-deep/40">
+      {hotel.location}
+    </p>
+
+    <!-- Name -->
+    <h3 class="font-display text-xl font-light leading-snug text-brand-deep">
+      <a href={hotelHref} class="hover:text-brand-accent transition-colors">
+        {hotel.name}
+      </a>
+    </h3>
+
+    <!-- Tagline -->
+    <p class="text-sm leading-relaxed text-brand-deep/60 line-clamp-2">
+      {hotel.tagline[locale] ?? hotel.tagline.it}
+    </p>
+
+    <!-- Features -->
+    {hotel.features.length > 0 && (
+      <ul class="flex flex-wrap gap-2 mt-auto pt-2" aria-label="Servizi">
+        {hotel.features.map((f) => (
+          <li>
+            <span class="inline-flex items-center gap-1 rounded-full border border-brand-sand px-2.5 py-1 text-[11px] text-brand-deep/60">
+              <span aria-hidden="true">{featureIcons[f] ?? '•'}</span>
+              {featureLabels[f] ?? f}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <!-- CTAs -->
+    <div class="flex items-center gap-3 pt-3 border-t border-brand-sand">
+      <a
+        href={hotelHref}
+        class="text-xs font-medium uppercase tracking-widest text-brand-primary hover:text-brand-accent transition-colors"
+      >
+        {discoverLabel}
+      </a>
+      <a
+        href={bookHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ml-auto inline-flex items-center gap-1 rounded-full bg-brand-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-deep transition-opacity hover:opacity-80"
+      >
+        {bookLabel}
+      </a>
+    </div>
+  </div>
+</article>

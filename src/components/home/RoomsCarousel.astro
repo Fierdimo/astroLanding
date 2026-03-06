@@ -1,0 +1,143 @@
+---
+/**
+ * RoomsCarousel — CSS-only infinite marquee showcasing all 9 Swadeshi hotels.
+ * Two rows scroll in opposite directions for a depth effect.
+ * Hover pauses the animation.
+ * No JavaScript required.
+ */
+import { loadMessages } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+import { hotels } from '@/data/hotels';
+import { getLocalePath } from '@/i18n/config';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = await loadMessages(locale);
+const home = t.home as Record<string, string>;
+
+// Split hotels into two rows for the two marquee tracks
+const row1 = hotels.slice(0, 5);
+const row2 = hotels.slice(4); // slight overlap for visual interest
+---
+
+<section
+  class="py-section overflow-hidden bg-brand-sand"
+  aria-labelledby="marquee-heading"
+  data-scroll-reveal
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center">
+    <span class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent" aria-hidden="true">—</span>
+    <h2
+      id="marquee-heading"
+      class="mt-1 font-display text-fluid-2xl font-light text-brand-deep"
+    >
+      {home.hotelsTitle ?? 'Le Nostre Destinazioni'}
+    </h2>
+  </div>
+
+  <!-- Row 1: scrolls left -->
+  <div class="relative mb-4 flex overflow-hidden" aria-hidden="true">
+    <div class="flex animate-marquee-left gap-4 pause-on-hover">
+      <!-- Real items × 2 for seamless loop -->
+      {[...row1, ...row1].map((hotel) => (
+        <a
+          href={getLocalePath('hotels', locale) + '/' + hotel.slug}
+          class="group flex shrink-0 items-center gap-4 rounded-2xl border border-brand-white bg-brand-white px-6 py-4 shadow-sm transition-shadow hover:shadow-md w-72 sm:w-80"
+          tabindex="-1"
+        >
+          <!-- Cover thumbnail -->
+          <div class="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-brand-sand">
+            <img
+              src={hotel.coverImage}
+              alt=""
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <!-- Text -->
+          <div class="min-w-0">
+            <p class="truncate font-display text-base font-medium text-brand-deep">
+              {hotel.name}
+            </p>
+            <p class="truncate text-xs text-brand-deep/50">
+              {hotel.location}
+            </p>
+          </div>
+          <!-- Accent chevron -->
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto shrink-0 text-brand-accent opacity-0 transition-opacity group-hover:opacity-100"
+            aria-hidden="true"
+          >
+            <path d="M2 6h8M6 2l4 4-4 4" />
+          </svg>
+        </a>
+      ))}
+    </div>
+    <!-- Fade edges -->
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-brand-sand to-transparent z-10" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-brand-sand to-transparent z-10" aria-hidden="true"></div>
+  </div>
+
+  <!-- Row 2: scrolls right -->
+  <div class="relative flex overflow-hidden" aria-hidden="true">
+    <div class="flex animate-marquee-right gap-4 pause-on-hover" style="--marquee-duration: 40s">
+      {[...row2, ...row2].map((hotel) => (
+        <a
+          href={getLocalePath('hotels', locale) + '/' + hotel.slug}
+          class="group flex shrink-0 items-center gap-4 rounded-2xl border border-brand-white bg-brand-white px-6 py-4 shadow-sm transition-shadow hover:shadow-md w-72 sm:w-80"
+          tabindex="-1"
+        >
+          <div class="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-brand-sand">
+            <img
+              src={hotel.coverImage}
+              alt=""
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="min-w-0">
+            <p class="truncate font-display text-base font-medium text-brand-deep">
+              {hotel.name}
+            </p>
+            <p class="truncate text-xs text-brand-deep/50">
+              {hotel.tagline[locale]}
+            </p>
+          </div>
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="ml-auto shrink-0 text-brand-accent opacity-0 transition-opacity group-hover:opacity-100"
+            aria-hidden="true"
+          >
+            <path d="M2 6h8M6 2l4 4-4 4" />
+          </svg>
+        </a>
+      ))}
+    </div>
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-brand-sand to-transparent z-10" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-brand-sand to-transparent z-10" aria-hidden="true"></div>
+  </div>
+</section>

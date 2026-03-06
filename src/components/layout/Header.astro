@@ -1,0 +1,153 @@
+---
+import { LOCALES, LOCALE_LABELS, getLocalePath, getHomeUrl, getAlternateUrl, type Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+import MobileNav from './MobileNav';
+
+export interface Props {
+  locale: Locale;
+  /** Pass true only on pages with a full-viewport dark hero (home). Default: false */
+  transparent?: boolean;
+}
+
+const { locale, transparent = false } = Astro.props;
+const t = await loadMessages(locale);
+const nav = t.nav as Record<string, string>;
+
+const links = [
+  { key: 'hotels',   href: getLocalePath('hotels', locale),   label: nav.hotels   },
+  { key: 'wellness', href: getLocalePath('wellness', locale),  label: nav.wellness },
+  { key: 'events',   href: getLocalePath('events', locale),    label: nav.events   },
+  { key: 'offers',   href: getLocalePath('offers', locale),    label: nav.offers   },
+  { key: 'careers',  href: getLocalePath('careers', locale),   label: nav.careers  },
+];
+
+const homeHref = getHomeUrl(locale);
+const currentPath = Astro.url.pathname;
+const alternateUrls = Object.fromEntries(
+  LOCALES.map((loc) => [loc, getAlternateUrl(currentPath, locale, loc)])
+) as Record<string, string>;
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  data-transparent={transparent}
+>
+  <!-- Frosted glass backdrop (becomes visible on scroll or always on non-home pages) -->
+  <div
+    id="header-bg"
+    class:list={[
+      'absolute inset-0 transition-all duration-300',
+      transparent
+        ? 'bg-brand-deep/0 backdrop-blur-0'
+        : 'bg-brand-deep/90 backdrop-blur-md',
+    ]}
+  ></div>
+
+  <nav class="relative container mx-auto flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <!-- Logo -->
+    <a href={homeHref} class="flex items-center gap-2 shrink-0" aria-label="Swadeshi Hotels — Home">
+      <img src="/logo-light.svg" alt="Swadeshi Hotels" width="160" height="40" class="h-9 w-auto object-contain" />
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden lg:flex items-center gap-6 xl:gap-8" role="list">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class:list={[
+              'text-sm font-medium tracking-wide uppercase transition-colors duration-200',
+              currentPath.startsWith(href)
+                ? 'text-brand-accent'
+                : 'text-brand-white/90 hover:text-brand-accent',
+            ]}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Right cluster: locale switcher + CTA -->
+    <div class="hidden lg:flex items-center gap-4">
+      <!-- Locale switcher -->
+      <div class="relative group">
+        <button
+          type="button"
+          class="flex items-center gap-1 text-xs font-medium text-brand-white/80 hover:text-brand-accent uppercase tracking-widest transition-colors"
+          aria-haspopup="listbox"
+          aria-label="Seleziona lingua"
+        >
+          {locale.toUpperCase()}
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="currentColor" aria-hidden="true">
+            <path d="M0 0l5 6 5-6z" />
+          </svg>
+        </button>
+        <ul
+          role="listbox"
+          class="absolute right-0 top-full mt-2 min-w-[120px] rounded-lg border border-brand-white/10 bg-brand-deep/95 backdrop-blur-sm py-1 shadow-xl opacity-0 pointer-events-none group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition-opacity"
+        >
+          {LOCALES.map((loc) => (
+            <li role="option" aria-selected={loc === locale}>
+              <a
+                href={alternateUrls[loc]}
+                class:list={[
+                  'flex items-center gap-2 px-4 py-2 text-xs tracking-wide uppercase transition-colors',
+                  loc === locale
+                    ? 'text-brand-accent font-semibold'
+                    : 'text-brand-white/70 hover:text-brand-white hover:bg-brand-white/5',
+                ]}
+              >
+                {LOCALE_LABELS[loc]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Book CTA -->
+      <a
+        href={`https://be.bookingexpert.it/book/simple/step1?layout=13833&lang=${locale}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full border border-brand-accent px-5 py-2 text-xs font-semibold uppercase tracking-widest text-brand-accent transition-all duration-200 hover:bg-brand-accent hover:text-brand-deep"
+      >
+        {t.common.bookNow}
+      </a>
+    </div>
+
+    <!-- Mobile: hamburger button -->
+    <MobileNav
+      client:load
+      locale={locale}
+      links={links}
+      locales={LOCALES.map((loc) => ({ locale: loc, label: LOCALE_LABELS[loc], href: alternateUrls[loc] }))}
+      bookLabel={String(t.common.bookNow)}
+      bookHref={`https://be.bookingexpert.it/book/simple/step1?layout=13833&lang=${locale}`}
+    />
+  </nav>
+</header>
+
+<!-- Scroll-triggered header style change -->
+<script>
+  const header = document.getElementById('site-header');
+  const bg = document.getElementById('header-bg');
+  const isTransparent = header?.dataset.transparent === 'true';
+
+  if (isTransparent) {
+    function onScroll() {
+      const scrolled = window.scrollY > 60;
+      if (scrolled) {
+        bg?.classList.add('bg-brand-deep/90', 'backdrop-blur-md');
+        bg?.classList.remove('bg-brand-deep/0', 'backdrop-blur-0');
+      } else {
+        bg?.classList.remove('bg-brand-deep/90', 'backdrop-blur-md');
+        bg?.classList.add('bg-brand-deep/0', 'backdrop-blur-0');
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>

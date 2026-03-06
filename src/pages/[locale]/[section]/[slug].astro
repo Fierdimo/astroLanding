@@ -1,0 +1,162 @@
+---
+/**
+ * [section]/[slug].astro — Individual hotel detail page.
+ *
+ * Generates:
+ *   /it/hotels/swadeshi-cagliari
+ *   /en/hotels/swadeshi-cagliari
+ *   /es/hoteles/swadeshi-cagliari
+ *   … (5 locales × 9 hotels = 45 pages)
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.astro';
+import HotelHero from '@/components/hotels/HotelHero.astro';
+import HotelGallery from '@/components/hotels/HotelGallery';
+import SearchWidget from '@/components/search/SearchWidget';
+import { LOCALES, PATHNAMES, type Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+import { hotels } from '@/data/hotels';
+
+export function getStaticPaths() {
+  const paths: {
+    params: { locale: Locale; section: string; slug: string };
+    props: { locale: Locale; slug: string };
+  }[] = [];
+
+  for (const locale of LOCALES) {
+    for (const hotel of hotels) {
+      paths.push({
+        params: {
+          locale,
+          section: PATHNAMES.hotels[locale],
+          slug: hotel.slug,
+        },
+        props: { locale, slug: hotel.slug },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, slug } = Astro.props as { locale: Locale; slug: string };
+const hotel = hotels.find((h) => h.slug === slug);
+
+if (!hotel) {
+  return Astro.redirect(`/${locale}/${PATHNAMES.hotels[locale]}`, 302);
+}
+
+const t = await loadMessages(locale);
+const search  = t.search  as Record<string, unknown>;
+const common  = t.common  as Record<string, string>;
+
+const wellnessPhilosophy = String((t.wellness as Record<string, unknown>).philosophy ?? '');
+
+const searchLabels = {
+  title: (search.title as string) ?? '',
+  checkin: (search.placeholder as Record<string, string>).checkin,
+  checkout: (search.placeholder as Record<string, string>).checkout,
+  adults: (search.placeholder as Record<string, string>).adults,
+  search: common.search,
+  errorCheckout: (search.errors as Record<string, string>).checkoutBeforeCheckin,
+  errorCheckin: (search.errors as Record<string, string>).checkinPast,
+  errorNoAdults: (search.errors as Record<string, string>).noAdults,
+};
+
+const galleryImages = hotel.gallery.map((src, i) => ({
+  src,
+  alt: `${hotel.name} — foto ${i + 1}`,
+}));
+
+const canonicalPath = `/${locale}/${PATHNAMES.hotels[locale]}/${hotel.slug}`;
+---
+
+<BaseLayout
+  title={hotel.name}
+  description={hotel.description[locale] ?? hotel.description.it ?? ''}
+  {locale}
+  {canonicalPath}
+  ogImage={hotel.coverImage}
+>
+  <Header {locale} />
+
+  <main id="main-content">
+    <!-- Full-width hotel hero (includes back link, name, features, book CTA) -->
+    <HotelHero {hotel} {locale} />
+
+    <!-- Body content -->
+    <div class="py-section container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-16 lg:grid-cols-3">
+
+      <!-- Main description column -->
+      <div class="lg:col-span-2 flex flex-col gap-10">
+
+        <!-- Description -->
+        <section aria-labelledby="hotel-desc-heading">
+          <h2 id="hotel-desc-heading" class="sr-only">{hotel.name}</h2>
+          <p class="text-base leading-relaxed text-brand-deep/70">
+            {hotel.description[locale] ?? hotel.description.it}
+          </p>
+        </section>
+
+        <!-- Gallery -->
+        {galleryImages.length > 0 && (
+          <section aria-labelledby="gallery-heading">
+            <h2 id="gallery-heading" class="mb-6 font-display text-2xl font-light text-brand-deep">
+              Gallery
+            </h2>
+            <HotelGallery
+              client:load
+              images={galleryImages}
+              hotelName={hotel.name}
+            />
+          </section>
+        )}
+
+        <!-- SPA Relaksasi callout -->
+        {hotel.hasRelaksasiSpa && (
+          <section class="rounded-2xl bg-brand-sand p-8 flex flex-col gap-4" aria-labelledby="spa-heading">
+            <p class="text-xs font-medium uppercase tracking-widest text-brand-accent">SPA</p>
+            <h2 id="spa-heading" class="font-display text-2xl font-light text-brand-deep">
+              Relaksasi SPA
+            </h2>
+            <p class="text-sm leading-relaxed text-brand-deep/60">
+              {wellnessPhilosophy}
+            </p>
+          </section>
+        )}
+      </div>
+
+      <!-- Sidebar: SearchWidget sticky -->
+      <aside class="flex flex-col gap-6" aria-label="Prenotazione">
+        <div class="lg:sticky lg:top-28 rounded-2xl border border-brand-sand overflow-hidden">
+          <div class="bg-brand-deep p-6">
+            <SearchWidget
+              client:load
+              {locale}
+              variant="inline"
+              layoutId={hotel.layoutId}
+              labels={searchLabels}
+            />
+          </div>
+          {hotel.instagramUrl && (
+            <div class="border-t border-brand-sand p-4 flex items-center justify-between">
+              <span class="text-xs text-brand-deep/40 uppercase tracking-widest">Instagram</span>
+              <a
+                href={hotel.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-brand-primary hover:text-brand-accent transition-colors"
+              >
+                @swadeshi_hotels ↗
+              </a>
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <Footer {locale} />
+  <FloatingWhatsApp {locale} />
+</BaseLayout>

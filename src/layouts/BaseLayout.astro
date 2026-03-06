@@ -1,0 +1,119 @@
+---
+import { LOCALES, type Locale } from '@/i18n/config';
+import '@/styles/global.css';
+import ScrollReveal from '@/components/animations/ScrollReveal.astro';
+import { ClientRouter } from 'astro:transitions';
+
+export interface Props {
+  /** Page title (without brand suffix) */
+  title: string;
+  /** Meta description */
+  description: string;
+  /** Current locale */
+  locale: Locale;
+  /** Canonical path (e.g. '/it/hotels') — without domain */
+  canonicalPath?: string;
+  /** OG image URL (absolute) */
+  ogImage?: string;
+  /** Whether this page should NOT be indexed */
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  locale,
+  canonicalPath,
+  ogImage = '/og-default.jpg',
+  noIndex = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://www.swadeshi.it');
+const siteOrigin = site.origin;
+const canonical = canonicalPath ? `${siteOrigin}${canonicalPath}` : Astro.url.href;
+const fullTitle = `${title} | Swadeshi Hotels`;
+---
+
+<!doctype html>
+<html lang={locale} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary meta -->
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Swadeshi Hotels" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`} />
+    <meta property="og:locale" content={locale} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`} />
+
+    <!-- hreflang alternates -->
+    {LOCALES.map((loc) => (
+      <link
+        rel="alternate"
+        hreflang={loc}
+        href={`${siteOrigin}/${loc}${canonicalPath ? canonicalPath.replace(/^\/[a-z]{2}/, '') : ''}`}
+      />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/it${canonicalPath ? canonicalPath.replace(/^\/[a-z]{2}/, '') : ''}`} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fonts: Cormorant Garamond (display) + Inter (UI) -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    />
+
+    <!-- Slot for extra head content (per-page scripts, structured data, etc.) -->
+    <slot name="head" />
+
+    <!-- Astro View Transitions (cross-page animations) -->
+    <ClientRouter />
+
+    <!-- Vercel Analytics (auto-enabled on Vercel, zero-config) -->
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Google Analytics 4 (only injected when PUBLIC_GA4_ID is set) -->
+    {import.meta.env.PUBLIC_GA4_ID && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA4_ID}`}></script>
+        <script is:inline define:vars={{ ga4Id: import.meta.env.PUBLIC_GA4_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', ga4Id, { anonymize_ip: true });
+        </script>
+      </>
+    )}
+  </head>
+
+  <body class="bg-brand-white text-brand-deep antialiased overflow-x-hidden">
+    <slot />
+    <!-- Global scroll-reveal animations (GSAP ScrollTrigger) -->
+    <ScrollReveal />
+  </body>
+</html>

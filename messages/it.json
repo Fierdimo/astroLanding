@@ -1,0 +1,162 @@
+{
+  "common": {
+    "bookNow": "Prenota ora",
+    "discoverMore": "Scopri di più",
+    "discoverRooms": "Scopri le camere",
+    "backToHotels": "Tutti gli hotel",
+    "from": "da",
+    "perNight": "a notte",
+    "nights": "notti",
+    "adults": "adulti",
+    "checkIn": "Arrivo",
+    "checkOut": "Partenza",
+    "search": "Cerca disponibilità",
+    "loading": "Caricamento...",
+    "close": "Chiudi",
+    "viewAll": "Vedi tutti"
+  },
+  "nav": {
+    "home": "Home",
+    "hotels": "Destinazioni",
+    "wellness": "Wellness",
+    "events": "Eventi",
+    "offers": "Offerte",
+    "careers": "Lavora con noi"
+  },
+  "hero": {
+    "scrollHint": "Scorri"
+  },
+  "home": {
+    "welcomeTitle": "BENVENUTO NEL MONDO SWADESHI",
+    "brandTagline": "L'Anima del Territorio, il Cuore dell'Ospitalità",
+    "brandBody": "Nove strutture uniche, un'unica filosofia: mettere al centro l'ospite, il territorio e l'autenticità delle esperienze.",
+    "proposalsTitle": "LE NOSTRE PROPOSTE",
+    "roomsTitle": "Stanze per ogni modo di viaggiare",
+    "offersTitle": "Offerte in evidenza",
+    "instagramTitle": "Seguici su Instagram",
+    "instagramHandle": "@swadeshi_hotels",
+    "hotelsTitle": "Le Nostre Destinazioni"
+  },
+  "search": {
+    "title": "Trova la tua sistemazione",
+    "placeholder": {
+      "checkin": "Arrivo",
+      "checkout": "Partenza",
+      "adults": "Ospiti"
+    },
+    "errors": {
+      "checkoutBeforeCheckin": "La data di partenza deve essere dopo l'arrivo",
+      "checkinPast": "La data di arrivo non può essere nel passato",
+      "noAdults": "Seleziona almeno 1 ospite"
+    }
+  },
+  "hotels": {
+    "pageTitle": "I Nostri Hotel",
+    "pageDescription": "Scopri le 9 strutture del Gruppo Swadeshi in tutta Italia",
+    "features": {
+      "spa": "SPA Relaksasi",
+      "pool": "Piscina",
+      "sea": "Vista mare",
+      "mountain": "Vista montagna",
+      "congress": "Centro congressi",
+      "restaurant": "Ristorante"
+    }
+  },
+  "offers": {
+    "pageTitle": "Offerte e Pacchetti",
+    "pageDescription": "Le migliori offerte delle strutture Swadeshi Hotels",
+    "minStay": "{nights} notti minimo",
+    "validUntil": "Valida fino al {date}",
+    "noOffers": "Nessuna offerta disponibile al momento",
+    "filterAll": "Tutte le offerte"
+  },
+  "wellness": {
+    "pageTitle": "Wellness & SPA Relaksasi",
+    "pageDescription": "Filosofia orientale e ospitalità mediterranea nelle SPA Relaksasi di Swadeshi Hotels",
+    "philosophy": "Entrare in una SPA Relaksasi significa scegliere di fermarsi. Non è solo un trattenimento, è un ritorno a casa verso se stessi.",
+    "featuresTitle": "Un'esperienza per i sensi",
+    "features": {
+      "hydro": "Piscine idromassaggio",
+      "sauna": "Sauna e bagno turco",
+      "shower": "Docce emozionali",
+      "tisane": "Area tisanerie",
+      "treatment": "Trattamenti corpo",
+      "gym": "Palestra attrezzata"
+    }
+  },
+  "events": {
+    "pageTitle": "Congressi & Eventi",
+    "pageDescription": "Spazi per meeting, conferenze ed eventi aziendali nelle strutture Swadeshi Hotels",
+    "rooms": "Sale disponibili",
+    "capacity": "Capienza",
+    "contactTitle": "Organizza il tuo evento",
+    "contactCta": "Richiedi informazioni"
+  },
+  "careers": {
+    "pageTitle": "Lavora con Noi",
+    "pageDescription": "Entra a far parte del team Swadeshi Hotels",
+    "intro": "In Swadeshi Hotels l'ospitalità è fatta di persone, sorrisi ed attenzione ai dettagli. Cerchiamo professionisti che condividano questa passione.",
+    "apply": "Candidati",
+    "departments": {
+      "management": "Direzione",
+      "sales": "Sales, Marketing & Booking",
+      "frontoffice": "Accoglienza e Front Office",
+      "kitchen": "Brigate di cucina",
+      "restaurant": "Staff di sala e bar",
+      "housekeeping": "Housekeeping e Manutenzione"
+    }
+  },
+  "footer": {
+    "tagline": "L'Anima del Territorio, il Cuore dell'Ospitalità",
+    "newsletter": {
+      "title": "Resta aggiornato",
+      "placeholder": "La tua email",
+      "cta": "Iscriviti",
+      "success": "Iscrizione avvenuta con successo!",
+      "successMsg": "Grazie! Sei ora iscritto alla nostra newsletter.",
+      "errorMsg": "Errore. Riprova tra qualche istante."
+    },
+    "links": {
+      "title": "Link rapidi"
+    },
+    "contact": {
+      "title": "Contatti"
+    },
+    "legal": {
+      "privacy": "Privacy Policy",
+      "ethics": "Codice Etico",
+      "corporate": "Dati Societari"
+    },
+    "copyright": "© {year} Swadeshi S.p.A. — Tutti i diritti riservati",
+    "fundNotice": "Progetto co-finanziato dal Fondo Regionale per la Crescita Campania"
+  },
+  "whatsapp": {
+    "message": "Ciao! Vorrei informazioni sui vostri hotel."
+  },
+  "metadata": {
+    "home": {
+      "title": "Swadeshi Hotels — L'Anima del Territorio, il Cuore dell'Ospitalità",
+      "description": "Gruppo alberghiero italiano con 9 strutture tra Sardegna, Rimini, Verona e Dolomiti. SPA Relaksasi, congressi ed esperienze uniche."
+    },
+    "hotels": {
+      "title": "I Nostri Hotel | Swadeshi Hotels",
+      "description": "Scopri le 9 destinazioni del Gruppo Swadeshi: dal mare della Sardegna alle Dolomiti, dal lago di Garda all'Adriatico."
+    },
+    "offers": {
+      "title": "Offerte e Pacchetti | Swadeshi Hotels",
+      "description": "Le migliori offerte del Gruppo Swadeshi Hotels. Prenota direttamente e risparmia."
+    },
+    "wellness": {
+      "title": "SPA Relaksasi | Wellness | Swadeshi Hotels",
+      "description": "Filosofia orientale e ospitalità mediterranea. Scopri le SPA Relaksasi in 6 strutture del Gruppo Swadeshi."
+    },
+    "events": {
+      "title": "Congressi & Eventi | Swadeshi Hotels",
+      "description": "Sale congressi e spazi per eventi aziendali nelle strutture Swadeshi Hotels."
+    },
+    "careers": {
+      "title": "Lavora con Noi | Swadeshi Hotels",
+      "description": "Entra a far parte del team Swadeshi Hotels. Posizioni aperte in tutte le strutture."
+    }
+  }
+}

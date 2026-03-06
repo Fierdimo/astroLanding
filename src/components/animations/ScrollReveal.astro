@@ -1,0 +1,117 @@
+---
+/**
+ * ScrollReveal — Client-side GSAP ScrollTrigger script injected once via BaseLayout.
+ *
+ * Supported data attributes:
+ *   data-scroll-reveal          → fade-up the element when it enters the viewport
+ *   data-scroll-delay="0.2"     → optional delay in seconds (default 0)
+ *   data-scroll-stagger         → parent: stagger-fade all direct children
+ *   data-scroll-stagger-delay   → delay between each staggered child (default 0.12s)
+ *   data-scroll-from-left       → slide in from the left (used on decorative lines, etc.)
+ *   data-scroll-scale           → scale from 0.92 to 1 while fading in
+ *
+ * All animations fire once (no repeat on scroll-back) to avoid re-entrance flicker.
+ */
+---
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ------------------------------------------------------------------
+  // 1. Simple fade-up for every [data-scroll-reveal] element
+  // ------------------------------------------------------------------
+  const reveals = gsap.utils.toArray<HTMLElement>('[data-scroll-reveal]');
+  reveals.forEach((el) => {
+    const delay  = parseFloat(el.dataset.scrollDelay  ?? '0');
+    const fromX  = el.hasAttribute('data-scroll-from-left') ? -40 : 0;
+    const fromScale = el.hasAttribute('data-scroll-scale') ? 0.92 : 1;
+
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: fromX === 0 ? 32 : 0, x: fromX, scale: fromScale },
+      {
+        opacity: 1,
+        y: 0,
+        x: 0,
+        scale: 1,
+        duration: 0.85,
+        delay,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+        },
+      }
+    );
+  });
+
+  // ------------------------------------------------------------------
+  // 2. Stagger reveals for [data-scroll-stagger] parent containers
+  // ------------------------------------------------------------------
+  const staggerParents = gsap.utils.toArray<HTMLElement>('[data-scroll-stagger]');
+  staggerParents.forEach((parent) => {
+    const staggerDelay = parseFloat(parent.dataset.scrollStaggerDelay ?? '0.12');
+    const children = Array.from(parent.querySelectorAll<HTMLElement>(':scope > *'));
+    if (!children.length) return;
+
+    gsap.fromTo(
+      children,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+        stagger: staggerDelay,
+        scrollTrigger: {
+          trigger: parent,
+          start: 'top 85%',
+          once: true,
+        },
+      }
+    );
+  });
+
+  // ------------------------------------------------------------------
+  // 3. Decorative horizontal lines: width from 0 → natural width
+  // ------------------------------------------------------------------
+  const lines = gsap.utils.toArray<HTMLElement>('[data-scroll-line]');
+  lines.forEach((el) => {
+    gsap.fromTo(
+      el,
+      { scaleX: 0, transformOrigin: 'left center' },
+      {
+        scaleX: 1,
+        duration: 1,
+        ease: 'power3.inOut',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          once: true,
+        },
+      }
+    );
+  });
+
+  // ------------------------------------------------------------------
+  // 4. Parallax background images: [data-parallax]
+  // Move the element at 30% the scroll speed for a depth effect.
+  // ------------------------------------------------------------------
+  const parallaxEls = gsap.utils.toArray<HTMLElement>('[data-parallax]');
+  parallaxEls.forEach((el) => {
+    const speed = parseFloat(el.dataset.parallaxSpeed ?? '0.3');
+    gsap.to(el, {
+      yPercent: speed * 100,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: el.parentElement ?? el,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  });
+</script>

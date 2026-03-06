@@ -1,0 +1,140 @@
+---
+/**
+ * InstagramFeed — Displays the 6 latest Swadeshi Instagram posts.
+ *
+ * At build time the component fetches from the Meta Graph API
+ * (via `src/lib/instagram/client.ts`).  If the token is missing or the
+ * fetch fails it renders a beautiful placeholder grid that links to the
+ * @swadeshi_hotels profile instead of breaking the build.
+ *
+ * Required env var: INSTAGRAM_ACCESS_TOKEN
+ * (Long-lived user token with `instagram_basic` permission)
+ */
+import { loadMessages } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+import { fetchInstagramPosts, type InstagramPost } from '@/lib/instagram/client';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = await loadMessages(locale);
+const home = t.home as Record<string, string>;
+
+const PROFILE_URL = 'https://www.instagram.com/swadeshi_hotels/';
+
+let posts: InstagramPost[] = [];
+try {
+  posts = await fetchInstagramPosts(6);
+} catch {
+  // no-op — fallback renders below
+}
+
+/** Placeholder gradient tiles when no real posts are available */
+const placeholderGradients = [
+  'from-brand-deep to-brand-primary',
+  'from-brand-primary to-brand-accent/60',
+  'from-brand-accent/40 to-brand-deep',
+  'from-brand-deep to-teal-800',
+  'from-teal-900 to-brand-primary',
+  'from-brand-primary/80 to-brand-accent/50',
+];
+---
+
+<section class="py-section bg-brand-white overflow-hidden" aria-labelledby="instagram-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div
+      class="mb-10 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left"
+      data-scroll-reveal
+    >
+      <div>
+        <span class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent" aria-hidden="true">
+          Instagram
+        </span>
+        <h2
+          id="instagram-heading"
+          class="mt-1 font-display text-fluid-2xl font-light text-brand-deep"
+        >
+          {home.instagramTitle ?? '#SwadeshiHotels'}
+        </h2>
+      </div>
+      <a
+        href={PROFILE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-primary hover:text-brand-accent transition-colors shrink-0"
+        aria-label="Follow us on Instagram"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        @swadeshi_hotels
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+          <path d="M2 6h8M6 2l4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Instagram grid -->
+    <div
+      class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6 lg:gap-4"
+      data-scroll-stagger
+      data-scroll-stagger-delay="0.07"
+      aria-label="Instagram posts"
+    >
+      {posts.length > 0
+        ? posts.map((post) => (
+            <a
+              href={post.permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative aspect-square overflow-hidden rounded-xl bg-brand-sand"
+              aria-label={post.caption ? post.caption.slice(0, 80) : 'Instagram post'}
+            >
+              <img
+                src={post.mediaUrl}
+                alt={post.caption?.slice(0, 80) ?? 'Swadeshi Hotels on Instagram'}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                width="300"
+                height="300"
+                loading="lazy"
+                decoding="async"
+              />
+              <!-- Hover overlay -->
+              <div class="absolute inset-0 flex items-center justify-center bg-brand-deep/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28" class="text-brand-white" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+              </div>
+            </a>
+          ))
+        : placeholderGradients.map((gradient, i) => (
+            <a
+              href={PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`group relative aspect-square overflow-hidden rounded-xl bg-gradient-to-br ${gradient}`}
+              aria-label="Follow us on Instagram"
+            >
+              <!-- Pattern overlay -->
+              <div class="absolute inset-0 opacity-10" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='white'/%3E%3C/svg%3E&quot;); background-size: 20px 20px;"></div>
+              <!-- Instagram icon -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition-opacity">
+                <svg viewBox="0 0 24 24" fill="white" width="32" height="32" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+              </div>
+              <!-- Placeholder text -->
+              {i === 2 && (
+                <div class="absolute inset-0 flex items-end p-3">
+                  <span class="text-xs text-white/60 font-medium">#SwadeshiHotels</span>
+                </div>
+              )}
+            </a>
+          ))
+      }
+    </div>
+  </div>
+</section>

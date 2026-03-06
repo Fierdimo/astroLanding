@@ -1,0 +1,161 @@
+{
+  "common": {
+    "bookNow": "Réserver maintenant",
+    "discoverMore": "Découvrir plus",
+    "discoverRooms": "Découvrir les chambres",
+    "backToHotels": "Tous les hôtels",
+    "from": "à partir de",
+    "perNight": "par nuit",
+    "nights": "nuits",
+    "adults": "adultes",
+    "checkIn": "Arrivée",
+    "checkOut": "Départ",
+    "search": "Rechercher disponibilité",
+    "loading": "Chargement...",
+    "close": "Fermer",
+    "viewAll": "Voir tout"
+  },
+  "nav": {
+    "home": "Accueil",
+    "hotels": "Destinations",
+    "wellness": "Bien-être",
+    "events": "Événements",
+    "offers": "Offres",
+    "careers": "Carrières"
+  },
+  "hero": {
+    "scrollHint": "Défiler"
+  },
+  "home": {
+    "welcomeTitle": "BIENVENUE DANS LE MONDE SWADESHI",
+    "brandTagline": "L'Âme du Territoire, le Cœur de l'Hospitalité",
+    "brandBody": "Neuf établissements uniques, une philosophie : placer l'hôte, le territoire et l'authenticité des expériences au centre.",
+    "proposalsTitle": "NOS PROPOSITIONS",
+    "roomsTitle": "Chambres pour chaque façon de voyager",
+    "offersTitle": "Offres à la une",
+    "instagramTitle": "Suivez-nous sur Instagram",
+    "instagramHandle": "@swadeshi_hotels"
+  },
+  "search": {
+    "title": "Trouvez votre hébergement",
+    "placeholder": {
+      "checkin": "Arrivée",
+      "checkout": "Départ",
+      "adults": "Voyageurs"
+    },
+    "errors": {
+      "checkoutBeforeCheckin": "La date de départ doit être après l'arrivée",
+      "checkinPast": "La date d'arrivée ne peut pas être dans le passé",
+      "noAdults": "Veuillez sélectionner au moins 1 voyageur"
+    }
+  },
+  "hotels": {
+    "pageTitle": "Nos Hôtels",
+    "pageDescription": "Découvrez les 9 établissements du Groupe Swadeshi en Italie",
+    "features": {
+      "spa": "SPA Relaksasi",
+      "pool": "Piscine",
+      "sea": "Vue mer",
+      "mountain": "Vue montagne",
+      "congress": "Centre de congrès",
+      "restaurant": "Restaurant"
+    }
+  },
+  "offers": {
+    "pageTitle": "Offres & Forfaits",
+    "pageDescription": "Les meilleures offres des établissements Swadeshi Hotels",
+    "minStay": "{nights} nuits minimum",
+    "validUntil": "Valable jusqu'au {date}",
+    "noOffers": "Aucune offre disponible pour le moment",
+    "filterAll": "Toutes les offres"
+  },
+  "wellness": {
+    "pageTitle": "Bien-être & SPA Relaksasi",
+    "pageDescription": "Philosophie orientale et hospitalité méditerranéenne aux SPAs Relaksasi de Swadeshi Hotels",
+    "philosophy": "Entrer dans un SPA Relaksasi, c'est choisir de s'arrêter. Ce n'est pas seulement un divertissement — c'est un retour à soi-même.",
+    "featuresTitle": "Une expérience pour les sens",
+    "features": {
+      "hydro": "Piscines à remous",
+      "sauna": "Sauna et hammam",
+      "shower": "Douches émotionnelles",
+      "tisane": "Espace tisanerie",
+      "treatment": "Soins du corps",
+      "gym": "Salle de fitness"
+    }
+  },
+  "events": {
+    "pageTitle": "Congrès & Événements",
+    "pageDescription": "Salles de réunion, conférences et événements d'entreprise chez Swadeshi Hotels",
+    "rooms": "Salles disponibles",
+    "capacity": "Capacité",
+    "contactTitle": "Organisez votre événement",
+    "contactCta": "Demander des informations"
+  },
+  "careers": {
+    "pageTitle": "Travailler avec Nous",
+    "pageDescription": "Rejoignez l'équipe Swadeshi Hotels",
+    "intro": "Chez Swadeshi Hotels, l'hospitalité est faite de personnes, de sourires et d'attention aux détails. Nous recherchons des professionnels qui partagent cette passion.",
+    "apply": "Postuler",
+    "departments": {
+      "management": "Direction",
+      "sales": "Ventes, Marketing & Réservations",
+      "frontoffice": "Accueil et Réception",
+      "kitchen": "Brigade de cuisine",
+      "restaurant": "Personnel de salle et bar",
+      "housekeeping": "Housekeeping et Maintenance"
+    }
+  },
+  "footer": {
+    "tagline": "L'Âme du Territoire, le Cœur de l'Hospitalité",
+    "newsletter": {
+      "title": "Restez informé",
+      "placeholder": "Votre email",
+      "cta": "S'abonner",
+      "success": "Inscription réussie !",
+      "successMsg": "Merci\u00a0! Vous êtes maintenant abonné à notre newsletter.",
+      "errorMsg": "Une erreur s'est produite. Veuillez réessayer."
+    },
+    "links": {
+      "title": "Liens rapides"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "legal": {
+      "privacy": "Politique de confidentialité",
+      "ethics": "Code d'éthique",
+      "corporate": "Données de la société"
+    },
+    "copyright": "© {year} Swadeshi S.p.A. — Tous droits réservés",
+    "fundNotice": "Projet cofinancé par le Fonds Régional de Croissance Campanie"
+  },
+  "whatsapp": {
+    "message": "Bonjour ! Je souhaiterais des informations sur vos hôtels."
+  },
+  "metadata": {
+    "home": {
+      "title": "Swadeshi Hotels — L'Âme du Territoire, le Cœur de l'Hospitalité",
+      "description": "Groupe hôtelier italien avec 9 établissements en Sardaigne, Rimini, Vérone et les Dolomites. SPA Relaksasi, événements et expériences uniques."
+    },
+    "hotels": {
+      "title": "Nos Hôtels | Swadeshi Hotels",
+      "description": "Découvrez les 9 destinations du Groupe Swadeshi : des côtes sardes aux Dolomites, du lac de Garde à l'Adriatique."
+    },
+    "offers": {
+      "title": "Offres & Forfaits | Swadeshi Hotels",
+      "description": "Les meilleures offres de Swadeshi Hotels. Réservez en direct et économisez."
+    },
+    "wellness": {
+      "title": "SPA Relaksasi | Bien-être | Swadeshi Hotels",
+      "description": "Philosophie orientale rencontre hospitalité méditerranéenne. SPAs Relaksasi dans 6 établissements du Groupe Swadeshi."
+    },
+    "events": {
+      "title": "Congrès & Événements | Swadeshi Hotels",
+      "description": "Salles de congrès et espaces événementiels dans les établissements Swadeshi Hotels."
+    },
+    "careers": {
+      "title": "Travailler avec Nous | Swadeshi Hotels",
+      "description": "Rejoignez l'équipe Swadeshi Hotels. Postes ouverts dans tous les établissements."
+    }
+  }
+}

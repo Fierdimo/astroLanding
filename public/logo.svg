@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" fill="none">
+  <!-- Decorative mark: two overlapping lozenges -->
+  <g transform="translate(0,2)">
+    <path d="M16 4 L28 20 L16 36 L4 20 Z" stroke="#1a3a2e" stroke-width="1.5" fill="none"/>
+    <path d="M20 8 L32 20 L20 32 L12 20 Z" fill="#c9a96e" opacity="0.6"/>
+    <path d="M16 4 L28 20 L16 36 L4 20 Z" stroke="#1a3a2e" stroke-width="1.5" fill="none"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="42" y="21" font-family="Georgia, serif" font-size="16" font-weight="400" letter-spacing="3" fill="#1a3a2e">SWADESHI</text>
+  <text x="42" y="35" font-family="Georgia, serif" font-size="8.5" font-weight="300" letter-spacing="5" fill="#c9a96e">CLUB HOTELS</text>
+</svg>

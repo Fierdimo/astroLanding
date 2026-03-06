@@ -1,0 +1,99 @@
+---
+/**
+ * OffersStrip — Horizontally scrollable offer cards pulled from the
+ * /api/offers.json endpoint (pre-rendered at build time).
+ */
+import { loadMessages } from '@/i18n/utils';
+import { getLocalePath, type Locale } from '@/i18n/config';
+import type { Offer } from '@/types/offer';
+
+export interface Props {
+  locale: Locale;
+  offers?: Offer[];
+}
+
+const { locale, offers = [] } = Astro.props;
+const t = await loadMessages(locale);
+const home   = t.home   as Record<string, string>;
+const common = t.common as Record<string, string>;
+const offersT = t.offers as Record<string, string>;
+---
+
+<section class="py-section overflow-hidden bg-brand-white" aria-labelledby="offers-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-10 flex items-end justify-between gap-4" data-scroll-reveal>
+      <h2
+        id="offers-heading"
+        class="font-display text-fluid-2xl font-light text-brand-deep"
+      >
+        {home.offersTitle}
+      </h2>
+      <a
+        href={getLocalePath('offers', locale)}
+        class="shrink-0 text-xs font-medium uppercase tracking-widest text-brand-primary hover:text-brand-accent transition-colors"
+      >
+        {common.viewAll}
+      </a>
+    </div>
+
+    <!-- Scrollable strip -->
+    {offers.length > 0 ? (
+      <div
+        class="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide"
+        role="list"
+        aria-label={home.offersTitle}
+      >
+        {offers.map((offer) => (
+          <article
+            class="snap-start shrink-0 w-72 sm:w-80 rounded-2xl overflow-hidden border border-brand-sand bg-brand-white shadow-sm hover:shadow-md transition-shadow"
+            role="listitem"
+          >
+            {offer.coverImage && (
+              <div class="relative h-44 overflow-hidden">
+                <img
+                  src={offer.coverImage}
+                  alt={offer.name}
+                  class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                  width="320"
+                  height="176"
+                />
+              </div>
+            )}
+            <div class="p-5 flex flex-col gap-3">
+              <h3 class="font-display text-lg font-medium text-brand-deep leading-snug">
+                {offer.name}
+              </h3>
+              {offer.minLOS && (
+                <p class="text-xs text-brand-deep/50">
+                  {offersT.minStay?.replace('{nights}', String(offer.minLOS))}
+                </p>
+              )}
+              <div class="flex items-center justify-between mt-auto">
+                <div>
+                  <span class="text-xs text-brand-deep/50">{common.from}</span>
+                  {' '}
+                  <span class="text-xl font-semibold text-brand-primary">€{offer.price.perNight}</span>
+                  {' '}
+                  <span class="text-xs text-brand-deep/50">{common.perNight}</span>
+                </div>
+                <a
+                  href={offer.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-brand-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-accent transition-all hover:bg-brand-accent hover:text-brand-deep"
+                >
+                  {common.bookNow}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="text-brand-deep/40 text-sm">{offersT.noOffers}</p>
+    )}
+  </div>
+</section>

@@ -1,0 +1,91 @@
+---
+/**
+ * ProposalsGrid — "Le nostre proposte" section with 3 highlight cards:
+ * Stays, Wellness (SPA Relaksasi) and Events.
+ */
+import { loadMessages } from '@/i18n/utils';
+import { getLocalePath, type Locale } from '@/i18n/config';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = await loadMessages(locale);
+const home   = t.home   as Record<string, string>;
+const common = t.common as Record<string, string>;
+const nav    = t.nav    as Record<string, string>;
+
+const cards = [
+  {
+    key: 'hotels',
+    href: getLocalePath('hotels', locale),
+    image: '/proposals/hotels.jpg',
+    label: nav.hotels,
+    cta: common.discoverMore,
+  },
+  {
+    key: 'wellness',
+    href: getLocalePath('wellness', locale),
+    image: '/proposals/wellness.jpg',
+    label: nav.wellness,
+    cta: common.discoverMore,
+  },
+  {
+    key: 'events',
+    href: getLocalePath('events', locale),
+    image: '/proposals/events.jpg',
+    label: nav.events,
+    cta: common.discoverMore,
+  },
+];
+---
+
+<section class="py-section bg-brand-sand" aria-labelledby="proposals-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section header -->
+    <div class="mb-12 flex flex-col items-center text-center gap-3" data-scroll-reveal>
+      <span class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent" aria-hidden="true">—</span>
+      <h2
+        id="proposals-heading"
+        class="font-display text-fluid-2xl font-light text-brand-deep"
+      >
+        {home.proposalsTitle}
+      </h2>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3" data-scroll-stagger>
+      {cards.map(({ href, image, label, cta }) => (
+        <a
+          href={href}
+          class="group relative overflow-hidden rounded-2xl aspect-[3/4] sm:aspect-[4/5] block"
+          aria-label={label}
+        >
+          <!-- Background image -->
+          <img
+            src={image}
+            alt={label}
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="640"
+          />
+          <!-- Gradient -->
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/80 via-brand-deep/20 to-transparent" aria-hidden="true" />
+          <!-- Text -->
+          <div class="absolute bottom-0 left-0 right-0 p-6 flex flex-col gap-2">
+            <h3 class="font-display text-2xl font-light text-brand-white">{label}</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-brand-accent transition-gap group-hover:gap-3">
+              {cta}
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 6h8M6 2l4 4-4 4" />
+              </svg>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

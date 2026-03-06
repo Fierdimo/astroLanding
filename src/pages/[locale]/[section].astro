@@ -1,0 +1,295 @@
+---
+/**
+ * [section].astro — Universal route for all localized secondary pages.
+ *
+ * Handles:   /it/hotels   /it/offerte   /it/wellness   /it/eventi   /it/lavora-con-noi
+ *            /en/hotels   /en/offers    /en/wellness   /en/events   /en/careers
+ *            /de/hotels   /de/angebote  /de/wellness   /de/events   /de/karriere
+ *            /fr/hotels   /fr/offres    /fr/wellness   /fr/evenements /fr/carrieres
+ *            /es/hoteles  /es/ofertas   /es/bienestar  /es/eventos   /es/trabaja-con-nosotros
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.astro';
+import HotelCard from '@/components/hotels/HotelCard.astro';
+import OffersIsland from '@/components/offers/OffersIsland';
+import { LOCALES, PATHNAMES, type Locale } from '@/i18n/config';
+
+// Explicitly retain the OffersIsland import (used as React island in template)
+const _islands = { OffersIsland } as const;
+void _islands;
+import { loadMessages } from '@/i18n/utils';
+import { hotels } from '@/data/hotels';
+
+type SectionKey = 'hotels' | 'offers' | 'wellness' | 'events' | 'careers';
+
+export function getStaticPaths() {
+  const paths: { params: { locale: Locale; section: string }; props: { locale: Locale; pageType: SectionKey } }[] = [];
+
+  const sections: SectionKey[] = ['hotels', 'offers', 'wellness', 'events', 'careers'];
+
+  for (const locale of LOCALES) {
+    for (const pageType of sections) {
+      paths.push({
+        params: { locale, section: PATHNAMES[pageType][locale] },
+        props: { locale, pageType },
+      });
+    }
+  }
+  return paths;
+}
+
+const { locale, pageType } = Astro.props as { locale: Locale; pageType: SectionKey };
+const t = await loadMessages(locale);
+
+const meta  = (t.metadata  as Record<string, Record<string, string>>);
+const common = t.common   as Record<string, string>;
+const hotelsT = t.hotels  as Record<string, unknown>;
+const offersT  = t.offers  as Record<string, string>;
+const wellnessT = t.wellness as Record<string, unknown>;
+const eventsT = t.events   as Record<string, string>;
+const careersT  = t.careers as Record<string, unknown>;
+
+const pageMeta = meta[pageType === 'offers' ? 'offers' : pageType] ?? meta.home;
+const currentPath = `/${locale}/${PATHNAMES[pageType][locale]}`;
+
+// Hotels-specific data
+const featureLabels = (hotelsT.features as Record<string, string>) ?? {};
+const wellnessFeatures = (wellnessT.features as Record<string, string>) ?? {};
+const wellnessPhilosophy = (wellnessT.philosophy as string) ?? '';
+const wellnessFeaturesTitle = (wellnessT.featuresTitle as string) ?? '';
+const careersDepts = (careersT.departments as Record<string, string>) ?? {};
+
+// Regions for hotels grouping
+const regions = [
+  { key: 'sardegna', label: { it: 'Sardegna', en: 'Sardinia', de: 'Sardinien', fr: 'Sardaigne', es: 'Cerdeña' } },
+  { key: 'adriatico', label: { it: 'Riviera Adriatica', en: 'Adriatic Riviera', de: 'Adria', fr: 'Adriatique', es: 'Adriático' } },
+  { key: 'laghi', label: { it: 'Laghi', en: 'Lakes', de: 'Seen', fr: 'Lacs', es: 'Lagos' } },
+  { key: 'dolomiti', label: { it: 'Dolomiti', en: 'Dolomites', de: 'Dolomiten', fr: 'Dolomites', es: 'Dolomitas' } },
+] as const;
+---
+
+<BaseLayout
+  title={pageMeta?.title?.replace(' | Swadeshi Hotels', '') ?? pageType}
+  description={pageMeta?.description ?? ''}
+  {locale}
+  canonicalPath={currentPath}
+>
+  <Header {locale} />
+
+  <main id="main-content" class="pt-20">
+
+    <!-- ─── HOTELS LISTING ─────────────────────────────────────── -->
+    {pageType === 'hotels' && (
+      <div>
+        <!-- Page hero -->
+        <section class="relative flex items-end bg-brand-deep py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+          <div class="absolute inset-0 opacity-20" style="background-image: url('/hero/slide-1.jpg'); background-size: cover; background-position: center;" aria-hidden="true"></div>
+          <div class="relative container mx-auto flex flex-col gap-3">
+            <p class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">Swadeshi Club Hotels</p>
+            <h1 class="font-display text-fluid-4xl font-light text-brand-white">
+              {String(hotelsT.pageTitle)}
+            </h1>
+            <p class="text-brand-white/60 max-w-xl">{String(hotelsT.pageDescription)}</p>
+          </div>
+        </section>
+
+        <!-- Hotels by region -->
+        <div class="py-section container mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          {regions.map(({ key, label }) => {
+            const regionHotels = hotels.filter((h) => h.region === key);
+            if (regionHotels.length === 0) return null;
+            return (
+              <section aria-labelledby={`region-${key}`}>
+                <h2 id={`region-${key}`} class="mb-8 font-display text-fluid-2xl font-light text-brand-deep border-b border-brand-sand pb-4">
+                  {label[locale] ?? label.it}
+                </h2>
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {regionHotels.map((hotel) => (
+                    <HotelCard
+                      {hotel}
+                      {locale}
+                      {featureLabels}
+                      bookLabel={common.bookNow}
+                      discoverLabel={common.discoverMore}
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    )}
+
+    <!-- ─── OFFERS ──────────────────────────────────────────────── -->
+    {pageType === 'offers' && (
+      <div>
+        <section class="relative flex items-end bg-brand-deep py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+          <div class="absolute inset-0 opacity-20" style="background-image: url('/hero/slide-2.jpg'); background-size: cover; background-position: center;" aria-hidden="true"></div>
+          <div class="relative container mx-auto flex flex-col gap-3">
+            <p class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">Swadeshi Club Hotels</p>
+            <h1 class="font-display text-fluid-4xl font-light text-brand-white">{offersT.pageTitle}</h1>
+            <p class="text-brand-white/60 max-w-xl">{offersT.pageDescription}</p>
+          </div>
+        </section>
+
+        <div class="py-section container mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-brand-deep/40 text-sm">{offersT.noOffers}</p>
+        </div>
+      </div>
+    )}
+
+    <!-- ─── WELLNESS ────────────────────────────────────────────── -->
+    {pageType === 'wellness' && (
+      <div>
+        <!-- Hero -->
+        <section class="relative flex items-end bg-brand-deep py-24 px-4 sm:px-6 lg:px-8 overflow-hidden min-h-[60vh]">
+          <div class="absolute inset-0" style="background-image: url('/proposals/wellness.jpg'); background-size: cover; background-position: center;" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/90 via-brand-deep/40 to-transparent" aria-hidden="true"></div>
+          <div class="relative container mx-auto flex flex-col gap-4">
+            <p class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">SPA Relaksasi</p>
+            <h1 class="font-display text-fluid-4xl font-light text-brand-white max-w-2xl">
+              {String(wellnessT.pageTitle)}
+            </h1>
+          </div>
+        </section>
+
+        <!-- Philosophy -->
+        <section class="py-section bg-brand-sand">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl text-center flex flex-col gap-6">
+            <div class="mx-auto h-px w-16 bg-brand-accent" aria-hidden="true"></div>
+            <blockquote class="font-display text-xl italic font-light text-brand-deep leading-relaxed">
+              "{wellnessPhilosophy}"
+            </blockquote>
+            <div class="mx-auto h-px w-16 bg-brand-accent" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- Features -->
+        <section class="py-section bg-brand-white">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="mb-12 text-center font-display text-fluid-2xl font-light text-brand-deep">
+              {wellnessFeaturesTitle}
+            </h2>
+            <ul class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6" role="list">
+              {Object.entries(wellnessFeatures).map(([, label]) => (
+                <li class="flex flex-col items-center gap-3 text-center">
+                  <span class="flex h-16 w-16 items-center justify-center rounded-full border border-brand-sand bg-brand-sand text-2xl" aria-hidden="true">✦</span>
+                  <span class="text-sm font-medium text-brand-deep/70">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <!-- Hotels with SPA -->
+        <section class="py-section bg-brand-deep">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="mb-10 font-display text-fluid-2xl font-light text-brand-white text-center">
+              SPA Relaksasi Hotels
+            </h2>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {hotels.filter((h) => h.hasRelaksasiSpa).map((hotel) => (
+                <HotelCard
+                  {hotel}
+                  {locale}
+                  {featureLabels}
+                  bookLabel={common.bookNow}
+                  discoverLabel={common.discoverMore}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    )}
+
+    <!-- ─── EVENTS / CONGRESS ───────────────────────────────────── -->
+    {pageType === 'events' && (
+      <div>
+        <section class="relative flex items-end bg-brand-deep py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+          <div class="absolute inset-0 opacity-20" style="background-image: url('/proposals/events.jpg'); background-size: cover; background-position: center;" aria-hidden="true"></div>
+          <div class="relative container mx-auto flex flex-col gap-3">
+            <p class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">Swadeshi Club Hotels</p>
+            <h1 class="font-display text-fluid-4xl font-light text-brand-white">{eventsT.pageTitle}</h1>
+            <p class="text-brand-white/60 max-w-xl">{eventsT.pageDescription}</p>
+          </div>
+        </section>
+
+        <!-- Congress info + contact CTA -->
+        <section class="py-section container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-12 lg:grid-cols-2">
+          <div class="flex flex-col gap-6">
+            <h2 class="font-display text-fluid-2xl font-light text-brand-deep">{eventsT.contactTitle}</h2>
+            <p class="text-brand-deep/60 leading-relaxed max-w-lg">{eventsT.pageDescription}</p>
+            <a
+              href={`mailto:events@swadeshi.it`}
+              class="inline-flex items-center gap-2 self-start rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold uppercase tracking-widest text-brand-deep hover:opacity-90 transition-opacity"
+            >
+              {eventsT.contactCta}
+            </a>
+          </div>
+          <!-- Hotels with congress -->
+          <div class="flex flex-col gap-4">
+            <p class="text-xs font-medium uppercase tracking-widest text-brand-accent">{eventsT.rooms}</p>
+            <ul class="space-y-3">
+              {hotels.filter((h) => h.hasCongress).map((hotel) => (
+                <li class="flex items-center justify-between rounded-xl border border-brand-sand px-4 py-3">
+                  <span class="font-medium text-brand-deep">{hotel.name}</span>
+                  <span class="text-xs text-brand-deep/50">{hotel.location}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+    )}
+
+    <!-- ─── CAREERS ──────────────────────────────────────────────── -->
+    {pageType === 'careers' && (
+      <div>
+        <section class="relative flex items-end bg-brand-deep py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+          <div class="absolute inset-0 opacity-15" style="background-image: url('/hero/slide-4.jpg'); background-size: cover; background-position: center;" aria-hidden="true"></div>
+          <div class="relative container mx-auto flex flex-col gap-3">
+            <p class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">Swadeshi S.p.A.</p>
+            <h1 class="font-display text-fluid-4xl font-light text-brand-white">{String(careersT.pageTitle)}</h1>
+            <p class="text-brand-white/60 max-w-xl">{String(careersT.pageDescription)}</p>
+          </div>
+        </section>
+
+        <!-- Intro + departments -->
+        <section class="py-section container mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+            <!-- Intro text -->
+            <div class="flex flex-col gap-6">
+              <p class="text-base leading-relaxed text-brand-deep/70 max-w-lg">
+                {String(careersT.intro)}
+              </p>
+              <a
+                href="mailto:careers@swadeshi.it"
+                class="inline-flex items-center gap-2 self-start rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold uppercase tracking-widest text-brand-deep hover:opacity-90 transition-opacity"
+              >
+                {String(careersT.apply)}
+              </a>
+            </div>
+
+            <!-- Departments grid -->
+            <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {Object.entries(careersDepts).map(([, label]) => (
+                <li class="flex items-center gap-3 rounded-xl border border-brand-sand px-4 py-3">
+                  <span class="text-brand-accent text-lg" aria-hidden="true">✦</span>
+                  <span class="text-sm font-medium text-brand-deep">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+    )}
+
+  </main>
+
+  <Footer {locale} />
+  <FloatingWhatsApp {locale} />
+</BaseLayout>

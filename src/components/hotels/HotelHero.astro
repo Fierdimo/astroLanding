@@ -1,0 +1,83 @@
+---
+import type { Hotel } from '@/types/hotel';
+import type { Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+
+export interface Props {
+  hotel: Hotel;
+  locale: Locale;
+}
+
+const { hotel, locale } = Astro.props;
+const t = await loadMessages(locale);
+const common = t.common as Record<string, string>;
+const hotelsT = t.hotels as Record<string, unknown>;
+const featureLabels = (hotelsT.features as Record<string, string>) ?? {};
+
+const bookHref = `https://be.bookingexpert.it/book/simple/step1?layout=${hotel.layoutId}&lang=${locale}`;
+
+const featureIcons: Record<string, string> = {
+  spa: '✦', pool: '◎', sea: '〜', mountain: '▲', congress: '⊞', restaurant: '✿',
+};
+---
+
+<!-- Hero -->
+<section class="relative h-[70vh] min-h-[480px] overflow-hidden" aria-label={hotel.name}>
+  <img
+    src={hotel.coverImage}
+    alt={hotel.name}
+    class="absolute inset-0 h-full w-full object-cover"
+    loading="eager"
+    decoding="async"
+    width="1920"
+    height="1080"
+  />
+
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/80 via-brand-deep/30 to-transparent" aria-hidden="true" />
+
+  <!-- Content -->
+  <div class="absolute bottom-0 left-0 right-0 px-4 pb-12 sm:px-6 lg:px-8">
+    <div class="container mx-auto flex flex-col gap-4">
+      <!-- Location pill -->
+      <p class="text-xs font-medium uppercase tracking-widest text-brand-accent">
+        {hotel.location}
+      </p>
+
+      <!-- Name -->
+      <h1 class="font-display text-fluid-4xl font-light text-brand-white leading-tight max-w-3xl">
+        {hotel.name}
+      </h1>
+
+      <!-- Tagline -->
+      <p class="font-display text-lg italic font-light text-brand-white/70 max-w-2xl">
+        {hotel.tagline[locale] ?? hotel.tagline.it}
+      </p>
+
+      <!-- Features + CTA row -->
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <!-- Feature badges -->
+        <ul class="flex flex-wrap gap-2" aria-label="Servizi">
+          {hotel.features.map((f) => (
+            <li>
+              <span class="inline-flex items-center gap-1 rounded-full border border-brand-white/20 bg-brand-white/10 backdrop-blur-sm px-3 py-1 text-xs text-brand-white/80">
+                <span aria-hidden="true">{featureIcons[f] ?? '•'}</span>
+                {featureLabels[f] ?? f}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Book CTA -->
+        <a
+          href={bookHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-auto rounded-full bg-brand-accent px-6 py-2.5 text-sm font-semibold uppercase tracking-widest text-brand-deep transition-opacity hover:opacity-90 shrink-0"
+        >
+          {common.bookNow}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

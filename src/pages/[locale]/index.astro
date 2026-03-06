@@ -1,0 +1,60 @@
+---
+import { LOCALES, type Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.astro';
+import LoadingScreen from '@/components/layout/LoadingScreen';
+import HeroSection from '@/components/home/HeroSection.astro';
+import BrandStatement from '@/components/home/BrandStatement.astro';
+import ProposalsGrid from '@/components/home/ProposalsGrid.astro';
+import OffersStrip from '@/components/home/OffersStrip.astro';
+import InstagramFeed from '@/components/home/InstagramFeed.astro';
+import RoomsCarousel from '@/components/home/RoomsCarousel.astro';
+
+/** Static paths for all 5 locales */
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = await loadMessages(locale);
+const meta = (t.metadata as Record<string, Record<string, string>>).home;
+---
+
+<BaseLayout
+  title={meta.title.replace(' | Swadeshi Hotels', '')}
+  description={meta.description}
+  {locale}
+  canonicalPath={`/${locale}`}
+>
+  <!-- Loading screen (client-only React island, no SSR flash) -->
+  <LoadingScreen client:only="react" minDuration={1000} />
+
+  <!-- Fixed header: transparent only on home (full-viewport hero behind it) -->
+  <Header {locale} transparent={true} />
+
+  <main id="main-content">
+    <!-- 1. Hero with SearchWidget -->
+    <HeroSection {locale} />
+
+    <!-- 2. Brand statement + image mosaic -->
+    <BrandStatement {locale} />
+
+    <!-- 3. Hotels marquee carousel -->
+    <RoomsCarousel {locale} />
+
+    <!-- 4. Proposals grid (Hotels / Wellness / Events) -->
+    <ProposalsGrid {locale} />
+
+    <!-- 4. Offers strip (empty for now; populated via SSR API later) -->
+    <OffersStrip {locale} offers={[]} />
+
+    <!-- 5. Instagram feed -->
+    <InstagramFeed {locale} />
+  </main>
+
+  <Footer {locale} />
+  <FloatingWhatsApp {locale} />
+</BaseLayout>
