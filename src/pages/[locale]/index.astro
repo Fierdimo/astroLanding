@@ -14,6 +14,7 @@ import InstagramFeed from '@/components/home/InstagramFeed.astro';
 import RoomsCarousel from '@/components/home/RoomsCarousel.astro';
 import Testimonials from '@/components/home/Testimonials.astro';
 import WebSiteJsonLd from '@/components/seo/WebSiteJsonLd.astro';
+import { mockOffers } from '@/data/mockOffers';
 
 /** Static paths for all 5 locales */
 export function getStaticPaths() {
@@ -52,8 +53,8 @@ const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
     <!-- 4. Proposals grid (Hotels / Wellness / Events) -->
     <ProposalsGrid {locale} />
 
-    <!-- 4. Offers strip (empty for now; populated via SSR API later) -->
-    <OffersStrip {locale} offers={[]} />
+    <!-- 4. Offers strip — top 3 mock offers, populated at build time -->
+    <OffersStrip {locale} offers={mockOffers.slice(0, 3)} />
 
     <!-- 5. Guest testimonials -->
     <Testimonials {locale} />

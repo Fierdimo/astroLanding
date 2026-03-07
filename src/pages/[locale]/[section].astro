@@ -18,8 +18,6 @@ import OffersIsland from '@/components/offers/OffersIsland';
 import { LOCALES, PATHNAMES, getHomeUrl, getLocalePath, type Locale } from '@/i18n/config';
 
 // Explicitly retain the OffersIsland import (used as React island in template)
-const _islands = { OffersIsland } as const;
-void _islands;
 import { loadMessages } from '@/i18n/utils';
 import { hotels } from '@/data/hotels';
 
@@ -212,7 +210,19 @@ const regions = [
         </section>
 
         <div class="py-section container mx-auto px-4 sm:px-6 lg:px-8">
-          <p class="text-brand-deep/40 text-sm">{offersT.noOffers}</p>
+          <OffersIsland
+            client:visible
+            labels={{
+              noOffers:   offersT.noOffers,
+              minStay:    offersT.minStay,
+              validUntil: offersT.validUntil,
+              filterAll:  offersT.filterAll,
+              bookNow:    common.bookNow,
+              from:       common.from,
+              perNight:   common.perNight,
+              loading:    common.loading,
+            }}
+          />
         </div>
       </div>
     )}
