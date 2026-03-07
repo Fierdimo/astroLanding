@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface Labels {
   name: string;
@@ -23,6 +23,13 @@ interface Props {
 export default function ContactForm({ labels, locale }: Props) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [selectedSubject, setSelectedSubject] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const subj = params.get('subject') ?? '';
+    if (subj && labels.subjects[subj]) setSelectedSubject(subj);
+  }, [labels.subjects]);
 
   function validate(data: FormData) {
     const e: Record<string, string> = {};
@@ -98,7 +105,7 @@ export default function ContactForm({ labels, locale }: Props) {
         <label htmlFor="cf-subject" className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-brand-deep/60">
           {labels.subject}
         </label>
-        <select id="cf-subject" name="subject" defaultValue="" className={inputClass('subject')}>
+        <select id="cf-subject" name="subject" value={selectedSubject} onChange={(e) => setSelectedSubject(e.target.value)} className={inputClass('subject')}>
           <option value="" disabled>{labels.subject}</option>
           {Object.entries(labels.subjects).map(([key, val]) => (
             <option key={key} value={key}>{val}</option>

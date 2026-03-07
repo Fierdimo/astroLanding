@@ -15,7 +15,7 @@ import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.astro';
 import HotelCard from '@/components/hotels/HotelCard.astro';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import OffersIsland from '@/components/offers/OffersIsland';
-import { LOCALES, PATHNAMES, getHomeUrl, type Locale } from '@/i18n/config';
+import { LOCALES, PATHNAMES, getHomeUrl, getLocalePath, type Locale } from '@/i18n/config';
 
 // Explicitly retain the OffersIsland import (used as React island in template)
 const _islands = { OffersIsland } as const;
@@ -297,7 +297,7 @@ const regions = [
               </p>
             </div>
             <a
-              href="mailto:spa@swadeshi.it"
+              href={`${getLocalePath('contact', locale)}?subject=reservation`}
               class="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-deep px-8 py-3 text-sm font-semibold uppercase tracking-widest text-brand-white hover:opacity-90 transition-opacity"
             >
               {String(wellnessT.bookSpa ?? 'Prenota')}
@@ -368,7 +368,7 @@ const regions = [
             <h2 class="font-display text-fluid-2xl font-light text-brand-deep">{eventsT.contactTitle}</h2>
             <p class="text-brand-deep/60 leading-relaxed max-w-lg">{eventsT.pageDescription}</p>
             <a
-              href={`mailto:events@swadeshi.it`}
+              href={`${getLocalePath('contact', locale)}?subject=events`}
               class="inline-flex items-center gap-2 self-start rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold uppercase tracking-widest text-brand-deep hover:opacity-90 transition-opacity"
             >
               {eventsT.contactCta}
@@ -411,7 +411,7 @@ const regions = [
                 {String(careersT.intro)}
               </p>
               <a
-                href="mailto:careers@swadeshi.it"
+                href={`${getLocalePath('contact', locale)}?subject=careers`}
                 class="inline-flex items-center gap-2 self-start rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold uppercase tracking-widest text-brand-deep hover:opacity-90 transition-opacity"
               >
                 {String(careersT.apply)}
