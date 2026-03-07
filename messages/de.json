@@ -23,6 +23,19 @@
     "offers": "Angebote",
     "careers": "Karriere"
   },
+  "cookie": {
+    "text": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern und den Website-Traffic zu analysieren. Sie können wählen, ob Sie diese akzeptieren oder ablehnen möchten.",
+    "accept": "Alle akzeptieren",
+    "reject": "Nur essenzielle",
+    "policy": "Datenschutzerklärung"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Seite nicht gefunden",
+    "subtitle": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "cta": "Zur Startseite",
+    "ctaHotels": "Hotels entdecken"
+  },
   "hero": {
     "scrollHint": "Scrollen"
   },
@@ -35,7 +48,8 @@
     "offersTitle": "Aktuelle Angebote",
     "instagramTitle": "Folgen Sie uns auf Instagram",
     "instagramHandle": "@swadeshi_hotels",
-    "hotelsTitle": "Unsere Reiseziele"
+    "hotelsTitle": "Unsere Reiseziele",
+    "testimonialsTitle": "Stimmen unserer G\u00e4ste"
   },
   "search": {
     "title": "Unterkunft finden",
@@ -82,7 +96,9 @@
       "tisane": "Kräutertee-Lounge",
       "treatment": "Körperbehandlungen",
       "gym": "Fitnessstudio"
-    }
+    },
+    "treatmentsTitle": "Unsere Wellness-Angebote",
+    "bookSpa": "SPA-Erlebnis buchen"
   },
   "events": {
     "pageTitle": "Kongresse & Veranstaltungen",
@@ -157,6 +173,10 @@
     "careers": {
       "title": "Karriere | Swadeshi Hotels",
       "description": "Werden Sie Teil des Swadeshi Hotels Teams. Offene Stellen in allen Häusern."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung | Swadeshi Hotels",
+      "description": "Informationen zur Verarbeitung personenbezogener Daten durch Swadeshi Hotels gemäß EU-Verordnung 2016/679 (DSGVO)."
     }
   }
 }

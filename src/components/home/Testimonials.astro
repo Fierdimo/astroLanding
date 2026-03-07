@@ -1,0 +1,137 @@
+---
+import type { Locale } from '@/i18n/config';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const titles: Record<string, string> = {
+  it: 'Le Voci dei Nostri Ospiti',
+  en: 'Voices of Our Guests',
+  de: 'Stimmen unserer Gäste',
+  fr: 'Nos Clients Témoignent',
+  es: 'Nuestros Huéspedes Opinan',
+};
+
+const subtitle: Record<string, string> = {
+  it: 'Cosa dicono di noi',
+  en: 'What our guests say',
+  de: 'Was unsere Gäste sagen',
+  fr: 'Ce que disent nos clients',
+  es: 'Lo que dicen nuestros huéspedes',
+};
+
+type Review = {
+  text: Record<string, string>;
+  author: string;
+  hotel: string;
+  location: string;
+  rating: 5;
+};
+
+const reviews: Review[] = [
+  {
+    text: {
+      it: 'Un\'esperienza straordinaria. La SPA Relaksasi del Parc Hotel Posta è semplicemente magica — professionalità, atmosfera e trattamenti di altissimo livello. Ritorneremo sicuramente.',
+      en: 'An extraordinary experience. The Relaksasi SPA at Parc Hotel Posta is simply magical — professionalism, atmosphere and top-quality treatments. We will definitely return.',
+      de: 'Ein außergewöhnliches Erlebnis. Der Relaksasi SPA im Parc Hotel Posta ist einfach magisch — Professionalität, Atmosphäre und Behandlungen auf höchstem Niveau.',
+      fr: 'Une expérience extraordinaire. Le SPA Relaksasi du Parc Hotel Posta est tout simplement magique — professionnalisme, ambiance et soins de très haute qualité.',
+      es: 'Una experiencia extraordinaria. El SPA Relaksasi del Parc Hotel Posta es simplemente mágico: profesionalidad, ambiente y tratamientos de altísimo nivel. Volveremos seguro.',
+    },
+    author: 'Elena M.',
+    hotel: 'Parc Hotel Posta',
+    location: 'Milano, Italia',
+    rating: 5,
+  },
+  {
+    text: {
+      it: 'Porto Laconia è il posto perfetto per dimenticarsi del mondo. Il mare cristallino, gli appartamenti spaziosi e uno staff gentilissimo. Un angolo di paradiso in Sardegna.',
+      en: 'Porto Laconia is the perfect place to forget about the world. Crystal-clear sea, spacious apartments and incredibly friendly staff. A piece of paradise in Sardinia.',
+      de: 'Porto Laconia ist der perfekte Ort, um die Welt zu vergessen. Kristallklares Meer, geräumige Apartments und unglaublich freundliches Personal. Ein Stück Paradies auf Sardinien.',
+      fr: 'Porto Laconia est l\'endroit idéal pour oublier le monde. Mer cristalline, appartements spacieux et un personnel extrêmement sympathique. Un coin de paradis en Sardaigne.',
+      es: 'Porto Laconia es el lugar perfecto para olvidarse del mundo. Mar cristalino, apartamentos amplios y un personal muy amable. Un rincón del paraíso en Cerdeña.',
+    },
+    author: 'Thomas & Sarah B.',
+    hotel: 'Porto Laconia',
+    location: 'München, Germany',
+    rating: 5,
+  },
+  {
+    text: {
+      it: 'La Rondinaia è stata la nostra base perfetta per il congresso aziendale. Struttura moderna, catering impeccabile e un\'organizzazione senza sbavature. Complimenti a tutto lo staff.',
+      en: 'La Rondinaia was our perfect base for the corporate congress. Modern facilities, impeccable catering and flawless organisation. Congratulations to the entire team.',
+      de: 'La Rondinaia war unsere perfekte Basis für unseren Firmenkongress. Moderne Einrichtungen, tadellose Küche und reibungsloser Ablauf. Herzlichen Glückwunsch an das gesamte Team.',
+      fr: 'La Rondinaia a été notre base idéale pour notre congrès d\'entreprise. Installations modernes, restauration irréprochable et organisation parfaite. Félicitations à toute l\'équipe.',
+      es: 'La Rondinaia fue nuestra base perfecta para el congreso empresarial. Instalaciones modernas, catering impecable y organización impecable. Felicitaciones a todo el equipo.',
+    },
+    author: 'Dr. Marco F.',
+    hotel: 'La Rondinaia in Eurocongressi Hotel',
+    location: 'Roma, Italia',
+    rating: 5,
+  },
+  {
+    text: {
+      it: 'Il Green Park Hotel è esattamente quello che cercavamo: posizione perfetta sulla Costa Smeralda, piscina bellissima e colazione curatissima. Il personale è attento e discreto.',
+      en: 'Green Park Hotel was exactly what we were looking for: perfect location on Costa Smeralda, beautiful pool and an excellent breakfast. The staff are attentive and discreet.',
+      de: 'Das Green Park Hotel war genau das, was wir gesucht haben: perfekte Lage an der Costa Smeralda, schöner Pool und ausgezeichnetes Frühstück. Das Personal ist aufmerksam und diskret.',
+      fr: 'Le Green Park Hotel était exactement ce que nous cherchions : emplacement idéal en Costa Smeralda, belle piscine et excellent petit-déjeuner. Le personnel est attentif et discret.',
+      es: 'El Green Park Hotel era exactamente lo que buscábamos: ubicación perfecta en la Costa Esmeralda, piscina hermosa y un desayuno excelente. El personal es atento y discreto.',
+    },
+    author: 'Isabelle D.',
+    hotel: 'Green Park Hotel',
+    location: 'Lyon, France',
+    rating: 5,
+  },
+];
+---
+
+<section class="py-section bg-brand-sand" aria-labelledby="testimonials-heading">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Heading -->
+    <div class="mb-14 text-center" data-scroll-reveal>
+      <div class="mb-4 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-8 bg-brand-accent"></span>
+        <span class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">{subtitle[locale] ?? subtitle.it}</span>
+        <span class="h-px w-8 bg-brand-accent"></span>
+      </div>
+      <h2 id="testimonials-heading" class="font-display text-fluid-2xl font-light text-brand-deep">
+        {titles[locale] ?? titles.it}
+      </h2>
+    </div>
+
+    <!-- Review cards -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" data-scroll-reveal data-sr-stagger>
+      {reviews.map((r) => (
+        <blockquote class="flex flex-col gap-5 rounded-2xl bg-brand-white px-6 py-7 shadow-sm">
+          <!-- Stars -->
+          <div class="flex gap-1" aria-label={`${r.rating}/5`} role="img">
+            {Array.from({ length: r.rating }).map(() => (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9a96e" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Review text -->
+          <p class="flex-grow text-sm leading-relaxed text-brand-deep/70 italic">
+            "{r.text[locale] ?? r.text.it}"
+          </p>
+
+          <!-- Divider -->
+          <span class="h-px w-8 bg-brand-accent/40" aria-hidden="true"></span>
+
+          <!-- Author -->
+          <footer class="flex flex-col gap-0.5">
+            <span class="text-sm font-semibold text-brand-deep">{r.author}</span>
+            <span class="text-xs font-medium text-brand-accent">{r.hotel}</span>
+            <span class="text-xs text-brand-deep/40">{r.location}</span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+
+  </div>
+</section>

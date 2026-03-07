@@ -1,0 +1,603 @@
+---
+/**
+ * privacy-policy.astro — Static Privacy Policy page (GDPR-compliant)
+ * Routes: /it/privacy-policy  /en/privacy-policy  /de/privacy-policy  /fr/privacy-policy  /es/privacy-policy
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.astro';
+import { LOCALES, type Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = await loadMessages(locale);
+const meta = (t.metadata as Record<string, Record<string, string>>).privacy ?? {
+  title: 'Privacy Policy',
+  description: 'Informativa sul trattamento dei dati personali — Swadeshi Hotels.',
+};
+
+type Section = { id: string; title: string; content: string };
+type PrivacyContent = {
+  pageTitle: string;
+  lastUpdated: string;
+  intro: string;
+  sections: Section[];
+};
+
+const content: Record<string, PrivacyContent> = {
+  it: {
+    pageTitle: 'Informativa sulla Privacy',
+    lastUpdated: 'Ultimo aggiornamento: 7 marzo 2026',
+    intro:
+      'Il presente documento descrive le modalità di trattamento dei dati personali degli utenti che visitano il sito <strong>www.swadeshi.it</strong>, gestito da Swadeshi S.p.A., in conformità al Regolamento (UE) 2016/679 (GDPR) e alla normativa italiana vigente.',
+    sections: [
+      {
+        id: 'titolare',
+        title: '1. Titolare del Trattamento',
+        content: `<p><strong>Swadeshi S.p.A.</strong><br>Via Duomo 1 — 80138 Napoli (NA), Italia<br>P.IVA: 12345678901<br>E-mail: <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a></p><p class="mt-3">Per qualsiasi richiesta relativa al trattamento dei dati personali è possibile contattare il Titolare all'indirizzo sopra indicato.</p>`,
+      },
+      {
+        id: 'dati-raccolti',
+        title: '2. Dati Raccolti',
+        content: `<p>Il sito raccoglie le seguenti categorie di dati personali:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Dati di navigazione</strong>: indirizzo IP, tipo di browser, sistema operativo, pagine visitate, orari di accesso — raccolti automaticamente dai sistemi informatici.</li>
+  <li><strong>Cookie analitici</strong>: tramite Google Analytics 4 (con IP anonimizzato), attivati solo previo consenso esplicito.</li>
+  <li><strong>Dati di prenotazione</strong>: nome, cognome, indirizzo e-mail, numero di telefono e dati di pagamento, raccolti tramite il motore di prenotazione BookingExpert.</li>
+  <li><strong>Dati per la newsletter</strong>: indirizzo e-mail fornito volontariamente tramite il form di iscrizione.</li>
+  <li><strong>Dati di contatto</strong>: qualsiasi informazione fornita volontariamente tramite moduli di contatto o comunicazioni via e-mail.</li>
+</ul>`,
+      },
+      {
+        id: 'finalita',
+        title: '3. Finalità e Basi Giuridiche',
+        content: `<table class="w-full text-sm mt-2 border-collapse">
+  <thead><tr class="bg-brand-sand"><th class="text-left p-3 font-semibold">Finalità</th><th class="text-left p-3 font-semibold">Base giuridica (GDPR art. 6)</th></tr></thead>
+  <tbody>
+    <tr class="border-b border-brand-sand"><td class="p-3">Prenotazione alberghiera</td><td class="p-3">Esecuzione del contratto — lett. b</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Analisi del sito web</td><td class="p-3">Consenso / Interesse legittimo — lett. a / f</td></tr>
+    <tr class="border-b border-brand-sand"><td class="p-3">Invio newsletter</td><td class="p-3">Consenso — lett. a</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Risposta a richieste di contatto</td><td class="p-3">Interesse legittimo — lett. f</td></tr>
+    <tr><td class="p-3">Adempimento obblighi legali</td><td class="p-3">Obbligo legale — lett. c</td></tr>
+  </tbody>
+</table>`,
+      },
+      {
+        id: 'conservazione',
+        title: '4. Conservazione dei Dati',
+        content: `<ul class="list-disc pl-6 space-y-2">
+  <li><strong>Dati di prenotazione</strong>: 10 anni (obblighi fiscali e contabili)</li>
+  <li><strong>Dati di navigazione e analytics</strong>: 14 mesi (impostazione predefinita Google Analytics)</li>
+  <li><strong>Dati newsletter</strong>: fino alla revoca del consenso</li>
+  <li><strong>Dati di contatto</strong>: 24 mesi dall'ultima interazione</li>
+</ul>`,
+      },
+      {
+        id: 'terze-parti',
+        title: '5. Destinatari e Terze Parti',
+        content: `<p>I dati personali possono essere comunicati ai seguenti soggetti:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Vercel Inc.</strong> (hosting e CDN, USA) — trasferimento regolato da Clausole Contrattuali Standard UE</li>
+  <li><strong>Google Ireland Ltd.</strong> — Google Analytics 4, con funzionalità di anonimizzazione IP</li>
+  <li><strong>BookingExpert S.r.l.</strong> — motore di prenotazione alberghiera</li>
+  <li><strong>Brevo SAS</strong> — piattaforma per l'invio di newsletter</li>
+</ul>
+<p class="mt-3">I dati non vengono venduti né ceduti a terzi per finalità di marketing senza previo consenso.</p>`,
+      },
+      {
+        id: 'trasferimenti',
+        title: '6. Trasferimenti Internazionali',
+        content: `<p>Alcuni fornitori di servizi (Vercel, Google) hanno sede negli Stati Uniti. I trasferimenti di dati verso Paesi extra-UE sono regolati dalle <strong>Clausole Contrattuali Standard</strong> approvate dalla Commissione Europea (art. 46 GDPR), che garantiscono un livello di protezione adeguato.</p>`,
+      },
+      {
+        id: 'diritti',
+        title: '7. I Tuoi Diritti',
+        content: `<p>Ai sensi degli artt. 15–22 del GDPR, l'interessato ha diritto di:</p>
+<ul class="list-disc pl-6 mt-2 space-y-1">
+  <li><strong>Accesso</strong> — ottenere conferma del trattamento e copia dei dati</li>
+  <li><strong>Rettifica</strong> — correggere dati inesatti o incompleti</li>
+  <li><strong>Cancellazione</strong> — ottenere la cancellazione dei dati ("diritto all'oblio")</li>
+  <li><strong>Limitazione</strong> — limitare il trattamento in determinati casi</li>
+  <li><strong>Portabilità</strong> — ricevere i propri dati in formato strutturato</li>
+  <li><strong>Opposizione</strong> — opporsi al trattamento basato su interesse legittimo</li>
+  <li><strong>Revoca del consenso</strong> — in qualsiasi momento, senza pregiudizio per la liceità del trattamento pregresso</li>
+</ul>
+<p class="mt-3">Per esercitare tali diritti scrivere a <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a>. È possibile altresì proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" class="text-brand-accent hover:underline">www.garanteprivacy.it</a>).</p>`,
+      },
+      {
+        id: 'cookie',
+        title: '8. Cookie',
+        content: `<p>Il sito utilizza:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Cookie tecnici</strong>: necessari al funzionamento del sito (sessione, preferenze lingua). Non richiedono consenso.</li>
+  <li><strong>Cookie analitici</strong>: Google Analytics 4 con IP anonimizzato, attivati solo dopo il consenso tramite il banner cookie.</li>
+</ul>
+<p class="mt-3">Le preferenze possono essere gestite tramite il banner cookie visualizzato alla prima visita o attraverso le impostazioni del browser.</p>`,
+      },
+      {
+        id: 'modifiche',
+        title: '9. Modifiche alla Presente Informativa',
+        content: `<p>Il Titolare si riserva il diritto di modificare la presente informativa in qualsiasi momento, anche in considerazione di eventuali modifiche normative. Le modifiche saranno pubblicate su questa pagina con l'aggiornamento della data di ultima revisione. Si invita a consultare periodicamente questa pagina.</p>`,
+      },
+    ],
+  },
+
+  en: {
+    pageTitle: 'Privacy Policy',
+    lastUpdated: 'Last updated: March 7, 2026',
+    intro:
+      'This document describes how <strong>Swadeshi S.p.A.</strong> ("Controller") processes the personal data of users who visit <strong>www.swadeshi.it</strong>, in compliance with EU Regulation 2016/679 (GDPR) and applicable Italian law.',
+    sections: [
+      {
+        id: 'controller',
+        title: '1. Data Controller',
+        content: `<p><strong>Swadeshi S.p.A.</strong><br>Via Duomo 1 — 80138 Naples (NA), Italy<br>VAT no.: 12345678901<br>E-mail: <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a></p><p class="mt-3">For any request concerning the processing of your personal data, please contact the Controller at the address above.</p>`,
+      },
+      {
+        id: 'data-collected',
+        title: '2. Data We Collect',
+        content: `<p>The site collects the following categories of personal data:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Navigation data</strong>: IP address, browser type, operating system, pages visited, access times — collected automatically.</li>
+  <li><strong>Analytics cookies</strong>: via Google Analytics 4 (anonymised IP), only after explicit consent.</li>
+  <li><strong>Booking data</strong>: name, e-mail, phone, payment details — collected via the BookingExpert booking engine.</li>
+  <li><strong>Newsletter data</strong>: e-mail address provided voluntarily via the subscription form.</li>
+  <li><strong>Contact data</strong>: any information voluntarily provided via contact forms or e-mail.</li>
+</ul>`,
+      },
+      {
+        id: 'purposes',
+        title: '3. Purposes & Legal Basis',
+        content: `<table class="w-full text-sm mt-2 border-collapse">
+  <thead><tr class="bg-brand-sand"><th class="text-left p-3 font-semibold">Purpose</th><th class="text-left p-3 font-semibold">Legal basis (GDPR Art. 6)</th></tr></thead>
+  <tbody>
+    <tr class="border-b border-brand-sand"><td class="p-3">Hotel booking</td><td class="p-3">Performance of a contract — (b)</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Website analytics</td><td class="p-3">Consent / Legitimate interest — (a) / (f)</td></tr>
+    <tr class="border-b border-brand-sand"><td class="p-3">Newsletter sending</td><td class="p-3">Consent — (a)</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Responding to enquiries</td><td class="p-3">Legitimate interest — (f)</td></tr>
+    <tr><td class="p-3">Compliance with legal obligations</td><td class="p-3">Legal obligation — (c)</td></tr>
+  </tbody>
+</table>`,
+      },
+      {
+        id: 'retention',
+        title: '4. Retention Periods',
+        content: `<ul class="list-disc pl-6 space-y-2">
+  <li><strong>Booking data</strong>: 10 years (tax and accounting obligations)</li>
+  <li><strong>Navigation / analytics data</strong>: 14 months (Google Analytics default)</li>
+  <li><strong>Newsletter data</strong>: until consent is withdrawn</li>
+  <li><strong>Contact data</strong>: 24 months from last interaction</li>
+</ul>`,
+      },
+      {
+        id: 'third-parties',
+        title: '5. Third Parties & Recipients',
+        content: `<p>Personal data may be shared with:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Vercel Inc.</strong> (hosting & CDN, USA) — transfer governed by EU Standard Contractual Clauses</li>
+  <li><strong>Google Ireland Ltd.</strong> — Google Analytics 4 with IP anonymisation</li>
+  <li><strong>BookingExpert S.r.l.</strong> — hotel booking engine</li>
+  <li><strong>Brevo SAS</strong> — newsletter delivery platform</li>
+</ul>
+<p class="mt-3">Data is never sold or disclosed to third parties for marketing purposes without prior consent.</p>`,
+      },
+      {
+        id: 'transfers',
+        title: '6. International Transfers',
+        content: `<p>Some service providers (Vercel, Google) are based in the United States. Transfers to countries outside the EU are governed by <strong>Standard Contractual Clauses</strong> approved by the European Commission (GDPR Art. 46), ensuring an adequate level of data protection.</p>`,
+      },
+      {
+        id: 'rights',
+        title: '7. Your Rights',
+        content: `<p>Under Arts. 15–22 GDPR you have the right to:</p>
+<ul class="list-disc pl-6 mt-2 space-y-1">
+  <li><strong>Access</strong> — obtain confirmation of processing and a copy of your data</li>
+  <li><strong>Rectification</strong> — correct inaccurate or incomplete data</li>
+  <li><strong>Erasure</strong> — request deletion of your data ("right to be forgotten")</li>
+  <li><strong>Restriction</strong> — limit processing in specific circumstances</li>
+  <li><strong>Data portability</strong> — receive your data in a structured format</li>
+  <li><strong>Objection</strong> — object to processing based on legitimate interest</li>
+  <li><strong>Withdrawal of consent</strong> — at any time, without affecting the lawfulness of prior processing</li>
+</ul>
+<p class="mt-3">To exercise these rights write to <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a>. You may also lodge a complaint with the Italian Data Protection Authority (Garante) at <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" class="text-brand-accent hover:underline">www.garanteprivacy.it</a>.</p>`,
+      },
+      {
+        id: 'cookies',
+        title: '8. Cookies',
+        content: `<p>The site uses:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Technical cookies</strong>: required for the site to function (session, language preference). No consent needed.</li>
+  <li><strong>Analytics cookies</strong>: Google Analytics 4 with anonymised IP, activated only after consent via the cookie banner.</li>
+</ul>
+<p class="mt-3">Manage your preferences through the cookie banner shown on your first visit or via your browser settings.</p>`,
+      },
+      {
+        id: 'changes',
+        title: '9. Changes to This Policy',
+        content: `<p>We reserve the right to amend this Privacy Policy at any time, including to reflect regulatory changes. Any amendments will be published on this page with an updated revision date. We encourage you to review this page periodically.</p>`,
+      },
+    ],
+  },
+
+  de: {
+    pageTitle: 'Datenschutzerklärung',
+    lastUpdated: 'Letzte Aktualisierung: 7. März 2026',
+    intro:
+      'Dieses Dokument beschreibt, wie <strong>Swadeshi S.p.A.</strong> („Verantwortlicher") personenbezogene Daten der Nutzer verarbeitet, die <strong>www.swadeshi.it</strong> besuchen, in Übereinstimmung mit der EU-Verordnung 2016/679 (DSGVO) und dem anwendbaren italienischen Recht.',
+    sections: [
+      {
+        id: 'verantwortlicher',
+        title: '1. Verantwortlicher',
+        content: `<p><strong>Swadeshi S.p.A.</strong><br>Via Duomo 1 — 80138 Neapel (NA), Italien<br>USt-IdNr.: 12345678901<br>E-Mail: <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a></p><p class="mt-3">Für Anfragen zur Verarbeitung Ihrer personenbezogenen Daten wenden Sie sich bitte an den Verantwortlichen unter der oben genannten Adresse.</p>`,
+      },
+      {
+        id: 'erhobene-daten',
+        title: '2. Erhobene Daten',
+        content: `<p>Die Website erhebt folgende Kategorien personenbezogener Daten:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Nutzungsdaten</strong>: IP-Adresse, Browsertyp, Betriebssystem, besuchte Seiten, Zugriffszeiten — automatisch erhoben.</li>
+  <li><strong>Analyse-Cookies</strong>: über Google Analytics 4 (anonymisierte IP), nur nach ausdrücklicher Einwilligung.</li>
+  <li><strong>Buchungsdaten</strong>: Name, E-Mail, Telefon, Zahlungsdaten — erhoben über das Buchungssystem BookingExpert.</li>
+  <li><strong>Newsletter-Daten</strong>: E-Mail-Adresse, freiwillig über das Anmeldeformular angegeben.</li>
+  <li><strong>Kontaktdaten</strong>: alle freiwillig über Kontaktformulare oder E-Mail übermittelten Informationen.</li>
+</ul>`,
+      },
+      {
+        id: 'zwecke',
+        title: '3. Zwecke und Rechtsgrundlagen',
+        content: `<table class="w-full text-sm mt-2 border-collapse">
+  <thead><tr class="bg-brand-sand"><th class="text-left p-3 font-semibold">Zweck</th><th class="text-left p-3 font-semibold">Rechtsgrundlage (DSGVO Art. 6)</th></tr></thead>
+  <tbody>
+    <tr class="border-b border-brand-sand"><td class="p-3">Hotelbuchung</td><td class="p-3">Vertragserfüllung — Abs. 1 lit. b</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Website-Analyse</td><td class="p-3">Einwilligung / Berechtigtes Interesse — lit. a / f</td></tr>
+    <tr class="border-b border-brand-sand"><td class="p-3">Newsletter-Versand</td><td class="p-3">Einwilligung — lit. a</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Bearbeitung von Anfragen</td><td class="p-3">Berechtigtes Interesse — lit. f</td></tr>
+    <tr><td class="p-3">Erfüllung gesetzlicher Pflichten</td><td class="p-3">Rechtliche Verpflichtung — lit. c</td></tr>
+  </tbody>
+</table>`,
+      },
+      {
+        id: 'speicherdauer',
+        title: '4. Speicherdauer',
+        content: `<ul class="list-disc pl-6 space-y-2">
+  <li><strong>Buchungsdaten</strong>: 10 Jahre (steuerrechtliche und buchhalterische Pflichten)</li>
+  <li><strong>Nutzungs-/Analysedaten</strong>: 14 Monate (Google Analytics Standard)</li>
+  <li><strong>Newsletter-Daten</strong>: bis zum Widerruf der Einwilligung</li>
+  <li><strong>Kontaktdaten</strong>: 24 Monate nach letztem Kontakt</li>
+</ul>`,
+      },
+      {
+        id: 'empfaenger',
+        title: '5. Empfänger und Dritte',
+        content: `<p>Personenbezogene Daten können an folgende Empfänger weitergegeben werden:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Vercel Inc.</strong> (Hosting & CDN, USA) — Übermittlung auf Basis von EU-Standardvertragsklauseln</li>
+  <li><strong>Google Ireland Ltd.</strong> — Google Analytics 4 mit IP-Anonymisierung</li>
+  <li><strong>BookingExpert S.r.l.</strong> — Hotelbuchungssystem</li>
+  <li><strong>Brevo SAS</strong> — Newsletter-Versandplattform</li>
+</ul>
+<p class="mt-3">Daten werden ohne vorherige Einwilligung weder verkauft noch zu Marketingzwecken an Dritte weitergegeben.</p>`,
+      },
+      {
+        id: 'uebermittlungen',
+        title: '6. Internationale Datenübermittlungen',
+        content: `<p>Einige Dienstleister (Vercel, Google) haben ihren Sitz in den USA. Datenübermittlungen in Länder außerhalb der EU erfolgen auf Grundlage der von der EU-Kommission genehmigten <strong>Standardvertragsklauseln</strong> (DSGVO Art. 46), die ein angemessenes Datenschutzniveau gewährleisten.</p>`,
+      },
+      {
+        id: 'rechte',
+        title: '7. Ihre Rechte',
+        content: `<p>Gemäß Art. 15–22 DSGVO haben Sie das Recht auf:</p>
+<ul class="list-disc pl-6 mt-2 space-y-1">
+  <li><strong>Auskunft</strong> — Bestätigung der Verarbeitung und Kopie Ihrer Daten</li>
+  <li><strong>Berichtigung</strong> — Korrektur unrichtiger oder unvollständiger Daten</li>
+  <li><strong>Löschung</strong> — Löschung Ihrer Daten („Recht auf Vergessenwerden")</li>
+  <li><strong>Einschränkung</strong> — Einschränkung der Verarbeitung in bestimmten Fällen</li>
+  <li><strong>Datenübertragbarkeit</strong> — Erhalt Ihrer Daten in einem strukturierten Format</li>
+  <li><strong>Widerspruch</strong> — Widerspruch gegen eine auf berechtigtem Interesse basierende Verarbeitung</li>
+  <li><strong>Widerruf der Einwilligung</strong> — jederzeit, ohne Auswirkung auf die Rechtmäßigkeit früherer Verarbeitungen</li>
+</ul>
+<p class="mt-3">Um Ihre Rechte auszuüben, schreiben Sie an <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a>. Sie können auch bei der zuständigen Datenschutzbehörde Beschwerde einlegen.</p>`,
+      },
+      {
+        id: 'cookies',
+        title: '8. Cookies',
+        content: `<p>Die Website verwendet:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Technisch notwendige Cookies</strong>: für den Betrieb der Website erforderlich (Sitzung, Spracheinstellung). Keine Einwilligung erforderlich.</li>
+  <li><strong>Analyse-Cookies</strong>: Google Analytics 4 mit anonymisierter IP, nur nach Einwilligung über das Cookie-Banner aktiviert.</li>
+</ul>
+<p class="mt-3">Verwalten Sie Ihre Einstellungen über das Cookie-Banner beim ersten Besuch oder über Ihre Browsereinstellungen.</p>`,
+      },
+      {
+        id: 'aenderungen',
+        title: '9. Änderungen dieser Erklärung',
+        content: `<p>Wir behalten uns vor, diese Datenschutzerklärung jederzeit zu ändern, auch aufgrund gesetzlicher Neuerungen. Änderungen werden auf dieser Seite mit aktualisiertem Datum veröffentlicht. Bitte prüfen Sie diese Seite regelmäßig.</p>`,
+      },
+    ],
+  },
+
+  fr: {
+    pageTitle: 'Politique de Confidentialité',
+    lastUpdated: 'Dernière mise à jour : 7 mars 2026',
+    intro:
+      'Ce document décrit comment <strong>Swadeshi S.p.A.</strong> (« Responsable du traitement ») traite les données personnelles des utilisateurs qui visitent <strong>www.swadeshi.it</strong>, conformément au Règlement (UE) 2016/679 (RGPD) et au droit italien en vigueur.',
+    sections: [
+      {
+        id: 'responsable',
+        title: '1. Responsable du Traitement',
+        content: `<p><strong>Swadeshi S.p.A.</strong><br>Via Duomo 1 — 80138 Naples (NA), Italie<br>TVA : 12345678901<br>E-mail : <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a></p><p class="mt-3">Pour toute demande concernant le traitement de vos données personnelles, veuillez contacter le responsable à l'adresse ci-dessus.</p>`,
+      },
+      {
+        id: 'donnees-collectees',
+        title: '2. Données Collectées',
+        content: `<p>Le site collecte les catégories de données personnelles suivantes :</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Données de navigation</strong> : adresse IP, type de navigateur, système d'exploitation, pages consultées, horodatages — collectés automatiquement.</li>
+  <li><strong>Cookies analytiques</strong> : via Google Analytics 4 (IP anonymisée), uniquement après consentement explicite.</li>
+  <li><strong>Données de réservation</strong> : nom, e-mail, téléphone, données de paiement — collectées via le moteur de réservation BookingExpert.</li>
+  <li><strong>Données newsletter</strong> : adresse e-mail fournie volontairement via le formulaire d'inscription.</li>
+  <li><strong>Données de contact</strong> : toute information fournie volontairement via formulaires ou e-mail.</li>
+</ul>`,
+      },
+      {
+        id: 'finalites',
+        title: '3. Finalités et Bases Légales',
+        content: `<table class="w-full text-sm mt-2 border-collapse">
+  <thead><tr class="bg-brand-sand"><th class="text-left p-3 font-semibold">Finalité</th><th class="text-left p-3 font-semibold">Base légale (RGPD art. 6)</th></tr></thead>
+  <tbody>
+    <tr class="border-b border-brand-sand"><td class="p-3">Réservation hôtelière</td><td class="p-3">Exécution d'un contrat — (b)</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Analyse du site web</td><td class="p-3">Consentement / Intérêt légitime — (a) / (f)</td></tr>
+    <tr class="border-b border-brand-sand"><td class="p-3">Envoi de newsletter</td><td class="p-3">Consentement — (a)</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Réponse aux demandes</td><td class="p-3">Intérêt légitime — (f)</td></tr>
+    <tr><td class="p-3">Obligations légales</td><td class="p-3">Obligation légale — (c)</td></tr>
+  </tbody>
+</table>`,
+      },
+      {
+        id: 'conservation',
+        title: '4. Durée de Conservation',
+        content: `<ul class="list-disc pl-6 space-y-2">
+  <li><strong>Données de réservation</strong> : 10 ans (obligations fiscales et comptables)</li>
+  <li><strong>Données de navigation / analytique</strong> : 14 mois (paramètre Google Analytics)</li>
+  <li><strong>Données newsletter</strong> : jusqu'au retrait du consentement</li>
+  <li><strong>Données de contact</strong> : 24 mois après la dernière interaction</li>
+</ul>`,
+      },
+      {
+        id: 'tiers',
+        title: '5. Destinataires et Tiers',
+        content: `<p>Les données personnelles peuvent être communiquées aux destinataires suivants :</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Vercel Inc.</strong> (hébergement & CDN, États-Unis) — transfert encadré par les clauses contractuelles types UE</li>
+  <li><strong>Google Ireland Ltd.</strong> — Google Analytics 4 avec anonymisation de l'IP</li>
+  <li><strong>BookingExpert S.r.l.</strong> — moteur de réservation hôtelière</li>
+  <li><strong>Brevo SAS</strong> — plateforme d'envoi de newsletters</li>
+</ul>
+<p class="mt-3">Les données ne sont jamais vendues ni transmises à des tiers à des fins marketing sans consentement préalable.</p>`,
+      },
+      {
+        id: 'transferts',
+        title: '6. Transferts Internationaux',
+        content: `<p>Certains prestataires (Vercel, Google) sont établis aux États-Unis. Les transferts vers des pays hors UE sont encadrés par les <strong>clauses contractuelles types</strong> approuvées par la Commission européenne (RGPD art. 46), garantissant un niveau de protection adéquat.</p>`,
+      },
+      {
+        id: 'droits',
+        title: '7. Vos Droits',
+        content: `<p>Conformément aux art. 15 à 22 du RGPD, vous disposez des droits suivants :</p>
+<ul class="list-disc pl-6 mt-2 space-y-1">
+  <li><strong>Accès</strong> — obtenir confirmation du traitement et une copie de vos données</li>
+  <li><strong>Rectification</strong> — corriger des données inexactes ou incomplètes</li>
+  <li><strong>Effacement</strong> — demander la suppression de vos données (« droit à l'oubli »)</li>
+  <li><strong>Limitation</strong> — limiter le traitement dans certaines circonstances</li>
+  <li><strong>Portabilité</strong> — recevoir vos données dans un format structuré</li>
+  <li><strong>Opposition</strong> — vous opposer à un traitement fondé sur l'intérêt légitime</li>
+  <li><strong>Retrait du consentement</strong> — à tout moment, sans affecter la licéité des traitements antérieurs</li>
+</ul>
+<p class="mt-3">Pour exercer vos droits, écrivez à <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a>. Vous pouvez également introduire une réclamation auprès de l'autorité de contrôle compétente.</p>`,
+      },
+      {
+        id: 'cookies',
+        title: '8. Cookies',
+        content: `<p>Le site utilise :</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Cookies techniques</strong> : nécessaires au fonctionnement du site (session, préférence de langue). Aucun consentement requis.</li>
+  <li><strong>Cookies analytiques</strong> : Google Analytics 4 avec IP anonymisée, activés uniquement après consentement via la bannière cookie.</li>
+</ul>
+<p class="mt-3">Gérez vos préférences via la bannière cookie affichée lors de votre première visite ou via les paramètres de votre navigateur.</p>`,
+      },
+      {
+        id: 'modifications',
+        title: '9. Modifications de la Présente Politique',
+        content: `<p>Nous nous réservons le droit de modifier cette politique de confidentialité à tout moment, notamment pour tenir compte de l'évolution réglementaire. Toute modification sera publiée sur cette page avec une date de révision mise à jour. Nous vous invitons à consulter cette page régulièrement.</p>`,
+      },
+    ],
+  },
+
+  es: {
+    pageTitle: 'Política de Privacidad',
+    lastUpdated: 'Última actualización: 7 de marzo de 2026',
+    intro:
+      'Este documento describe cómo <strong>Swadeshi S.p.A.</strong> (en adelante, «Responsable») trata los datos personales de los usuarios que visitan <strong>www.swadeshi.it</strong>, de conformidad con el Reglamento (UE) 2016/679 (RGPD) y la legislación italiana aplicable.',
+    sections: [
+      {
+        id: 'responsable',
+        title: '1. Responsable del Tratamiento',
+        content: `<p><strong>Swadeshi S.p.A.</strong><br>Via Duomo 1 — 80138 Nápoles (NA), Italia<br>NIF: 12345678901<br>Correo: <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a></p><p class="mt-3">Para cualquier consulta sobre el tratamiento de sus datos personales, puede contactar al Responsable en la dirección indicada.</p>`,
+      },
+      {
+        id: 'datos-recogidos',
+        title: '2. Datos que Recogemos',
+        content: `<p>El sitio recoge las siguientes categorías de datos personales:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Datos de navegación</strong>: dirección IP, tipo de navegador, sistema operativo, páginas visitadas, marcas de tiempo — recogidos automáticamente.</li>
+  <li><strong>Cookies analíticas</strong>: mediante Google Analytics 4 (IP anonimizada), solo tras aceptación expresa.</li>
+  <li><strong>Datos de reserva</strong>: nombre, correo electrónico, teléfono y datos de pago — recogidos a través del motor de reservas BookingExpert.</li>
+  <li><strong>Datos de newsletter</strong>: dirección de correo electrónico facilitada voluntariamente mediante el formulario de suscripción.</li>
+  <li><strong>Datos de contacto</strong>: cualquier información facilitada voluntariamente a través de formularios o correo electrónico.</li>
+</ul>`,
+      },
+      {
+        id: 'finalidades',
+        title: '3. Finalidades y Bases Legales',
+        content: `<table class="w-full text-sm mt-2 border-collapse">
+  <thead><tr class="bg-brand-sand"><th class="text-left p-3 font-semibold">Finalidad</th><th class="text-left p-3 font-semibold">Base legal (RGPD art. 6)</th></tr></thead>
+  <tbody>
+    <tr class="border-b border-brand-sand"><td class="p-3">Reserva hotelera</td><td class="p-3">Ejecución de contrato — (b)</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Análisis del sitio web</td><td class="p-3">Consentimiento / Interés legítimo — (a) / (f)</td></tr>
+    <tr class="border-b border-brand-sand"><td class="p-3">Envío de newsletter</td><td class="p-3">Consentimiento — (a)</td></tr>
+    <tr class="border-b border-brand-sand bg-brand-sand/30"><td class="p-3">Respuesta a consultas</td><td class="p-3">Interés legítimo — (f)</td></tr>
+    <tr><td class="p-3">Obligaciones legales</td><td class="p-3">Obligación legal — (c)</td></tr>
+  </tbody>
+</table>`,
+      },
+      {
+        id: 'conservacion',
+        title: '4. Plazos de Conservación',
+        content: `<ul class="list-disc pl-6 space-y-2">
+  <li><strong>Datos de reserva</strong>: 10 años (obligaciones fiscales y contables)</li>
+  <li><strong>Datos de navegación / analítica</strong>: 14 meses (configuración predeterminada Google Analytics)</li>
+  <li><strong>Datos de newsletter</strong>: hasta la retirada del consentimiento</li>
+  <li><strong>Datos de contacto</strong>: 24 meses desde la última interacción</li>
+</ul>`,
+      },
+      {
+        id: 'terceros',
+        title: '5. Destinatarios y Terceros',
+        content: `<p>Los datos personales podrán comunicarse a los siguientes destinatarios:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Vercel Inc.</strong> (alojamiento & CDN, EE. UU.) — transferencia regulada por cláusulas contractuales tipo de la UE</li>
+  <li><strong>Google Ireland Ltd.</strong> — Google Analytics 4 con anonimización de IP</li>
+  <li><strong>BookingExpert S.r.l.</strong> — motor de reservas hoteleras</li>
+  <li><strong>Brevo SAS</strong> — plataforma de envío de newsletters</li>
+</ul>
+<p class="mt-3">Los datos no se venden ni se ceden a terceros con fines de marketing sin consentimiento previo.</p>`,
+      },
+      {
+        id: 'transferencias',
+        title: '6. Transferencias Internacionales',
+        content: `<p>Algunos proveedores (Vercel, Google) operan en Estados Unidos. Las transferencias a países fuera de la UE se rigen por las <strong>cláusulas contractuales tipo</strong> aprobadas por la Comisión Europea (RGPD art. 46), que garantizan un nivel adecuado de protección de datos.</p>`,
+      },
+      {
+        id: 'derechos',
+        title: '7. Sus Derechos',
+        content: `<p>Conforme a los arts. 15–22 del RGPD, usted tiene derecho a:</p>
+<ul class="list-disc pl-6 mt-2 space-y-1">
+  <li><strong>Acceso</strong> — obtener confirmación del tratamiento y copia de sus datos</li>
+  <li><strong>Rectificación</strong> — corregir datos inexactos o incompletos</li>
+  <li><strong>Supresión</strong> — solicitar la eliminación de sus datos («derecho al olvido»)</li>
+  <li><strong>Limitación</strong> — limitar el tratamiento en determinadas circunstancias</li>
+  <li><strong>Portabilidad</strong> — recibir sus datos en un formato estructurado</li>
+  <li><strong>Oposición</strong> — oponerse al tratamiento basado en interés legítimo</li>
+  <li><strong>Retirada del consentimiento</strong> — en cualquier momento, sin afectar a la licitud del tratamiento anterior</li>
+</ul>
+<p class="mt-3">Para ejercer estos derechos escríbanos a <a href="mailto:privacy@swadeshi.it" class="text-brand-accent hover:underline">privacy@swadeshi.it</a>. También puede presentar una reclamación ante la autoridad de control competente.</p>`,
+      },
+      {
+        id: 'cookies',
+        title: '8. Cookies',
+        content: `<p>El sitio utiliza:</p>
+<ul class="list-disc pl-6 mt-2 space-y-2">
+  <li><strong>Cookies técnicas</strong>: necesarias para el funcionamiento del sitio (sesión, preferencia de idioma). No requieren consentimiento.</li>
+  <li><strong>Cookies analíticas</strong>: Google Analytics 4 con IP anonimizada, activadas solo tras aceptación en el banner de cookies.</li>
+</ul>
+<p class="mt-3">Gestione sus preferencias a través del banner de cookies que aparece en su primera visita o mediante la configuración de su navegador.</p>`,
+      },
+      {
+        id: 'cambios',
+        title: '9. Cambios en esta Política',
+        content: `<p>Nos reservamos el derecho a modificar esta política de privacidad en cualquier momento, también en función de cambios normativos. Cualquier modificación se publicará en esta página con la fecha de revisión actualizada. Le recomendamos consultar esta página periódicamente.</p>`,
+      },
+    ],
+  },
+};
+
+const c = content[locale] ?? content.it;
+const currentPath = `/${locale}/privacy-policy`;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  {locale}
+  canonicalPath={currentPath}
+  noIndex={false}
+>
+  <Header {locale} />
+
+  <main id="main-content">
+    <!-- Page header banner -->
+    <section class="bg-brand-primary pt-28 pb-16 sm:pt-32 sm:pb-20">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-brand-accent font-display italic text-lg mb-3">Swadeshi Hotels</p>
+        <h1 class="font-display text-4xl font-light text-white sm:text-5xl">{c.pageTitle}</h1>
+        <p class="mt-4 text-brand-white/60 text-sm">{c.lastUpdated}</p>
+      </div>
+    </section>
+
+    <!-- Main content -->
+    <section class="py-16 sm:py-20">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-4xl">
+
+          <!-- Intro -->
+          <p class="text-base leading-relaxed text-brand-primary/80 mb-12 border-l-4 border-brand-accent pl-6 py-2 bg-brand-sand/40 rounded-r-lg" set:html={c.intro} />
+
+          <!-- TOC -->
+          <nav class="mb-12 rounded-xl border border-brand-sand bg-brand-sand/30 p-6" aria-label="Indice">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary/50 mb-4">Indice</p>
+            <ol class="space-y-1">
+              {c.sections.map((s) => (
+                <li>
+                  <a href={`#${s.id}`} class="text-sm text-brand-primary/70 hover:text-brand-accent transition-colors hover:underline underline-offset-4">
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <!-- Sections -->
+          <div class="space-y-12">
+            {c.sections.map((s) => (
+              <article id={s.id} class="scroll-mt-24">
+                <h2 class="font-display text-2xl font-light text-brand-primary mb-4 pb-3 border-b border-brand-sand">
+                  {s.title}
+                </h2>
+                <div class="prose-custom text-brand-primary/80 leading-relaxed" set:html={s.content} />
+              </article>
+            ))}
+          </div>
+
+          <!-- Back to top -->
+          <div class="mt-16 pt-8 border-t border-brand-sand text-center">
+            <a
+              href={`/${locale}`}
+              class="inline-flex items-center gap-2 text-sm font-medium text-brand-primary/60 hover:text-brand-accent transition-colors"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true">
+                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+              </svg>
+              Home
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer {locale} />
+  <FloatingWhatsApp {locale} />
+</BaseLayout>
+
+<style>
+  .prose-custom :global(p) { margin-bottom: 0.75rem; }
+  .prose-custom :global(ul) { margin-top: 0.5rem; }
+  .prose-custom :global(table) { border-radius: 0.5rem; overflow: hidden; }
+  .prose-custom :global(th) { border-bottom: 2px solid rgb(var(--color-brand-primary) / 0.1); }
+</style>

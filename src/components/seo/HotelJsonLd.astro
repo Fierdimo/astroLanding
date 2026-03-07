@@ -1,0 +1,66 @@
+---
+/**
+ * HotelJsonLd — emits a JSON-LD <script> with Hotel + LodgingBusiness schema.
+ * Place inside <head> (via BaseLayout slot or directly in the hotel detail page).
+ *
+ * Spec: https://schema.org/Hotel
+ */
+import type { Hotel } from '@/types/hotel';
+import type { Locale } from '@/i18n/config';
+
+export interface Props {
+  hotel: Hotel;
+  locale: Locale;
+  siteOrigin: string;
+}
+
+const { hotel, locale, siteOrigin } = Astro.props;
+
+const hotelUrl = `${siteOrigin}/${locale}/hotels/${hotel.slug}`;
+const imageUrl = `${siteOrigin}${hotel.coverImage}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Hotel',
+  name: hotel.name,
+  description: hotel.description[locale] ?? hotel.description['it'],
+  url: hotelUrl,
+  image: [imageUrl, ...hotel.gallery.slice(0, 3).map((g) => `${siteOrigin}${g}`)],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: hotel.location,
+    addressCountry: 'IT',
+  },
+  ...(hotel.coordinates
+    ? {
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: hotel.coordinates.lat,
+          longitude: hotel.coordinates.lng,
+        },
+      }
+    : {}),
+  amenityFeature: hotel.features.map((f) => ({
+    '@type': 'LocationFeatureSpecification',
+    name: f,
+    value: true,
+  })),
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `https://be.bookingexpert.it/book/simple/step1?layout=${hotel.layoutId}&lang=${locale}`,
+      actionPlatform: [
+        'http://schema.org/DesktopWebPlatform',
+        'http://schema.org/MobileWebPlatform',
+      ],
+    },
+    result: {
+      '@type': 'LodgingReservation',
+      name: `Book ${hotel.name}`,
+    },
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

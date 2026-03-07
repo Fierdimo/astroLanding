@@ -63,16 +63,22 @@
     max-width: 100%;
     height: auto;
   }
+}
 
-  @keyframes marquee-left {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
+/* ─── Keyframe Animations ─────────────────────────────────────────── */
+@keyframes marquee-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 
-  @keyframes marquee-right {
-    0%   { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
-  }
+@keyframes marquee-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }
 
 /* ─── Utilities ────────────────────────────────────────────────────── */
@@ -125,6 +131,11 @@
   }
   .animate-marquee-right {
     animation: marquee-right var(--marquee-duration, 32s) linear infinite;
+  }
+
+  /* Cookie banner slide-up */
+  .animate-slide-up {
+    animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .pause-on-hover:hover {
     animation-play-state: paused;

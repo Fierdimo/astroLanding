@@ -1,0 +1,73 @@
+---
+/**
+ * Breadcrumbs.astro — Accessible breadcrumb navigation with JSON-LD BreadcrumbList.
+ * Items: { label, href? } — last item has no href (current page).
+ */
+export interface Props {
+  items: { label: string; href?: string }[];
+}
+
+const { items } = Astro.props;
+
+// JSON-LD BreadcrumbList
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    ...(item.href ? { item: item.href } : {}),
+  })),
+};
+---
+
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Fragment>
+
+<nav aria-label="Breadcrumb" class="border-b border-brand-sand bg-brand-white/80 backdrop-blur-sm">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <ol
+      class="flex items-center gap-1.5 py-3 text-sm text-brand-primary/50"
+      itemscope
+      itemtype="https://schema.org/BreadcrumbList"
+    >
+      {items.map((item, i) => (
+        <li
+          class="flex items-center gap-1.5"
+          itemprop="itemListElement"
+          itemscope
+          itemtype="https://schema.org/ListItem"
+        >
+          {i > 0 && (
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+              class="shrink-0 opacity-40"
+            >
+              <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          )}
+          {item.href ? (
+            <a
+              href={item.href}
+              class="hover:text-brand-accent transition-colors"
+              itemprop="item"
+            >
+              <span itemprop="name">{item.label}</span>
+            </a>
+          ) : (
+            <span class="font-medium text-brand-primary/80" itemprop="name" aria-current="page">
+              {item.label}
+            </span>
+          )}
+          <meta itemprop="position" content={String(i + 1)} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>

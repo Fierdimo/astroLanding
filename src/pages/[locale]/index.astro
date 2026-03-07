@@ -12,6 +12,8 @@ import ProposalsGrid from '@/components/home/ProposalsGrid.astro';
 import OffersStrip from '@/components/home/OffersStrip.astro';
 import InstagramFeed from '@/components/home/InstagramFeed.astro';
 import RoomsCarousel from '@/components/home/RoomsCarousel.astro';
+import Testimonials from '@/components/home/Testimonials.astro';
+import WebSiteJsonLd from '@/components/seo/WebSiteJsonLd.astro';
 
 /** Static paths for all 5 locales */
 export function getStaticPaths() {
@@ -21,6 +23,7 @@ export function getStaticPaths() {
 const { locale } = Astro.params as { locale: Locale };
 const t = await loadMessages(locale);
 const meta = (t.metadata as Record<string, Record<string, string>>).home;
+const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
 ---
 
 <BaseLayout
@@ -29,6 +32,7 @@ const meta = (t.metadata as Record<string, Record<string, string>>).home;
   {locale}
   canonicalPath={`/${locale}`}
 >
+  <WebSiteJsonLd slot="head" {locale} {siteOrigin} />
   <!-- Loading screen (client-only React island, no SSR flash) -->
   <LoadingScreen client:only="react" minDuration={1000} />
 
@@ -51,7 +55,10 @@ const meta = (t.metadata as Record<string, Record<string, string>>).home;
     <!-- 4. Offers strip (empty for now; populated via SSR API later) -->
     <OffersStrip {locale} offers={[]} />
 
-    <!-- 5. Instagram feed -->
+    <!-- 5. Guest testimonials -->
+    <Testimonials {locale} />
+
+    <!-- 6. Instagram feed -->
     <InstagramFeed {locale} />
   </main>
 

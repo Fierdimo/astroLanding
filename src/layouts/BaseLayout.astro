@@ -3,6 +3,8 @@ import { LOCALES, type Locale } from '@/i18n/config';
 import '@/styles/global.css';
 import ScrollReveal from '@/components/animations/ScrollReveal.astro';
 import { ClientRouter } from 'astro:transitions';
+import CookieBanner from '@/components/layout/CookieBanner';
+import { loadMessages } from '@/i18n/utils';
 
 export interface Props {
   /** Page title (without brand suffix) */
@@ -32,6 +34,10 @@ const site = Astro.site ?? new URL('https://www.swadeshi.it');
 const siteOrigin = site.origin;
 const canonical = canonicalPath ? `${siteOrigin}${canonicalPath}` : Astro.url.href;
 const fullTitle = `${title} | Swadeshi Hotels`;
+
+const t = await loadMessages(locale);
+const cookie = t.cookie as Record<string, string>;
+const privacyHref = `/${locale}/privacy-policy`;
 ---
 
 <!doctype html>
@@ -81,6 +87,8 @@ const fullTitle = `${title} | Swadeshi Hotels`;
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Leaflet CSS (loaded only when needed via conditional, always safe to include) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <!-- Fonts: Cormorant Garamond (display) + Inter (UI) -->
     <link
@@ -100,6 +108,16 @@ const fullTitle = `${title} | Swadeshi Hotels`;
     <!-- Google Analytics 4 (only injected when PUBLIC_GA4_ID is set) -->
     {import.meta.env.PUBLIC_GA4_ID && (
       <>
+        <script is:inline>
+          // Default consent: denied until user accepts cookies
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
+          // Restore consent if already accepted
+          if (typeof localStorage !== 'undefined' && localStorage.getItem('swadeshi_cookie_consent') === 'accepted') {
+            gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied' });
+          }
+        </script>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA4_ID}`}></script>
         <script is:inline define:vars={{ ga4Id: import.meta.env.PUBLIC_GA4_ID }}>
           window.dataLayer = window.dataLayer || [];
@@ -109,11 +127,22 @@ const fullTitle = `${title} | Swadeshi Hotels`;
         </script>
       </>
     )}
+    <!-- Per-page structured data (JSON-LD) injected via slot="head" -->
+    <slot name="head" />
   </head>
 
   <body class="bg-brand-white text-brand-deep antialiased overflow-x-hidden">
     <slot />
     <!-- Global scroll-reveal animations (GSAP ScrollTrigger) -->
     <ScrollReveal />
+    <!-- GDPR Cookie consent banner -->
+    <CookieBanner
+      client:load
+      text={cookie.text}
+      accept={cookie.accept}
+      reject={cookie.reject}
+      policy={cookie.policy}
+      policyHref={privacyHref}
+    />
   </body>
 </html>

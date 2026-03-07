@@ -1,0 +1,123 @@
+---
+/**
+ * RoomsGrid — displays the room types for a hotel detail page.
+ * Shows name, size, max guests, highlights and a "Book" CTA per room.
+ */
+import type { Room } from '@/types/hotel';
+import type { Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+
+export interface Props {
+  rooms: Room[];
+  locale: Locale;
+  layoutId: number;
+  hotelName: string;
+}
+
+const { rooms, locale, layoutId, hotelName } = Astro.props;
+const t = await loadMessages(locale);
+const common = t.common as Record<string, string>;
+const hotelsT = t.hotels as Record<string, unknown>;
+const roomsLabel = String((hotelsT.rooms as Record<string, string>)?.title ?? (locale === 'it' ? 'Le nostre camere' : locale === 'de' ? 'Unsere Zimmer' : locale === 'fr' ? 'Nos chambres' : locale === 'es' ? 'Nuestras habitaciones' : 'Our rooms'));
+
+const highlightIcons: Record<string, { icon: string; label: string }> = {
+  sea:      { icon: '〜', label: locale === 'it' ? 'Vista mare'    : locale === 'de' ? 'Meerblick'     : locale === 'fr' ? 'Vue mer'        : locale === 'es' ? 'Vista al mar'   : 'Sea view'     },
+  mountain: { icon: '▲', label: locale === 'it' ? 'Vista montagna' : locale === 'de' ? 'Bergblick'     : locale === 'fr' ? 'Vue montagne'   : locale === 'es' ? 'Vista montaña'  : 'Mountain view' },
+  pool:     { icon: '◎', label: locale === 'it' ? 'Piscina'        : locale === 'de' ? 'Pool'          : locale === 'fr' ? 'Piscine'        : locale === 'es' ? 'Piscina'        : 'Pool'          },
+  spa:      { icon: '✦', label: locale === 'it' ? 'SPA'            : locale === 'de' ? 'SPA'           : locale === 'fr' ? 'SPA'            : locale === 'es' ? 'SPA'            : 'SPA'           },
+  balcony:  { icon: '⊡', label: locale === 'it' ? 'Balcone'        : locale === 'de' ? 'Balkon'        : locale === 'fr' ? 'Balcon'         : locale === 'es' ? 'Balcón'         : 'Balcony'       },
+  wifi:     { icon: '⌘', label: 'Wi-Fi' },
+};
+---
+
+<section aria-labelledby="rooms-heading" class="py-section bg-brand-sand">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <h2
+      id="rooms-heading"
+      class="mb-10 font-display text-3xl font-light text-brand-deep sm:text-4xl"
+      data-scroll-reveal
+    >
+      {roomsLabel}
+    </h2>
+
+    <ul
+      class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      role="list"
+      data-scroll-reveal
+      data-sr-stagger="0.1"
+    >
+      {rooms.map((room) => {
+        const bookHref = `https://be.bookingexpert.it/book/simple/step1?layout=${layoutId}&lang=${locale}`;
+        const name = room.name[locale] ?? room.name['it'] ?? '';
+
+        return (
+          <li class="flex flex-col overflow-hidden rounded-2xl bg-brand-white shadow-sm transition-shadow hover:shadow-md">
+            <!-- Room image -->
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src={room.image}
+                alt={name}
+                class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                width="600"
+                height="450"
+              />
+              <!-- Price badge -->
+              <div class="absolute bottom-3 right-3 rounded-full bg-brand-deep/80 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-brand-white">
+                {common.from} €{room.priceFrom} / {common.perNight}
+              </div>
+            </div>
+
+            <!-- Room info -->
+            <div class="flex flex-1 flex-col gap-4 p-5">
+              <h3 class="font-display text-lg font-light text-brand-deep leading-snug">
+                {name}
+              </h3>
+
+              <!-- Meta row: size + guests -->
+              <div class="flex flex-wrap items-center gap-4 text-xs text-brand-deep/50">
+                {room.sqm && (
+                  <span class="flex items-center gap-1">
+                    <span aria-hidden="true">◻</span> {room.sqm} m²
+                  </span>
+                )}
+                <span class="flex items-center gap-1">
+                  <span aria-hidden="true">◯</span> max {room.maxGuests}
+                </span>
+              </div>
+
+              <!-- Highlight badges -->
+              {room.highlights.length > 0 && (
+                <ul class="flex flex-wrap gap-2" aria-label="Servizi">
+                  {room.highlights.map((h) => {
+                    const hl = highlightIcons[h];
+                    if (!hl) return null;
+                    return (
+                      <li>
+                        <span class="inline-flex items-center gap-1 rounded-full border border-brand-deep/10 px-2.5 py-0.5 text-xs text-brand-deep/60">
+                          <span aria-hidden="true">{hl.icon}</span>
+                          {hl.label}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              <!-- Book CTA -->
+              <a
+                href={bookHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-auto inline-flex items-center justify-center rounded-full bg-brand-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-brand-deep transition-opacity hover:opacity-90"
+              >
+                {common.bookNow}
+              </a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

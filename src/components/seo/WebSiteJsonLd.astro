@@ -1,0 +1,61 @@
+---
+/**
+ * WebSiteJsonLd — emits schema.org/WebSite + Organization for the home page.
+ * Enables Google Sitelinks Searchbox and brand knowledge panel.
+ */
+import type { Locale } from '@/i18n/config';
+
+export interface Props {
+  locale: Locale;
+  siteOrigin: string;
+  siteName?: string;
+}
+
+const { locale, siteOrigin, siteName = 'Swadeshi Hotels' } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      url: siteOrigin,
+      name: siteName,
+      description: 'Swadeshi Club Hotels — 9 hotel di charme in Italia',
+      inLanguage: locale,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${siteOrigin}/${locale}/hotels?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
+      name: siteName,
+      url: siteOrigin,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteOrigin}/logo-light.svg`,
+      },
+      sameAs: [
+        'https://www.instagram.com/swadeshi_hotels/',
+        'https://it-it.facebook.com/SWADESHI.club.hotels/',
+        'https://www.linkedin.com/company/swadeshi-hotels/',
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+39-06-90289098',
+        contactType: 'reservations',
+        email: 'booking@swadeshi.it',
+        availableLanguage: ['Italian', 'English', 'German', 'French', 'Spanish'],
+      },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -34,6 +34,20 @@ export const hotels: Hotel[] = [
       es: 'Rodeado de la maquia mediterránea de la Costa Esmeralda, el Green Park Hotel ofrece una estancia exclusiva cerca de las mejores calas de Cerdeña.',
     },
     features: ['pool', 'sea', 'restaurant'],
+    rooms: [
+      {
+        name: { it: 'Camera Classic Vista Giardino', en: 'Classic Garden View Room', de: 'Klassisches Gartenzimmer', fr: 'Chambre Classique Vue Jardin', es: 'Habitación Clásica Vista Jardín' },
+        priceFrom: 120, maxGuests: 2, sqm: 24, highlights: ['wifi'], image: '/hotels/green-park-hotel/gallery-1.jpg',
+      },
+      {
+        name: { it: 'Camera Superior Vista Mare', en: 'Superior Sea View Room', de: 'Superior Meerblickzimmer', fr: 'Chambre Supérieure Vue Mer', es: 'Habitación Superior Vista Mar' },
+        priceFrom: 165, maxGuests: 2, sqm: 28, highlights: ['sea', 'wifi'], image: '/hotels/green-park-hotel/gallery-2.jpg',
+      },
+      {
+        name: { it: 'Suite Junior', en: 'Junior Suite', de: 'Junior Suite', fr: 'Junior Suite', es: 'Suite Junior' },
+        priceFrom: 220, maxGuests: 3, sqm: 40, highlights: ['sea', 'pool', 'wifi'], image: '/hotels/green-park-hotel/gallery-3.jpg',
+      },
+    ],
     layoutId: 13835,
     hasRelaksasiSpa: false,
     hasCongress: false,
@@ -65,6 +79,20 @@ export const hotels: Hotel[] = [
       es: 'El Sporting Hotel Tanca Manna está situado a orillas del Golfo de Cannigione, rodeado de naturaleza virgen.',
     },
     features: ['sea', 'pool'],
+    rooms: [
+      {
+        name: { it: 'Appartamento Monolocale', en: 'Studio Apartment', de: 'Studio-Apartment', fr: 'Appartement Studio', es: 'Apartamento Estudio' },
+        priceFrom: 95, maxGuests: 2, sqm: 30, highlights: ['sea', 'wifi'], image: '/hotels/sporting-hotel-tanca-manna/gallery-1.jpg',
+      },
+      {
+        name: { it: 'Suite Vista Mare', en: 'Sea View Suite', de: 'Meerblick-Suite', fr: 'Suite Vue Mer', es: 'Suite Vista Mar' },
+        priceFrom: 145, maxGuests: 3, sqm: 45, highlights: ['sea', 'pool', 'wifi'], image: '/hotels/sporting-hotel-tanca-manna/gallery-2.jpg',
+      },
+      {
+        name: { it: 'Suite Familiare', en: 'Family Suite', de: 'Familien-Suite', fr: 'Suite Familiale', es: 'Suite Familiar' },
+        priceFrom: 190, maxGuests: 5, sqm: 60, highlights: ['sea', 'pool', 'wifi'], image: '/hotels/sporting-hotel-tanca-manna/gallery-3.jpg',
+      },
+    ],
     layoutId: 13834,
     hasRelaksasiSpa: false,
     hasCongress: false,
@@ -164,6 +192,20 @@ export const hotels: Hotel[] = [
       es: 'A 5 minutos de Bardolino, en las colinas morrénicas que descienden hacia el lago de Garda, el Eurocongressi Hotel alberga La Rondinaia Swadeshi.',
     },
     features: ['pool', 'congress', 'restaurant'],
+    rooms: [
+      {
+        name: { it: 'Camera Comfort con Balcone', en: 'Comfort Room with Balcony', de: 'Komfortzimmer mit Balkon', fr: 'Chambre Confort avec Balcon', es: 'Habitación Confort con Balcón' },
+        priceFrom: 100, maxGuests: 2, sqm: 26, highlights: ['wifi'], image: '/hotels/la-rondinaia-in-eurocongressi-hotel/gallery-1.jpg',
+      },
+      {
+        name: { it: 'Junior Suite con Giardino', en: 'Junior Suite with Garden', de: 'Junior Suite mit Garten', fr: 'Junior Suite avec Jardin', es: 'Suite Junior con Jardín' },
+        priceFrom: 155, maxGuests: 3, sqm: 42, highlights: ['wifi'], image: '/hotels/la-rondinaia-in-eurocongressi-hotel/gallery-2.jpg',
+      },
+      {
+        name: { it: 'Master Suite', en: 'Master Suite', de: 'Master Suite', fr: 'Suite Master', es: 'Suite Master' },
+        priceFrom: 240, maxGuests: 2, sqm: 65, highlights: ['spa', 'wifi'], image: '/hotels/la-rondinaia-in-eurocongressi-hotel/gallery-3.jpg',
+      },
+    ],
     layoutId: 13840,
     hasRelaksasiSpa: false,
     hasCongress: true,
@@ -197,6 +239,20 @@ export const hotels: Hotel[] = [
       es: 'El Hotel Perla es la base ideal para los amantes de la montaña: remontes a pocos minutos andando, habitaciones amplias y luminosas.',
     },
     features: ['mountain', 'restaurant'],
+    rooms: [
+      {
+        name: { it: 'Camera Doppia Standard', en: 'Standard Double Room', de: 'Standard-Doppelzimmer', fr: 'Chambre Double Standard', es: 'Habitación Doble Estándar' },
+        priceFrom: 85, maxGuests: 2, sqm: 20, highlights: ['mountain', 'wifi'], image: '/hotels/hotel-perla/gallery-1.jpg',
+      },
+      {
+        name: { it: 'Superior Triple', en: 'Superior Triple Room', de: 'Superior Dreibettzimmer', fr: 'Chambre Triple Supérieure', es: 'Triple Superior' },
+        priceFrom: 120, maxGuests: 3, sqm: 28, highlights: ['mountain', 'wifi'], image: '/hotels/hotel-perla/gallery-2.jpg',
+      },
+      {
+        name: { it: 'Superior Family', en: 'Superior Family Room', de: 'Superior Familienzimmer', fr: 'Chambre Familiale Supérieure', es: 'Familiar Superior' },
+        priceFrom: 160, maxGuests: 4, sqm: 36, highlights: ['mountain', 'wifi'], image: '/hotels/hotel-perla/gallery-3.jpg',
+      },
+    ],
     layoutId: 13838,
     hasRelaksasiSpa: false,
     hasCongress: false,
@@ -228,6 +284,20 @@ export const hotels: Hotel[] = [
       es: 'El Palace Pontedilegno Resort ofrece apartamentos de diferentes tipologías rodeados de la naturaleza virgen de los Alpes lombardos.',
     },
     features: ['mountain', 'spa'],
+    rooms: [
+      {
+        name: { it: 'Appartamento Superior', en: 'Superior Apartment', de: 'Superior Apartment', fr: 'Appartement Supérieur', es: 'Apartamento Superior' },
+        priceFrom: 130, maxGuests: 4, sqm: 45, highlights: ['mountain', 'wifi'], image: '/hotels/palace-pontedilegno-resort/gallery-1.jpg',
+      },
+      {
+        name: { it: 'Bilocale Comfort Vista Valle', en: 'Comfort Two-Room Valley View', de: 'Komfort-Zweiraumwohnung Talblick', fr: 'Deux-pièces Confort Vue Vallée', es: 'Dos Ambientes Confort Vista Valle' },
+        priceFrom: 175, maxGuests: 4, sqm: 55, highlights: ['mountain', 'spa', 'wifi'], image: '/hotels/palace-pontedilegno-resort/gallery-2.jpg',
+      },
+      {
+        name: { it: 'Suite con SPA Relaksasi', en: 'Suite with Relaksasi SPA', de: 'Suite mit Relaksasi SPA', fr: 'Suite avec SPA Relaksasi', es: 'Suite con SPA Relaksasi' },
+        priceFrom: 280, maxGuests: 2, sqm: 70, highlights: ['mountain', 'spa', 'wifi'], image: '/hotels/palace-pontedilegno-resort/gallery-3.jpg',
+      },
+    ],
     layoutId: 13841,
     hasRelaksasiSpa: true,
     hasCongress: false,
@@ -260,6 +330,20 @@ export const hotels: Hotel[] = [
       es: 'El Parc Hotel Posta combina el encanto de la arquitectura alpina con interiores modernos.',
     },
     features: ['mountain', 'spa', 'restaurant'],
+    rooms: [
+      {
+        name: { it: 'Doppia Superior', en: 'Superior Double', de: 'Superior Doppelzimmer', fr: 'Double Supérieure', es: 'Doble Superior' },
+        priceFrom: 110, maxGuests: 2, sqm: 25, highlights: ['mountain', 'wifi'], image: '/hotels/parc-hotel-posta/gallery-1.jpg',
+      },
+      {
+        name: { it: 'Suite King Deluxe', en: 'King Deluxe Suite', de: 'King Deluxe Suite', fr: 'Suite King Deluxe', es: 'Suite King Deluxe' },
+        priceFrom: 200, maxGuests: 2, sqm: 50, highlights: ['mountain', 'spa', 'wifi'], image: '/hotels/parc-hotel-posta/gallery-2.jpg',
+      },
+      {
+        name: { it: 'Deluxe Suite', en: 'Deluxe Suite', de: 'Deluxe Suite', fr: 'Suite Deluxe', es: 'Suite Deluxe' },
+        priceFrom: 260, maxGuests: 3, sqm: 65, highlights: ['mountain', 'spa', 'wifi'], image: '/hotels/parc-hotel-posta/gallery-3.jpg',
+      },
+    ],
     layoutId: 13839,
     hasRelaksasiSpa: true,
     hasCongress: false,
@@ -292,6 +376,20 @@ export const hotels: Hotel[] = [
       es: 'El Sport Hotel Astoria está diseñado para quienes viven la montaña intensamente: esquiadores, senderistas y aficionados a los deportes al aire libre.',
     },
     features: ['mountain'],
+    rooms: [
+      {
+        name: { it: 'Monolocale', en: 'Studio', de: 'Studio', fr: 'Studio', es: 'Estudio' },
+        priceFrom: 80, maxGuests: 2, sqm: 28, highlights: ['mountain', 'wifi'], image: '/hotels/sport-hotel-astoria/gallery-1.jpg',
+      },
+      {
+        name: { it: 'Bilocale 4 posti', en: '2-Room Apartment (4 pax)', de: '2-Zimmer-Wohnung (4 Pers.)', fr: 'Appartement 2 pièces (4 pers.)', es: 'Apartamento 2 ambientes (4 pax)' },
+        priceFrom: 120, maxGuests: 4, sqm: 45, highlights: ['mountain', 'wifi'], image: '/hotels/sport-hotel-astoria/gallery-2.jpg',
+      },
+      {
+        name: { it: 'Appartamento Superior 3 persone', en: 'Superior Apartment for 3', de: 'Superior Apartment für 3', fr: 'Appartement Supérieur 3 pers.', es: 'Apartamento Superior 3 pers.' },
+        priceFrom: 155, maxGuests: 3, sqm: 40, highlights: ['mountain', 'wifi'], image: '/hotels/sport-hotel-astoria/gallery-3.jpg',
+      },
+    ],
     layoutId: 13842,
     hasRelaksasiSpa: false,
     hasCongress: false,

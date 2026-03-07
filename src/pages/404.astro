@@ -1,0 +1,79 @@
+---
+/**
+ * 404 — Custom Not Found page.
+ * Astro serves this file automatically for any unmatched route.
+ * We detect the locale from the URL so it feels native per language.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import { getLocaleFromUrl } from '@/i18n/utils';
+import { getHomeUrl, getLocalePath, type Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const t = await loadMessages(locale);
+const nf = t.notFound as Record<string, string>;
+
+const homeHref   = getHomeUrl(locale);
+const hotelsHref = getLocalePath('hotels', locale);
+---
+
+<BaseLayout
+  title={nf.title}
+  description={nf.subtitle}
+  locale={locale}
+  noIndex={true}
+>
+  <Header {locale} />
+
+  <main
+    id="main-content"
+    class="flex min-h-screen flex-col items-center justify-center bg-brand-sand px-4 text-center"
+  >
+    <!-- Decorative number -->
+    <p
+      class="select-none font-display text-[clamp(8rem,25vw,18rem)] font-light leading-none text-brand-primary/10"
+      aria-hidden="true"
+    >
+      {nf.code}
+    </p>
+
+    <div class="-mt-8 flex flex-col items-center gap-6">
+      <!-- Logo mark -->
+      <img
+        src="/logo-light.svg"
+        alt="Swadeshi Hotels"
+        width="160"
+        height="40"
+        class="h-8 w-auto invert opacity-30"
+      />
+
+      <h1 class="font-display text-3xl font-light text-brand-deep sm:text-4xl">
+        {nf.title}
+      </h1>
+
+      <p class="max-w-md text-base text-brand-deep/60">
+        {nf.subtitle}
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href={homeHref}
+          class="rounded-full bg-brand-primary px-7 py-3 text-sm font-semibold uppercase tracking-widest text-brand-white transition-opacity hover:opacity-90"
+        >
+          {nf.cta}
+        </a>
+        <a
+          href={hotelsHref}
+          class="rounded-full border border-brand-primary px-7 py-3 text-sm font-semibold uppercase tracking-widest text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-white"
+        >
+          {nf.ctaHotels}
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer {locale} />
+</BaseLayout>

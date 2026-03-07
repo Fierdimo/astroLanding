@@ -14,10 +14,14 @@ import Footer from '@/components/layout/Footer.astro';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.astro';
 import HotelHero from '@/components/hotels/HotelHero.astro';
 import HotelGallery from '@/components/hotels/HotelGallery';
+import RoomsGrid from '@/components/hotels/RoomsGrid.astro';
+import HotelMap from '@/components/hotels/HotelMap';
 import SearchWidget from '@/components/search/SearchWidget';
-import { LOCALES, PATHNAMES, type Locale } from '@/i18n/config';
+import { LOCALES, PATHNAMES, getLocalePath, getHomeUrl, type Locale } from '@/i18n/config';
 import { loadMessages } from '@/i18n/utils';
 import { hotels } from '@/data/hotels';
+import HotelJsonLd from '@/components/seo/HotelJsonLd.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 
 export function getStaticPaths() {
   const paths: {
@@ -50,6 +54,7 @@ if (!hotel) {
 const t = await loadMessages(locale);
 const search  = t.search  as Record<string, unknown>;
 const common  = t.common  as Record<string, string>;
+const nav     = t.nav     as Record<string, string>;
 
 const wellnessPhilosophy = String((t.wellness as Record<string, unknown>).philosophy ?? '');
 
@@ -70,6 +75,7 @@ const galleryImages = hotel.gallery.map((src, i) => ({
 }));
 
 const canonicalPath = `/${locale}/${PATHNAMES.hotels[locale]}/${hotel.slug}`;
+const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
 ---
 
 <BaseLayout
@@ -79,11 +85,19 @@ const canonicalPath = `/${locale}/${PATHNAMES.hotels[locale]}/${hotel.slug}`;
   {canonicalPath}
   ogImage={hotel.coverImage}
 >
+  <HotelJsonLd slot="head" {hotel} {locale} {siteOrigin} />
   <Header {locale} />
 
   <main id="main-content">
     <!-- Full-width hotel hero (includes back link, name, features, book CTA) -->
     <HotelHero {hotel} {locale} />
+
+    <!-- Breadcrumbs -->
+    <Breadcrumbs items={[
+      { label: nav.home, href: getHomeUrl(locale) },
+      { label: nav.hotels, href: getLocalePath('hotels', locale) },
+      { label: hotel.name },
+    ]} />
 
     <!-- Body content -->
     <div class="py-section container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-16 lg:grid-cols-3">
@@ -153,9 +167,29 @@ const canonicalPath = `/${locale}/${PATHNAMES.hotels[locale]}/${hotel.slug}`;
             </div>
           )}
         </div>
+
+        <!-- Map -->
+        {hotel.coordinates && (
+          <HotelMap
+            client:visible
+            lat={hotel.coordinates.lat}
+            lng={hotel.coordinates.lng}
+            hotelName={hotel.name}
+          />
+        )}
       </aside>
     </div>
   </main>
+
+  <!-- Rooms section (only shown when hotel has room data) -->
+  {hotel.rooms && hotel.rooms.length > 0 && (
+    <RoomsGrid
+      rooms={hotel.rooms}
+      {locale}
+      layoutId={hotel.layoutId}
+      hotelName={hotel.name}
+    />
+  )}
 
   <Footer {locale} />
   <FloatingWhatsApp {locale} />
