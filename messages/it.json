@@ -21,7 +21,8 @@
     "wellness": "Wellness",
     "events": "Eventi",
     "offers": "Offerte",
-    "careers": "Lavora con noi"
+    "careers": "Lavora con noi",
+    "contact": "Contatti"
   },
   "cookie": {
     "text": "Utilizziamo cookie per migliorare la tua esperienza e analizzare il traffico del sito. Puoi scegliere se accettarli o rifiutarli.",
@@ -122,6 +123,31 @@
       "housekeeping": "Housekeeping e Manutenzione"
     }
   },
+  "contact": {
+    "pageTitle": "Contattaci",
+    "pageDescription": "Siamo qui per aiutarti. Scrivici per prenotazioni, eventi aziendali, collaborazioni o informazioni generali.",
+    "formTitle": "Inviaci un messaggio",
+    "formSubtitle": "Ti risponderemo entro 24 ore lavorative.",
+    "name": "Nome e cognome",
+    "email": "Indirizzo e-mail",
+    "subject": "Oggetto",
+    "subjects": {
+      "reservation": "Informazioni su una prenotazione",
+      "group": "Prenotazione gruppi",
+      "events": "Congressi ed eventi",
+      "careers": "Candidatura spontanea",
+      "other": "Altro"
+    },
+    "message": "Messaggio",
+    "send": "Invia messaggio",
+    "success": "Messaggio inviato!",
+    "successMsg": "Grazie! Ti risponderemo entro 24 ore.",
+    "errorMsg": "Errore nell'invio. Riprova più tardi.",
+    "required": "Campo obbligatorio",
+    "infoTitle": "Come contattarci",
+    "phone": "+39 081 544 25 79",
+    "address": "Via S. Maria di Costantinopoli, 104\n80138 Napoli (NA), Italia"
+  },
   "footer": {
     "tagline": "L'Anima del Territorio, il Cuore dell'Ospitalità",
     "newsletter": {
@@ -177,6 +203,10 @@
     "privacy": {
       "title": "Privacy Policy | Swadeshi Hotels",
       "description": "Informativa sul trattamento dei dati personali degli utenti del sito Swadeshi Hotels, ai sensi del Regolamento UE 2016/679 (GDPR)."
+    },
+    "contact": {
+      "title": "Contattaci | Swadeshi Hotels",
+      "description": "Contatta il Gruppo Swadeshi Hotels per prenotazioni, eventi aziendali, collaborazioni e informazioni generali."
     }
   }
 }

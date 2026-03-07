@@ -29,7 +29,7 @@ ${altLinks ? altLinks + '\n' : ''}  </url>`);
   }
 
   // Section pages
-  const sectionKeys = ['hotels', 'offers', 'wellness', 'events', 'careers'] as const;
+  const sectionKeys = ['hotels', 'offers', 'wellness', 'events', 'careers', 'contact'] as const;
   for (const section of sectionKeys) {
     const sectionAlternates = Object.fromEntries(
       LOCALES.map((l) => [l, `${siteUrl}/${l}/${PATHNAMES[section][l]}`]),
@@ -38,6 +38,15 @@ ${altLinks ? altLinks + '\n' : ''}  </url>`);
     for (const locale of LOCALES) {
       addUrl(`/${locale}/${PATHNAMES[section][locale]}`, 'weekly', '0.8', sectionAlternates);
     }
+  }
+
+  // Privacy policy pages
+  const privacyAlternates = Object.fromEntries(
+    LOCALES.map((l) => [l, `${siteUrl}/${l}/privacy-policy`]),
+  );
+  privacyAlternates['x-default'] = `${siteUrl}/it/privacy-policy`;
+  for (const locale of LOCALES) {
+    addUrl(`/${locale}/privacy-policy`, 'yearly', '0.3', privacyAlternates);
   }
 
   // Hotel detail pages

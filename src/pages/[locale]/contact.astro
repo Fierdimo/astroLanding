@@ -1,0 +1,186 @@
+---
+/**
+ * contact.astro — Contact page with form + HQ info + map
+ * Routes: /it/contatti  /en/contact  /de/kontakt  /fr/contact  /es/contacto
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import ContactForm from '@/components/layout/ContactForm';
+import HotelMap from '@/components/hotels/HotelMap';
+import { LOCALES, PATHNAMES, getHomeUrl, type Locale } from '@/i18n/config';
+import { loadMessages } from '@/i18n/utils';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = await loadMessages(locale);
+
+const meta    = (t.metadata as Record<string, Record<string, string>>).contact;
+const nav     = t.nav     as Record<string, string>;
+const contact = t.contact as Record<string, unknown>;
+
+const currentPath = `/${locale}/${PATHNAMES.contact[locale]}`;
+
+// Typed contact labels for the React form
+const formLabels = {
+  name:       contact.name as string,
+  email:      contact.email as string,
+  subject:    contact.subject as string,
+  subjects:   contact.subjects as Record<string, string>,
+  message:    contact.message as string,
+  send:       contact.send as string,
+  success:    contact.success as string,
+  successMsg: contact.successMsg as string,
+  errorMsg:   contact.errorMsg as string,
+  required:   contact.required as string,
+};
+
+// HQ coordinates — Naples
+const HQ = { lat: 40.8519, lng: 14.2543 };
+---
+
+<BaseLayout
+  title={meta?.title?.replace(' | Swadeshi Hotels', '') ?? 'Contact'}
+  description={meta?.description ?? ''}
+  {locale}
+  canonicalPath={currentPath}
+>
+  <Header {locale} />
+
+  <main id="main-content">
+
+    <!-- Page hero banner -->
+    <section class="bg-brand-primary pt-28 pb-12 sm:pt-32 sm:pb-16">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-brand-accent font-display italic text-lg mb-3">Swadeshi Hotels</p>
+        <h1 class="font-display text-4xl font-light text-white sm:text-5xl">
+          {contact.pageTitle as string}
+        </h1>
+        <p class="mt-4 text-brand-white/60 max-w-xl">{contact.pageDescription as string}</p>
+      </div>
+    </section>
+
+    <!-- Breadcrumbs -->
+    <Breadcrumbs items={[
+      { label: nav.home, href: getHomeUrl(locale) },
+      { label: nav.contact ?? 'Contact' },
+    ]} />
+
+    <!-- Main content -->
+    <section class="py-16 sm:py-20">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-5">
+
+          <!-- ── Contact form (3/5) ─────────────────────────────── -->
+          <div class="lg:col-span-3">
+            <div class="mb-8">
+              <h2 class="font-display text-3xl font-light text-brand-deep">
+                {contact.formTitle as string}
+              </h2>
+              <p class="mt-2 text-sm text-brand-deep/50">{contact.formSubtitle as string}</p>
+            </div>
+
+            <ContactForm client:load labels={formLabels} {locale} />
+          </div>
+
+          <!-- ── Sidebar: info + map (2/5) ─────────────────────── -->
+          <aside class="lg:col-span-2 flex flex-col gap-8">
+
+            <!-- Contact info card -->
+            <div class="rounded-2xl border border-brand-sand bg-brand-sand/30 p-7">
+              <h3 class="mb-5 text-xs font-semibold uppercase tracking-widest text-brand-accent">
+                {contact.infoTitle as string}
+              </h3>
+              <ul class="space-y-5 text-sm text-brand-deep/70">
+
+                <!-- Phone -->
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-accent/15 text-brand-accent">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-deep/40 mb-0.5">Tel.</p>
+                    <a href={`tel:${String(contact.phone).replace(/\s/g,'')}`} class="hover:text-brand-accent transition-colors font-medium">
+                      {contact.phone as string}
+                    </a>
+                  </div>
+                </li>
+
+                <!-- Email -->
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-accent/15 text-brand-accent">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-deep/40 mb-0.5">Email</p>
+                    <a href="mailto:info@swadeshi.it" class="hover:text-brand-accent transition-colors font-medium">
+                      info@swadeshi.it
+                    </a>
+                  </div>
+                </li>
+
+                <!-- Address -->
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-accent/15 text-brand-accent">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-deep/40 mb-0.5">HQ</p>
+                    <address class="not-italic whitespace-pre-line font-medium leading-relaxed">
+                      {contact.address as string}
+                    </address>
+                  </div>
+                </li>
+
+                <!-- WhatsApp -->
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a9.87 9.87 0 00-5.031 1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C2.157 6.34 6.592 1.906 12.044 1.906c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-brand-deep/40 mb-0.5">WhatsApp</p>
+                    <a
+                      href="https://wa.me/393929967671"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-brand-accent transition-colors font-medium"
+                    >
+                      +39 392 996 7671
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Map -->
+            <div class="overflow-hidden rounded-2xl border border-brand-sand h-64">
+              <HotelMap
+                client:visible
+                lat={HQ.lat}
+                lng={HQ.lng}
+                hotelName="Swadeshi S.p.A. — Napoli"
+              />
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer {locale} />
+  <FloatingWhatsApp {locale} />
+</BaseLayout>

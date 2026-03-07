@@ -21,7 +21,8 @@
     "wellness": "Wellness",
     "events": "Veranstaltungen",
     "offers": "Angebote",
-    "careers": "Karriere"
+    "careers": "Karriere",
+    "contact": "Kontakt"
   },
   "cookie": {
     "text": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern und den Website-Traffic zu analysieren. Sie können wählen, ob Sie diese akzeptieren oder ablehnen möchten.",
@@ -122,6 +123,31 @@
       "housekeeping": "Housekeeping & Instandhaltung"
     }
   },
+  "contact": {
+    "pageTitle": "Kontakt",
+    "pageDescription": "Wir sind für Sie da. Schreiben Sie uns für Buchungen, Firmenveranstaltungen, Kooperationen oder allgemeine Anfragen.",
+    "formTitle": "Nachricht senden",
+    "formSubtitle": "Wir antworten innerhalb von 24 Wertstunden.",
+    "name": "Vor- und Nachname",
+    "email": "E-Mail-Adresse",
+    "subject": "Betreff",
+    "subjects": {
+      "reservation": "Buchungsanfrage",
+      "group": "Gruppenbuchung",
+      "events": "Kongresse & Veranstaltungen",
+      "careers": "Initiativbewerbung",
+      "other": "Sonstiges"
+    },
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "success": "Nachricht gesendet!",
+    "successMsg": "Danke! Wir antworten innerhalb von 24 Stunden.",
+    "errorMsg": "Fehler beim Senden. Bitte versuchen Sie es später erneut.",
+    "required": "Pflichtfeld",
+    "infoTitle": "So erreichen Sie uns",
+    "phone": "+39 081 544 25 79",
+    "address": "Via S. Maria di Costantinopoli, 104\n80138 Neapel (NA), Italien"
+  },
   "footer": {
     "tagline": "Die Seele der Region, das Herz der Gastfreundschaft",
     "newsletter": {
@@ -177,6 +203,10 @@
     "privacy": {
       "title": "Datenschutzerklärung | Swadeshi Hotels",
       "description": "Informationen zur Verarbeitung personenbezogener Daten durch Swadeshi Hotels gemäß EU-Verordnung 2016/679 (DSGVO)."
+    },
+    "contact": {
+      "title": "Kontakt | Swadeshi Hotels",
+      "description": "Kontaktieren Sie die Swadeshi Hotels Gruppe für Buchungen, Firmenveranstaltungen, Kooperationen und allgemeine Anfragen."
     }
   }
 }

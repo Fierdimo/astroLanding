@@ -21,7 +21,8 @@
     "wellness": "Bienestar",
     "events": "Eventos",
     "offers": "Ofertas",
-    "careers": "Trabaja con nosotros"
+    "careers": "Trabaja con nosotros",
+    "contact": "Contacto"
   },
   "cookie": {
     "text": "Usamos cookies para mejorar tu experiencia y analizar el tráfico del sitio. Puedes elegir aceptarlas o rechazarlas.",
@@ -121,6 +122,31 @@
       "restaurant": "Personal de sala y bar",
       "housekeeping": "Housekeeping y Mantenimiento"
     }
+  },
+  "contact": {
+    "pageTitle": "Contáctanos",
+    "pageDescription": "Estamos aquí para ayudarte. Escríbenos para reservas, eventos corporativos, colaboraciones o consultas generales.",
+    "formTitle": "Envíanos un mensaje",
+    "formSubtitle": "Te responderemos en 24 horas hábiles.",
+    "name": "Nombre y apellidos",
+    "email": "Dirección de correo electrónico",
+    "subject": "Asunto",
+    "subjects": {
+      "reservation": "Consulta sobre una reserva",
+      "group": "Reserva de grupos",
+      "events": "Congresos y eventos",
+      "careers": "Candidatura espontánea",
+      "other": "Otro"
+    },
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "success": "¡Mensaje enviado!",
+    "successMsg": "¡Gracias! Te responderemos en 24 horas.",
+    "errorMsg": "Error al enviar. Por favor, inténtalo más tarde.",
+    "required": "Campo obligatorio",
+    "infoTitle": "Cómo contactarnos",
+    "phone": "+39 081 544 25 79",
+    "address": "Via S. Maria di Costantinopoli, 104\n80138 Nápoles (NA), Italia"
   },
   "footer": {
     "tagline": "El Alma del Territorio, el Corazón de la Hospitalidad",

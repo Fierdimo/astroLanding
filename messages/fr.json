@@ -21,7 +21,8 @@
     "wellness": "Bien-être",
     "events": "Événements",
     "offers": "Offres",
-    "careers": "Carrières"
+    "careers": "Carrières",
+    "contact": "Contact"
   },
   "cookie": {
     "text": "Nous utilisons des cookies pour améliorer votre expérience et analyser le trafic du site. Vous pouvez choisir de les accepter ou de les refuser.",
@@ -122,6 +123,31 @@
       "housekeeping": "Housekeeping et Maintenance"
     }
   },
+  "contact": {
+    "pageTitle": "Contactez-nous",
+    "pageDescription": "Nous sommes là pour vous aider. Écrivez-nous pour des réservations, événements d'entreprise, partenariats ou renseignements généraux.",
+    "formTitle": "Envoyez-nous un message",
+    "formSubtitle": "Nous vous répondrons dans les 24 heures ouvrables.",
+    "name": "Nom et prénom",
+    "email": "Adresse e-mail",
+    "subject": "Objet",
+    "subjects": {
+      "reservation": "Renseignement sur une réservation",
+      "group": "Réservation de groupe",
+      "events": "Congrès et événements",
+      "careers": "Candidature spontanée",
+      "other": "Autre"
+    },
+    "message": "Message",
+    "send": "Envoyer le message",
+    "success": "Message envoyé !",
+    "successMsg": "Merci ! Nous vous répondrons dans les 24 heures.",
+    "errorMsg": "Échec de l'envoi. Veuillez réessayer ultérieurement.",
+    "required": "Champ obligatoire",
+    "infoTitle": "Comment nous joindre",
+    "phone": "+39 081 544 25 79",
+    "address": "Via S. Maria di Costantinopoli, 104\n80138 Naples (NA), Italie"
+  },
   "footer": {
     "tagline": "L'Âme du Territoire, le Cœur de l'Hospitalité",
     "newsletter": {
@@ -177,6 +203,10 @@
     "privacy": {
       "title": "Politique de Confidentialité | Swadeshi Hotels",
       "description": "Informations sur le traitement des données personnelles par Swadeshi Hotels, conformément au Règlement UE 2016/679 (RGPD)."
+    },
+    "contact": {
+      "title": "Contactez-nous | Swadeshi Hotels",
+      "description": "Contactez le groupe Swadeshi Hotels pour des réservations, événements d'entreprise, partenariats et renseignements généraux."
     }
   }
 }

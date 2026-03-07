@@ -21,7 +21,8 @@
     "wellness": "Wellness",
     "events": "Events",
     "offers": "Offers",
-    "careers": "Careers"
+    "careers": "Careers",
+    "contact": "Contact"
   },
   "cookie": {
     "text": "We use cookies to enhance your experience and analyse site traffic. You can choose to accept or decline them.",
@@ -120,6 +121,31 @@
       "restaurant": "Restaurant & Bar Staff",
       "housekeeping": "Housekeeping & Maintenance"
     }
+  },
+  "contact": {
+    "pageTitle": "Contact Us",
+    "pageDescription": "We are here to help. Write to us for bookings, corporate events, partnerships or general enquiries.",
+    "formTitle": "Send us a message",
+    "formSubtitle": "We will reply within 24 business hours.",
+    "name": "Full name",
+    "email": "Email address",
+    "subject": "Subject",
+    "subjects": {
+      "reservation": "Booking enquiry",
+      "group": "Group booking",
+      "events": "Congresses & events",
+      "careers": "Spontaneous application",
+      "other": "Other"
+    },
+    "message": "Message",
+    "send": "Send message",
+    "success": "Message sent!",
+    "successMsg": "Thank you! We will reply within 24 hours.",
+    "errorMsg": "Failed to send. Please try again later.",
+    "required": "Required field",
+    "infoTitle": "How to reach us",
+    "phone": "+39 081 544 25 79",
+    "address": "Via S. Maria di Costantinopoli, 104\n80138 Naples (NA), Italy"
   },
   "footer": {
     "tagline": "The Soul of the Territory, the Heart of Hospitality",

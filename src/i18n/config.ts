@@ -20,6 +20,7 @@ export const PATHNAMES = {
   wellness: { it: 'wellness',      en: 'wellness', de: 'wellness', fr: 'bien-etre',  es: 'bienestar'   },
   events:   { it: 'eventi',        en: 'events',   de: 'events',   fr: 'evenements', es: 'eventos'     },
   careers:  { it: 'lavora-con-noi',en: 'careers',  de: 'karriere', fr: 'carrieres',  es: 'trabaja-con-nosotros' },
+  contact:  { it: 'contatti',      en: 'contact',  de: 'kontakt',  fr: 'contact',    es: 'contacto'    },
 } satisfies Record<string, Record<Locale, string>>;
 
 /** Returns the localized URL path for a given route and locale */
