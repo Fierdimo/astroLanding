@@ -30,29 +30,33 @@ export function buildBookingUrl(params: BookingParams): string {
     roomTypeId,
   } = params;
 
-  const url = new URL(BE_BASE_URL);
-  const p = url.searchParams;
+  const n = Math.max(1, Math.min(9, adults));
 
-  // Core parameters
-  p.set('layout', String(layoutId));
-  p.set('lang', BE_LANG_MAP[locale]);
-  p.set('currency', currency);
-  p.set('checkin', String(checkin));
-  p.set('checkout', String(checkout));
+  /**
+   * BookingExpert (PHP) requires LITERAL brackets in query params:
+   *   guesttypes[0][18177]=2   ← correct
+   *   guesttypes%5B0%5D%5B18177%5D=2  ← broken (URLSearchParams encoding)
+   *
+   * Timestamps must be Unix seconds (not milliseconds).
+   * We build the query string manually to preserve both requirements.
+   */
+  const parts: string[] = [
+    `layout=${layoutId}`,
+    `lang=${BE_LANG_MAP[locale]}`,
+    `currency=${currency}`,
+    // Convert ms → seconds (BookingExpert uses Unix timestamps in seconds)
+    `checkin=${Math.floor(checkin / 1000)}`,
+    `checkout=${Math.floor(checkout / 1000)}`,
+    // One room, N adults
+    `guesttypes[0][${BE_GUEST_TYPE_ID}]=${n}`,
+    // One age entry per adult
+    ...Array.from({ length: n }, () => `ages[0][${BE_GUEST_TYPE_ID}][]=18`),
+  ];
 
-  // Guest type: one room, N adults using BookingExpert's indexed param format
-  // guesttypes[roomIndex][guestTypeId] = count
-  p.set(`guesttypes[0][${BE_GUEST_TYPE_ID}]`, String(Math.max(1, Math.min(9, adults))));
+  if (promoCode) parts.push(`promo=${encodeURIComponent(promoCode)}`);
+  if (roomTypeId) parts.push(`roomtype=${roomTypeId}`);
 
-  // Ages array: one entry per adult (18 = adult age)
-  for (let i = 0; i < adults; i++) {
-    p.append(`ages[0][${BE_GUEST_TYPE_ID}][]`, '18');
-  }
-
-  if (promoCode) p.set('promo', promoCode);
-  if (roomTypeId) p.set('roomtype', String(roomTypeId));
-
-  return url.toString();
+  return `${BE_BASE_URL}?${parts.join('&')}`;
 }
 
 /**

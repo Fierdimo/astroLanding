@@ -24,7 +24,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Green Park Hotel',
     hotelSlug: 'green-park-hotel',
     coverImage: '/hotels/green-park-hotel/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/?layout=13835',
+    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13835',
   },
   {
     id: 'mock-2',
@@ -38,7 +38,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Porto Laconia',
     hotelSlug: 'porto-laconia',
     coverImage: '/hotels/porto-laconia/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/?layout=13836',
+    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13836',
   },
   {
     id: 'mock-3',
@@ -52,7 +52,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'La Rondinaia in Eurocongressi Hotel',
     hotelSlug: 'la-rondinaia-in-eurocongressi-hotel',
     coverImage: '/hotels/la-rondinaia-in-eurocongressi-hotel/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/?layout=13840',
+    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13840',
   },
   {
     id: 'mock-4',
@@ -66,7 +66,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Hotel Palazzo Caveja',
     hotelSlug: 'hotel-palazzo-caveja',
     coverImage: '/hotels/hotel-palazzo-caveja/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/?layout=13837',
+    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13837',
   },
   {
     id: 'mock-5',
@@ -80,7 +80,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Palace Pontedilegno Resort',
     hotelSlug: 'palace-pontedilegno-resort',
     coverImage: '/hotels/palace-pontedilegno-resort/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/?layout=13841',
+    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13841',
   },
   {
     id: 'mock-6',
@@ -94,6 +94,6 @@ export const mockOffers: Offer[] = [
     hotelName: 'Parc Hotel Posta',
     hotelSlug: 'parc-hotel-posta',
     coverImage: '/hotels/parc-hotel-posta/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/?layout=13839',
+    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13839',
   },
 ];
