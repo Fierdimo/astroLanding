@@ -1,6 +1,7 @@
 ---
 import { LOCALES, type Locale } from '@/i18n/config';
 import '@/styles/global.css';
+import SmoothScroll from '@/components/animations/SmoothScroll.astro';
 import ScrollReveal from '@/components/animations/ScrollReveal.astro';
 import { ClientRouter } from 'astro:transitions';
 import CookieBanner from '@/components/layout/CookieBanner';
@@ -133,6 +134,8 @@ const privacyHref = `/${locale}/privacy-policy`;
 
   <body class="bg-brand-white text-brand-deep antialiased overflow-x-hidden">
     <slot />
+    <!-- Smooth scroll (Lenis) — must come before ScrollReveal -->
+    <SmoothScroll />
     <!-- Global scroll-reveal animations (GSAP ScrollTrigger) -->
     <ScrollReveal />
     <!-- GDPR Cookie consent banner -->

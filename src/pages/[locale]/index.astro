@@ -12,6 +12,7 @@ import ProposalsGrid from '@/components/home/ProposalsGrid.astro';
 import OffersStrip from '@/components/home/OffersStrip.astro';
 import InstagramFeed from '@/components/home/InstagramFeed.astro';
 import RoomsCarousel from '@/components/home/RoomsCarousel.astro';
+import StatsStrip from '@/components/home/StatsStrip.astro';
 import Testimonials from '@/components/home/Testimonials.astro';
 import WebSiteJsonLd from '@/components/seo/WebSiteJsonLd.astro';
 import { mockOffers } from '@/data/mockOffers';
@@ -24,6 +25,7 @@ export function getStaticPaths() {
 const { locale } = Astro.params as { locale: Locale };
 const t = await loadMessages(locale);
 const meta = (t.metadata as Record<string, Record<string, string>>).home;
+const hero = t.hero as Record<string, string>;
 const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
 ---
 
@@ -35,7 +37,7 @@ const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
 >
   <WebSiteJsonLd slot="head" {locale} {siteOrigin} />
   <!-- Loading screen (client-only React island, no SSR flash) -->
-  <LoadingScreen client:only="react" minDuration={1000} />
+  <LoadingScreen client:only="react" minDuration={1000} tagline={hero.heroTitle} />
 
   <!-- Fixed header: transparent only on home (full-viewport hero behind it) -->
   <Header {locale} transparent={true} />
@@ -50,13 +52,16 @@ const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
     <!-- 3. Hotels marquee carousel -->
     <RoomsCarousel {locale} />
 
+    <!-- 3b. Animated stats strip -->
+    <StatsStrip {locale} />
+
     <!-- 4. Proposals grid (Hotels / Wellness / Events) -->
     <ProposalsGrid {locale} />
 
     <!-- 4. Offers strip — top 3 mock offers, populated at build time -->
     <OffersStrip {locale} offers={mockOffers.slice(0, 3)} />
 
-    <!-- 5. Guest testimonials -->
+    <!-- 5. Guest testimonials — horizontal pinned scroll -->
     <Testimonials {locale} />
 
     <!-- 6. Instagram feed -->

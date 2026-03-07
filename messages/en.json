@@ -38,7 +38,9 @@
     "ctaHotels": "Explore hotels"
   },
   "hero": {
-    "scrollHint": "Scroll"
+    "scrollHint": "Scroll",
+    "heroTitle": "The Soul of the Territory",
+    "heroSubtitle": "the Heart of Hospitality"
   },
   "home": {
     "welcomeTitle": "WELCOME TO THE SWADESHI WORLD",

@@ -1,0 +1,66 @@
+---
+/**
+ * StatsStrip — Animated counter section between RoomsCarousel and ProposalsGrid.
+ * Shows key brand metrics with scroll-triggered counting animations.
+ */
+import type { Locale } from '@/i18n/config';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const labels: Record<string, { hotels: string; guests: string; years: string; wellness: string }> = {
+  it: { hotels: 'Hotel & Resort', guests: 'Ospiti ogni anno', years: 'Anni di esperienza', wellness: 'Centri benessere' },
+  en: { hotels: 'Hotels & Resorts', guests: 'Guests per year', years: 'Years of experience', wellness: 'Wellness centres' },
+  de: { hotels: 'Hotels & Resorts', guests: 'Gäste pro Jahr', years: 'Jahre Erfahrung', wellness: 'Wellness-Zentren' },
+  fr: { hotels: 'Hôtels & Resorts', guests: 'Clients par an', years: "Années d'expérience", wellness: 'Centres bien-être' },
+  es: { hotels: 'Hoteles & Resorts', guests: 'Huéspedes al año', years: 'Años de experiencia', wellness: 'Centros de bienestar' },
+};
+
+const l = labels[locale] ?? labels.it;
+
+const stats = [
+  { value: 9,     suffix: '',   label: l.hotels },
+  { value: 150,   suffix: 'k+', label: l.guests },
+  { value: 30,    suffix: '+',  label: l.years },
+  { value: 4,     suffix: '',   label: l.wellness },
+];
+---
+
+<section class="relative overflow-hidden bg-brand-primary py-20">
+  <!-- Decorative diagonal lines -->
+  <div
+    class="pointer-events-none absolute inset-0"
+    aria-hidden="true"
+    style="background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 48px,
+      rgba(201,169,110,0.04) 48px,
+      rgba(201,169,110,0.04) 49px
+    );"
+  />
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      {stats.map(({ value, suffix, label }, i) => (
+        <div
+          class="flex flex-col items-center gap-2 text-center"
+          data-scroll-reveal
+          data-scroll-delay={String(i * 0.1)}
+        >
+          <!-- Number -->
+          <div class="font-display text-5xl sm:text-6xl font-light text-brand-white leading-none">
+            <span data-counter={String(value)} data-counter-suffix={suffix}>0</span>
+          </div>
+          <!-- Gold divider -->
+          <span class="h-px w-8 bg-brand-accent" data-scroll-line aria-hidden="true" />
+          <!-- Label -->
+          <p class="text-sm font-medium uppercase tracking-[0.25em] text-brand-white/50">{label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

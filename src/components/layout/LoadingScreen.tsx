@@ -4,9 +4,11 @@ import { gsap } from 'gsap';
 interface LoadingScreenProps {
   /** Minimum display time in ms (default: 1200) */
   minDuration?: number;
+  /** Translated tagline shown below the logo */
+  tagline?: string;
 }
 
-export default function LoadingScreen({ minDuration = 1200 }: LoadingScreenProps) {
+export default function LoadingScreen({ minDuration = 1200, tagline }: LoadingScreenProps) {
   const [visible, setVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -77,12 +79,14 @@ export default function LoadingScreen({ minDuration = 1200 }: LoadingScreenProps
       />
 
       {/* Tagline */}
-      <p
-        ref={textRef}
-        className="mt-4 text-xs tracking-[0.35em] uppercase text-brand-white/40 opacity-0 font-light"
-      >
-        L&apos;Anima del Territorio
-      </p>
+      {tagline && (
+        <p
+          ref={textRef}
+          className="mt-4 text-xs tracking-[0.35em] uppercase text-brand-white/40 opacity-0 font-light"
+        >
+          {tagline}
+        </p>
+      )}
 
       {/* Progress bar */}
       <div className="absolute bottom-0 inset-x-0 h-0.5 bg-brand-white/10">

@@ -24,6 +24,7 @@ interface Labels {
 
 interface Props {
   labels: Labels;
+  locale?: string;
 }
 
 // ── Skeleton card ──────────────────────────────────────────────────────────
@@ -130,13 +131,13 @@ function OfferCard({ offer, labels }: { offer: Offer; labels: Labels }) {
 }
 
 // ── Main island ─────────────────────────────────────────────────────────────
-export default function OffersIsland({ labels }: Props) {
+export default function OffersIsland({ labels, locale = 'it' }: Props) {
   const [offers, setOffers] = useState<Offer[]>([]);
   const [status, setStatus] = useState<'loading' | 'done' | 'error'>('loading');
   const [activeHotel, setActiveHotel] = useState<string>('all');
 
   useEffect(() => {
-    fetch('/api/offers.json')
+    fetch(`/api/offers.json?locale=${locale}`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<Offer[]>;

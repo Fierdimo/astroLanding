@@ -7,6 +7,7 @@
  * and GSAP for the scroll-hint parallax.
  */
 import HeroSliderIsland from './HeroSliderIsland';
+import HeroCanvas from '@/components/animations/HeroCanvas.astro';
 import SearchWidget from '@/components/search/SearchWidget';
 import { loadMessages } from '@/i18n/utils';
 import type { Locale } from '@/i18n/config';
@@ -49,31 +50,58 @@ const defaultSlides = [
     slides={slides ?? defaultSlides}
   />
 
-  <!-- Gradient overlay -->
+  <!-- Geometric particle canvas (animates with scroll) -->
+  <HeroCanvas />
+
+  <!-- Vignette gradient top — darkens header area -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 z-[8] h-40 bg-gradient-to-b from-brand-deep/50 to-transparent"
+    aria-hidden="true"
+  />
+
+  <!-- Gradient overlay — bottom -->
   <div class="gradient-hero-full pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+
+  <!-- Decorative diagonal accent line -->
+  <div
+    class="pointer-events-none absolute left-8 top-1/2 z-[15] hidden lg:block"
+    aria-hidden="true"
+  >
+    <div
+      class="h-32 w-px bg-gradient-to-b from-transparent via-brand-accent/50 to-transparent"
+      data-scroll-reveal
+    />
+  </div>
 
   <!-- Content -->
   <div class="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center sm:px-6">
     <!-- Eyebrow -->
     <p
-      class="mb-4 text-xs font-medium uppercase tracking-[0.35em] text-brand-accent"
+      class="mb-5 text-sm font-medium uppercase tracking-[0.4em] text-brand-accent"
       data-scroll-reveal
+      data-scroll-delay="0.15"
     >
       Swadeshi Club Hotels
     </p>
 
-    <!-- Main heading -->
+    <!-- Main heading — split-text words animation -->
     <h1
       class="font-display text-fluid-4xl font-light leading-tight text-brand-white sm:text-fluid-5xl"
-      data-scroll-reveal
-      data-scroll-delay="0.1"
+      data-split-text="words"
+      data-scroll-delay="0.05"
     >
-      L&apos;Anima del Territorio<br />
-      <em class="font-light not-italic text-brand-accent">il Cuore dell&apos;Ospitalità</em>
+      {hero.heroTitle}
     </h1>
+    <p
+      class="mt-2 font-display text-fluid-3xl font-light not-italic text-brand-accent"
+      data-split-text="words"
+      data-scroll-delay="0.2"
+    >
+      {hero.heroSubtitle}
+    </p>
 
     <!-- Search widget -->
-    <div class="mt-10 w-full max-w-2xl" data-scroll-reveal data-scroll-delay="0.2">
+    <div class="mt-10 w-full max-w-2xl" data-scroll-reveal data-scroll-delay="0.35">
       <SearchWidget
         client:load
         {locale}
@@ -84,10 +112,12 @@ const defaultSlides = [
 
     <!-- Scroll hint -->
     <div class="absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
-      <span class="block text-[10px] uppercase tracking-[0.3em] text-brand-white/40 mb-2">
+      <span class="block text-[10px] uppercase tracking-[0.3em] text-brand-white/40 mb-3">
         {hero.scrollHint}
       </span>
-      <div class="mx-auto h-8 w-px bg-gradient-to-b from-brand-white/40 to-transparent animate-bounce" />
+      <div class="mx-auto flex flex-col items-center gap-1">
+        <div class="h-10 w-px bg-gradient-to-b from-brand-white/50 to-transparent animate-scroll-line" />
+      </div>
     </div>
   </div>
 </section>

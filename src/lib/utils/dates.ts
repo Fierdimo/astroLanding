@@ -17,6 +17,7 @@ export function toBookingExpertTimestamp(date: Date): number {
   const romeOffset = getRomeOffsetMinutes(date);
   const utcMs =
     Date.UTC(year!, month! - 1, day!) - romeOffset * 60_000;
+  // BookingExpert expects ms since epoch (midnight Europe/Rome)
   return utcMs;
 }
 

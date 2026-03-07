@@ -4,6 +4,7 @@ import { hotels } from '@/data/hotels';
 import { mockOffers } from '@/data/mockOffers';
 import type { Offer } from '@/types/offer';
 import { buildBookingUrl } from '@/lib/bookingexpert/buildBookingUrl';
+import { BE_DEFAULT_LAYOUT_ID } from '@/lib/bookingexpert/types';
 import { toBookingExpertTimestamp, today, addDays } from '@/lib/utils/dates';
 
 /**
@@ -13,7 +14,11 @@ import { toBookingExpertTimestamp, today, addDays } from '@/lib/utils/dates';
  * Falls back to mock offers when BookingExpert credentials are absent.
  */
 export const prerender = false;
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ request }) => {
+  // Read locale from query param, e.g. /api/offers.json?locale=es
+  const url = new URL(request.url);
+  const locale = url.searchParams.get('locale') ?? 'it';
+
   // Try to fetch real offers from the BookingExpert group layout
   const beOffers = await fetchAvailabilityOffers(13833);
 
@@ -38,17 +43,30 @@ export const GET: APIRoute = async () => {
         hotelName: hotel.name,
         hotelSlug: hotel.slug,
         bookingUrl: buildBookingUrl({
-          layoutId: 13833,
+          layoutId: BE_DEFAULT_LAYOUT_ID,
           checkin: toBookingExpertTimestamp(today()),
           checkout: toBookingExpertTimestamp(addDays(today(), o.minLOS || 2)),
           adults: 2,
-          locale: 'it',
+          locale,
         }),
       } satisfies Offer;
     });
   } else {
-    // Fallback: mock offers so the page always shows content
-    offers = mockOffers;
+    // Fallback: mock offers with booking URLs regenerated at request time
+    offers = mockOffers.map((o) => {
+      const hotel = hotels.find((h) => h.slug === o.hotelSlug);
+      const layoutId = hotel?.layoutId ?? 13833;
+      return {
+        ...o,
+        bookingUrl: buildBookingUrl({
+          layoutId: BE_DEFAULT_LAYOUT_ID,
+          checkin: toBookingExpertTimestamp(today()),
+          checkout: toBookingExpertTimestamp(addDays(today(), o.minLOS || 2)),
+          adults: 2,
+          locale,
+        }),
+      };
+    });
   }
 
   return new Response(JSON.stringify(offers, null, 2), {

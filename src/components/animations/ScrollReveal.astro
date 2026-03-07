@@ -1,16 +1,37 @@
 ---
 /**
- * ScrollReveal — Client-side GSAP ScrollTrigger script injected once via BaseLayout.
+ * ScrollReveal — Extended GSAP ScrollTrigger animation system.
  *
- * Supported data attributes:
- *   data-scroll-reveal          → fade-up the element when it enters the viewport
- *   data-scroll-delay="0.2"     → optional delay in seconds (default 0)
- *   data-scroll-stagger         → parent: stagger-fade all direct children
- *   data-scroll-stagger-delay   → delay between each staggered child (default 0.12s)
- *   data-scroll-from-left       → slide in from the left (used on decorative lines, etc.)
- *   data-scroll-scale           → scale from 0.92 to 1 while fading in
+ * DATA ATTRIBUTES — apply to any HTML element:
  *
- * All animations fire once (no repeat on scroll-back) to avoid re-entrance flicker.
+ * Entry animations (fire once on scroll-into-view):
+ *   data-scroll-reveal              → fade + slide up
+ *   data-scroll-delay="0.2"         → delay in seconds
+ *   data-scroll-from-left           → slide from left
+ *   data-scroll-scale               → scale 0.92 → 1 + fade
+ *   data-scroll-stagger             → parent: stagger direct children
+ *   data-scroll-stagger-delay       → per-child delay (default 0.12s)
+ *   data-scroll-line                → horizontal rule: width 0 → 100%
+ *   data-split-text="words"         → split by word, animate each word up
+ *   data-split-text="chars"         → split by char, animate each char
+ *   data-clip-reveal                → clip-path wipe from right
+ *   data-clip-reveal="bottom"       → clip-path wipe from bottom
+ *   data-counter="90"               → count from 0 to N
+ *   data-counter-suffix="%"         → appended to counter value
+ *
+ * Scroll-scrub (continuous while scrolling):
+ *   data-parallax                   → translate Y at 30% scroll speed
+ *   data-parallax-speed="0.5"       → custom speed multiplier
+ *   data-scroll-rotate="30"         → rotate N degrees over section height
+ *   data-scroll-x="200"             → translate X by N px over section
+ *
+ * Interactive:
+ *   data-3d-tilt                    → CSS perspective tilt on mouse-move
+ *   data-magnetic                   → magnetic pull toward cursor
+ *
+ * Layout:
+ *   data-horizontal-scroll          → pin container + scrub horizontal track
+ *   data-horizontal-track           → inner flex row that translates
  */
 ---
 <script>
@@ -19,99 +40,303 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  // ------------------------------------------------------------------
-  // 1. Simple fade-up for every [data-scroll-reveal] element
-  // ------------------------------------------------------------------
-  const reveals = gsap.utils.toArray<HTMLElement>('[data-scroll-reveal]');
-  reveals.forEach((el) => {
-    const delay  = parseFloat(el.dataset.scrollDelay  ?? '0');
-    const fromX  = el.hasAttribute('data-scroll-from-left') ? -40 : 0;
-    const fromScale = el.hasAttribute('data-scroll-scale') ? 0.92 : 1;
+  /* ─────────────────────────────────────────────────────────────────
+   * Whole system wrapped in initAnimations() so Astro View Transitions
+   * can re-run it after every page swap via astro:page-load.
+   * ───────────────────────────────────────────────────────────────── */
+  function initAnimations() {
+    // ── Kill every existing ScrollTrigger to avoid duplicates ──────
+    ScrollTrigger.getAll().forEach((st) => st.kill());
 
-    gsap.fromTo(
-      el,
-      { opacity: 0, y: fromX === 0 ? 32 : 0, x: fromX, scale: fromScale },
-      {
-        opacity: 1,
-        y: 0,
-        x: 0,
-        scale: 1,
-        duration: 0.85,
-        delay,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          once: true,
-        },
-      }
-    );
-  });
-
-  // ------------------------------------------------------------------
-  // 2. Stagger reveals for [data-scroll-stagger] parent containers
-  // ------------------------------------------------------------------
-  const staggerParents = gsap.utils.toArray<HTMLElement>('[data-scroll-stagger]');
-  staggerParents.forEach((parent) => {
-    const staggerDelay = parseFloat(parent.dataset.scrollStaggerDelay ?? '0.12');
-    const children = Array.from(parent.querySelectorAll<HTMLElement>(':scope > *'));
-    if (!children.length) return;
-
-    gsap.fromTo(
-      children,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-        stagger: staggerDelay,
-        scrollTrigger: {
-          trigger: parent,
-          start: 'top 85%',
-          once: true,
-        },
-      }
-    );
-  });
-
-  // ------------------------------------------------------------------
-  // 3. Decorative horizontal lines: width from 0 → natural width
-  // ------------------------------------------------------------------
-  const lines = gsap.utils.toArray<HTMLElement>('[data-scroll-line]');
-  lines.forEach((el) => {
-    gsap.fromTo(
-      el,
-      { scaleX: 0, transformOrigin: 'left center' },
-      {
-        scaleX: 1,
-        duration: 1,
-        ease: 'power3.inOut',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 90%',
-          once: true,
-        },
-      }
-    );
-  });
-
-  // ------------------------------------------------------------------
-  // 4. Parallax background images: [data-parallax]
-  // Move the element at 30% the scroll speed for a depth effect.
-  // ------------------------------------------------------------------
-  const parallaxEls = gsap.utils.toArray<HTMLElement>('[data-parallax]');
-  parallaxEls.forEach((el) => {
-    const speed = parseFloat(el.dataset.parallaxSpeed ?? '0.3');
-    gsap.to(el, {
-      yPercent: speed * 100,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: el.parentElement ?? el,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true,
-      },
+    // ── Reset counter elements so they start from 0 each time ──────
+    document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
+      el.textContent = '0';
     });
+
+    // ── Restore original HTML of split-text elements ───────────────
+    // On first run we save the original HTML; on re-runs we restore it
+    // before re-splitting, so we never double-wrap spans.
+    document.querySelectorAll<HTMLElement>('[data-split-text]').forEach((el) => {
+      const saved = el.dataset.splitOriginal;
+      if (saved) {
+        el.innerHTML = saved;           // restore to pristine state
+      } else {
+        el.dataset.splitOriginal = el.innerHTML; // save for future re-runs
+      }
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 1. Simple fade-up: [data-scroll-reveal]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-scroll-reveal]').forEach((el) => {
+      const delay     = parseFloat(el.dataset.scrollDelay ?? '0');
+      const fromX     = el.hasAttribute('data-scroll-from-left') ? -40 : 0;
+      const fromScale = el.hasAttribute('data-scroll-scale') ? 0.92 : 1;
+
+      gsap.fromTo(el,
+        { opacity: 0, y: fromX === 0 ? 36 : 0, x: fromX, scale: fromScale },
+        {
+          opacity: 1, y: 0, x: 0, scale: 1,
+          duration: 0.9, delay, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        }
+      );
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 2. Stagger children: [data-scroll-stagger]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-scroll-stagger]').forEach((parent) => {
+      const stagger  = parseFloat(parent.dataset.scrollStaggerDelay ?? '0.12');
+      const children = Array.from(parent.querySelectorAll<HTMLElement>(':scope > *'));
+      if (!children.length) return;
+
+      gsap.fromTo(children,
+        { opacity: 0, y: 44 },
+        {
+          opacity: 1, y: 0,
+          duration: 0.85, ease: 'power3.out', stagger,
+          scrollTrigger: { trigger: parent, start: 'top 85%', once: true },
+        }
+      );
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 3. Horizontal rule grow: [data-scroll-line]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-scroll-line]').forEach((el) => {
+      gsap.fromTo(el,
+        { scaleX: 0, transformOrigin: 'left center' },
+        {
+          scaleX: 1, duration: 1.1, ease: 'power3.inOut',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        }
+      );
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 4. Parallax background: [data-parallax]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+      const speed = parseFloat(el.dataset.parallaxSpeed ?? '0.3');
+      gsap.to(el, {
+        yPercent: speed * 100,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el.parentElement ?? el,
+          start: 'top bottom', end: 'bottom top',
+          scrub: true,
+        },
+      });
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 5. Split-text animation: [data-split-text="words|chars"]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-split-text]').forEach((el) => {
+      const type  = el.dataset.splitText ?? 'words';
+      const delay = parseFloat(el.dataset.scrollDelay ?? '0');
+      // At this point innerHTML is always the original (restored above)
+      const rawHTML = el.innerHTML;
+
+      const wrapWords = (text: string) =>
+        text.split(/(\s+)/).map((chunk) =>
+          /^\s+$/.test(chunk)
+            ? chunk
+            : `<span class="sw-w" style="display:inline-block;overflow:hidden;vertical-align:top"><span class="sw-wi" style="display:inline-block">${chunk}</span></span>`
+        ).join('');
+
+      const wrapChars = (text: string) =>
+        text.split('').map((c) =>
+          c === ' '
+            ? '<span style="display:inline-block;width:0.28em">&nbsp;</span>'
+            : `<span class="sw-c" style="display:inline-block;overflow:hidden;vertical-align:top"><span class="sw-ci" style="display:inline-block">${c}</span></span>`
+        ).join('');
+
+      const processNode = (node: Node): string => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const txt = node.textContent ?? '';
+          return type === 'chars' ? wrapChars(txt) : wrapWords(txt);
+        }
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          const tag   = (node as HTMLElement).tagName.toLowerCase();
+          const inner = Array.from(node.childNodes).map(processNode).join('');
+          const attrs = Array.from((node as HTMLElement).attributes)
+            .map((a) => `${a.name}="${a.value}"`).join(' ');
+          return `<${tag} ${attrs}>${inner}</${tag}>`;
+        }
+        return node.textContent ?? '';
+      };
+
+      const temp = document.createElement('div');
+      temp.innerHTML = rawHTML;
+      el.innerHTML = Array.from(temp.childNodes).map(processNode).join('');
+
+      const innerClass = type === 'chars' ? '.sw-ci' : '.sw-wi';
+      const inners = el.querySelectorAll<HTMLElement>(innerClass);
+
+      if (type === 'chars') {
+        gsap.fromTo(inners,
+          { y: '115%', rotateX: -80, opacity: 0 },
+          {
+            y: '0%', rotateX: 0, opacity: 1,
+            duration: 0.75, ease: 'power4.out', stagger: 0.025, delay,
+            scrollTrigger: { trigger: el, start: 'top 87%', once: true },
+          }
+        );
+      } else {
+        gsap.fromTo(inners,
+          { y: '110%', opacity: 0 },
+          {
+            y: '0%', opacity: 1,
+            duration: 0.85, ease: 'power4.out', stagger: 0.06, delay,
+            scrollTrigger: { trigger: el, start: 'top 87%', once: true },
+          }
+        );
+      }
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 6. Clip-path reveal: [data-clip-reveal]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-clip-reveal]').forEach((el) => {
+      const dir   = el.dataset.clipReveal === 'bottom' ? 'bottom' : 'right';
+      const delay = parseFloat(el.dataset.scrollDelay ?? '0');
+      const from  = dir === 'bottom' ? 'inset(100% 0 0 0)' : 'inset(0 100% 0 0)';
+
+      gsap.fromTo(el,
+        { clipPath: from },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 1.3, ease: 'power4.inOut', delay,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        }
+      );
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 7. Counter animation: [data-counter="90"]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-counter]').forEach((el) => {
+      const target   = parseFloat(el.dataset.counter ?? '0');
+      const suffix   = el.dataset.counterSuffix ?? '';
+      const decimals = parseInt(el.dataset.counterDecimals ?? '0', 10);
+      const obj      = { val: 0 };
+
+      gsap.to(obj, {
+        val: target, duration: 2.2, ease: 'power2.out',
+        onUpdate() { el.textContent = obj.val.toFixed(decimals) + suffix; },
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      });
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 8. Scrub rotate: [data-scroll-rotate="30"]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-scroll-rotate]').forEach((el) => {
+      const deg = parseFloat(el.dataset.scrollRotate ?? '30');
+      gsap.to(el, {
+        rotation: deg, ease: 'none',
+        scrollTrigger: {
+          trigger: el.parentElement ?? el,
+          start: 'top bottom', end: 'bottom top', scrub: 1,
+        },
+      });
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 9. Scrub horizontal translate: [data-scroll-x="200"]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-scroll-x]').forEach((el) => {
+      const px = parseFloat(el.dataset.scrollX ?? '200');
+      gsap.to(el, {
+        x: px, ease: 'none',
+        scrollTrigger: {
+          trigger: el.parentElement ?? el,
+          start: 'top bottom', end: 'bottom top', scrub: 1,
+        },
+      });
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 10. 3D card tilt on mouse: [data-3d-tilt]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-3d-tilt]').forEach((el) => {
+      el.style.willChange = 'transform';
+      const intensity = parseFloat(el.dataset.tiltIntensity ?? '7');
+
+      el.addEventListener('mousemove', (e: Event) => {
+        const ev   = e as MouseEvent;
+        const rect = el.getBoundingClientRect();
+        const rotY =  ((ev.clientX - rect.left - rect.width  / 2) / rect.width)  * intensity;
+        const rotX = -((ev.clientY - rect.top  - rect.height / 2) / rect.height) * (intensity * 0.6);
+
+        gsap.to(el, {
+          rotateX: rotX, rotateY: rotY,
+          transformPerspective: 1100,
+          duration: 0.4, ease: 'power2.out', overwrite: 'auto',
+        });
+      });
+
+      el.addEventListener('mouseleave', () => {
+        gsap.to(el, {
+          rotateX: 0, rotateY: 0,
+          transformPerspective: 1100,
+          duration: 0.75, ease: 'elastic.out(1, 0.45)', overwrite: 'auto',
+        });
+      });
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 11. Magnetic hover: [data-magnetic]
+     *  → subtle scale-up + shadow lift on hover (no positional shift)
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-magnetic]').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        gsap.to(el, { scale: 1.07, duration: 0.35, ease: 'power2.out' });
+      });
+
+      el.addEventListener('mouseleave', () => {
+        gsap.to(el, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.45)' });
+      });
+    });
+
+    /* ───────────────────────────────────────────────────────────────
+     * 12. Horizontal pin + scrub: [data-horizontal-scroll]
+     * ─────────────────────────────────────────────────────────────── */
+    gsap.utils.toArray<HTMLElement>('[data-horizontal-scroll]').forEach((section) => {
+      const track = section.querySelector<HTMLElement>('[data-horizontal-track]');
+      if (!track) return;
+
+      gsap.to(track, {
+        x: () => -(track.scrollWidth - section.offsetWidth),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          pin: true,
+          scrub: 1,
+          start: 'top top',
+          end: () => `+=${track.scrollWidth - section.offsetWidth + 80}`,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
+
+    // ── Let ScrollTrigger recalculate all positions ────────────────
+    ScrollTrigger.refresh();
+  }
+
+  /* ─────────────────────────────────────────────────────────────────
+   * Lifecycle hooks for Astro View Transitions
+   * ───────────────────────────────────────────────────────────────── */
+
+  // Kill all ScrollTriggers BEFORE Astro swaps the DOM so GSAP doesn't
+  // hold stale references to old elements.
+  document.addEventListener('astro:before-swap', () => {
+    ScrollTrigger.getAll().forEach((st) => st.kill());
   });
+
+  // astro:page-load fires on both the initial page load AND after every
+  // View Transition navigation — the single source of truth.
+  document.addEventListener('astro:page-load', initAnimations);
 </script>

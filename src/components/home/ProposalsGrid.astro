@@ -41,43 +41,60 @@ const cards = [
 ];
 ---
 
-<section class="py-section bg-brand-sand" aria-labelledby="proposals-heading">
+<section class="py-section bg-brand-sand overflow-hidden" aria-labelledby="proposals-heading">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Section header -->
-    <div class="mb-12 flex flex-col items-center text-center gap-3" data-scroll-reveal>
-      <span class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent" aria-hidden="true">—</span>
+    <div class="mb-14 flex flex-col items-center text-center gap-3">
+      <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand-accent" aria-hidden="true"
+        data-scroll-reveal>—</span>
       <h2
         id="proposals-heading"
         class="font-display text-fluid-2xl font-light text-brand-deep"
+        data-split-text="words"
       >
         {home.proposalsTitle}
       </h2>
     </div>
 
-    <!-- Cards grid -->
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3" data-scroll-stagger>
-      {cards.map(({ href, image, label, cta }) => (
+    <!-- Cards grid — each card has 3D tilt + clip-reveal image -->
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-3">
+      {cards.map(({ href, image, label, cta }, i) => (
         <a
           href={href}
-          class="group relative overflow-hidden rounded-2xl aspect-[3/4] sm:aspect-[4/5] block"
+          class="group relative overflow-hidden rounded-3xl aspect-[3/4] sm:aspect-[4/5] block shadow-xl"
           aria-label={label}
+          data-3d-tilt
+          data-tilt-intensity="5"
+          data-clip-reveal="bottom"
+          data-scroll-delay={String(i * 0.14)}
+          style="transform-style: preserve-3d;"
         >
-          <!-- Background image -->
-          <img
-            src={image}
-            alt={label}
-            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="lazy"
-            decoding="async"
-            width="480"
-            height="640"
-          />
-          <!-- Gradient -->
-          <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/80 via-brand-deep/20 to-transparent" aria-hidden="true" />
+          <!-- Background image with parallax -->
+          <div class="absolute inset-0 overflow-hidden rounded-3xl">
+            <img
+              src={image}
+              alt={label}
+              class="absolute inset-0 h-[115%] w-full object-cover top-[-7.5%]"
+              data-parallax
+              data-parallax-speed="-0.12"
+              loading="lazy"
+              decoding="async"
+              width="480"
+              height="640"
+            />
+          </div>
+
+          <!-- Multi-layer gradient -->
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/90 via-brand-deep/20 to-transparent" aria-hidden="true" />
+          <div class="absolute inset-0 bg-gradient-to-br from-brand-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+
+          <!-- Gold accent border on hover -->
+          <div class="absolute inset-0 rounded-3xl ring-1 ring-brand-accent/0 group-hover:ring-brand-accent/40 transition-all duration-500" aria-hidden="true" />
+
           <!-- Text -->
-          <div class="absolute bottom-0 left-0 right-0 p-6 flex flex-col gap-2">
+          <div class="absolute bottom-0 left-0 right-0 p-7 flex flex-col gap-3 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
             <h3 class="font-display text-2xl font-light text-brand-white">{label}</h3>
-            <span class="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-brand-accent transition-gap group-hover:gap-3">
+            <span class="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-brand-accent opacity-70 group-hover:opacity-100 transition-opacity duration-300">
               {cta}
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2 6h8M6 2l4 4-4 4" />

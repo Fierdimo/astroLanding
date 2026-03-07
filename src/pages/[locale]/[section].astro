@@ -158,38 +158,167 @@ const regions = [
     {pageType === 'hotels' && (
       <div>
         <!-- Page hero -->
-        <section class="relative flex items-end bg-brand-deep py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-          <div class="absolute inset-0 opacity-20" style="background-image: url('/hero/slide-1.jpg'); background-size: cover; background-position: center;" aria-hidden="true"></div>
-          <div class="relative container mx-auto flex flex-col gap-3">
-            <p class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">Swadeshi Club Hotels</p>
-            <h1 class="font-display text-fluid-4xl font-light text-brand-white">
+        <section class="relative flex flex-col justify-end bg-brand-deep overflow-hidden" style="min-height: 42vh; padding: 3.5rem 1.5rem 0;">
+          <!-- Parallax bg -->
+          <div
+            class="absolute inset-0"
+            style="background-image: url('/hero/slide-1.jpg'); background-size: cover; background-position: center; transform: scale(1.08);"
+            data-parallax
+            data-parallax-speed="0.10"
+            aria-hidden="true"
+          ></div>
+          <!-- Gradient — heavier at bottom so it bleeds into the next section -->
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(13,31,26,1) 0%, rgba(13,31,26,0.65) 45%, rgba(13,31,26,0.15) 100%);" aria-hidden="true"></div>
+          <!-- Left vignette -->
+          <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(13,31,26,0.4) 0%, transparent 55%);" aria-hidden="true"></div>
+
+          <div class="relative container mx-auto flex flex-col gap-3 pb-6">
+            <p data-scroll-reveal class="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-accent">
+              Swadeshi Club Hotels
+            </p>
+            <h1
+              data-split-text="words"
+              class="font-display font-light text-brand-white"
+              style="font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.08; max-width: 18ch;"
+            >
               {String(hotelsT.pageTitle)}
             </h1>
-            <p class="text-brand-white/60 max-w-xl">{String(hotelsT.pageDescription)}</p>
+
+            <!-- Quick stats + description in one tight row -->
+            <div
+              data-scroll-reveal
+              data-scroll-delay="200"
+              class="flex flex-wrap items-center gap-x-6 gap-y-1"
+            >
+              {[
+                { n: hotels.length,                                           l: locale === 'es' ? 'hoteles' : locale === 'de' ? 'Hotels' : locale === 'fr' ? 'hôtels' : 'hotels' },
+                { n: 4,                                                        l: locale === 'es' ? 'regiones' : locale === 'de' ? 'Regionen' : locale === 'fr' ? 'régions' : 'regions' },
+                { n: hotels.filter(h => h.hasRelaksasiSpa).length,            l: 'SPA Relaksasi' },
+              ].map(({ n, l }) => (
+                <div class="flex items-baseline gap-1">
+                  <span class="font-display font-light text-white" style="font-size: 1.25rem; line-height: 1;">{n}</span>
+                  <span style="font-size: 0.55rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.32);">{l}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Scroll invitation: peek strip that bleeds into the card grid -->
+          <div class="relative w-full" style="height: 3.5rem; pointer-events: none;" aria-hidden="true">
+            <!-- Frosted peek — same bg as the region nav so it feels continuous -->
+            <div style="position: absolute; inset: 0; background: var(--color-brand-white); opacity: 0.06; border-radius: 1rem 1rem 0 0;"></div>
+            <!-- Animated chevron -->
+            <div
+              id="hotels-scroll-hint"
+              style="
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+              "
+            >
+              <svg width="18" height="10" viewBox="0 0 18 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.55;">
+                <path d="M1 1L9 9L17 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
           </div>
         </section>
 
-        <!-- Hotels by region -->
-        <div class="py-section container mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {regions.map(({ key, label }) => {
+        <!-- Sticky region navigation -->
+        <div class="sticky top-20 z-30 bg-brand-white/96 backdrop-blur-md border-b border-brand-sand" style="box-shadow: 0 1px 0 rgba(0,0,0,0.05);" id="region-nav">
+          <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex gap-1 overflow-x-auto py-3 scrollbar-none" aria-label="Jump to region">
+              {regions.map(({ key, label }) => (
+                <a
+                  href={`#region-${key}`}
+                  class="region-nav-link shrink-0 px-4 py-1.5 rounded-full text-[0.62rem] font-bold uppercase tracking-[0.18em] text-brand-deep/45 hover:text-brand-deep transition-colors"
+                  data-region-link={key}
+                >
+                  {label[locale] ?? label.it}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        <!-- Hotels by region: featured first + portrait grid -->
+        <div class="py-20 lg:py-28 space-y-24 lg:space-y-36 bg-brand-white" id="hotels-by-region">
+          {regions.map(({ key, label }, ri) => {
             const regionHotels = hotels.filter((h) => h.region === key);
             if (regionHotels.length === 0) return null;
+            const [featuredHotel, ...restHotels] = regionHotels;
             return (
-              <section aria-labelledby={`region-${key}`}>
-                <h2 id={`region-${key}`} class="mb-8 font-display text-fluid-2xl font-light text-brand-deep border-b border-brand-sand pb-4">
-                  {label[locale] ?? label.it}
-                </h2>
-                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {regionHotels.map((hotel) => (
-                    <HotelCard
-                      {hotel}
-                      {locale}
-                      {featureLabels}
-                      bookLabel={common.bookNow}
-                      discoverLabel={common.discoverMore}
-                    />
-                  ))}
+              <section
+                id={`region-${key}`}
+                aria-labelledby={`region-heading-${key}`}
+                class="scroll-mt-28"
+              >
+                <!-- Region heading -->
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+                  <div class="flex items-end gap-6">
+                    <div>
+                      <p
+                        data-scroll-reveal
+                        style="font-size: 0.6rem; font-weight: 700; letter-spacing: 0.38em; text-transform: uppercase; color: var(--color-brand-accent); margin-bottom: 0.4rem;"
+                      >{String(ri + 1).padStart(2, '0')}</p>
+                      <h2
+                        id={`region-heading-${key}`}
+                        data-split-text="words"
+                        class="font-display font-light text-brand-deep"
+                        style="font-size: clamp(1.9rem, 3.8vw, 3rem);"
+                      >{label[locale] ?? label.it}</h2>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-4 mb-2 ml-4">
+                      <div class="h-px w-16 lg:w-32" style="background: var(--color-brand-sand);"></div>
+                      <span style="font-size: 0.58rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(13,31,26,0.22);">
+                        {regionHotels.length}&nbsp;{regionHotels.length === 1
+                          ? (locale === 'es' ? 'hotel' : locale === 'fr' ? 'hôtel' : 'hotel')
+                          : (locale === 'es' ? 'hoteles' : locale === 'fr' ? 'hôtels' : locale === 'de' ? 'Hotels' : 'hotels')}
+                      </span>
+                    </div>
+                  </div>
                 </div>
+
+                <!-- Featured card: full container width -->
+                <div
+                  class="container mx-auto px-4 sm:px-6 lg:px-8 mb-4"
+                  data-scroll-reveal
+                >
+                  <HotelCard
+                    hotel={featuredHotel}
+                    {locale}
+                    {featureLabels}
+                    bookLabel={common.bookNow}
+                    discoverLabel={common.discoverMore}
+                    featured={true}
+                  />
+                </div>
+
+                <!-- Portrait grid for remaining hotels -->
+                {restHotels.length > 0 && (
+                  <div
+                    class="container mx-auto px-4 sm:px-6 lg:px-8"
+                  >
+                    <div
+                      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                      data-scroll-stagger
+                    >
+                      {restHotels.map((hotel) => (
+                        <HotelCard
+                          {hotel}
+                          {locale}
+                          {featureLabels}
+                          bookLabel={common.bookNow}
+                          discoverLabel={common.discoverMore}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </section>
             );
           })}
@@ -212,6 +341,7 @@ const regions = [
         <div class="py-section container mx-auto px-4 sm:px-6 lg:px-8">
           <OffersIsland
             client:visible
+            locale={locale}
             labels={{
               noOffers:   offersT.noOffers,
               minStay:    offersT.minStay,
@@ -447,3 +577,63 @@ const regions = [
   <Footer {locale} />
   <FloatingWhatsApp {locale} />
 </BaseLayout>
+
+<style>
+  /* Scroll hint chevron bounce */
+  @keyframes chevron-bounce {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0);    opacity: 0.55; }
+    50%       { transform: translate(-50%, -50%) translateY(5px);  opacity: 0.85; }
+  }
+  #hotels-scroll-hint {
+    animation: chevron-bounce 1.8s ease-in-out infinite;
+  }
+
+  /* Region nav links */
+  .region-nav-link {
+    white-space: nowrap;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .region-nav-link[data-active="true"] {
+    color: var(--color-brand-deep);
+    background-color: var(--color-brand-sand);
+  }
+
+  /* Hide scrollbar on region nav overflow */
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  /* Highlight the active region link based on scroll position */
+  function initRegionNav(): void {
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-region-link]');
+    if (!links.length) return;
+
+    const sections = Array.from(links)
+      .map((l) => document.getElementById(`region-${l.dataset.regionLink}`))
+      .filter(Boolean) as HTMLElement[];
+
+    if (!sections.length) return;
+
+    function update(): void {
+      const offset = 200;
+      let current = sections[0].id;
+      sections.forEach((sec) => {
+        if (sec.getBoundingClientRect().top <= offset) current = sec.id;
+      });
+      links.forEach((l) => {
+        l.dataset.active = `region-${l.dataset.regionLink}` === current ? 'true' : 'false';
+      });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  document.addEventListener('astro:page-load', initRegionNav);
+</script>

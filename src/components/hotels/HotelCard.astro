@@ -2,103 +2,180 @@
 import type { Hotel } from '@/types/hotel';
 import type { Locale } from '@/i18n/config';
 import { PATHNAMES } from '@/i18n/config';
+import { buildDirectHotelUrl } from '@/lib/bookingexpert/buildBookingUrl';
 
 export interface Props {
   hotel: Hotel;
   locale: Locale;
-  /** Icon labels for features (from messages.hotels.features) */
   featureLabels: Record<string, string>;
   bookLabel: string;
   discoverLabel: string;
+  /** Featured = landscape 2:1 card with always-visible text (first hotel per region) */
+  featured?: boolean;
+  /** Used for scroll-stagger sequencing */
+  index?: number;
 }
 
-const { hotel, locale, featureLabels, bookLabel, discoverLabel } = Astro.props;
+const { hotel, locale, featureLabels, bookLabel, discoverLabel, featured = false } = Astro.props;
 
 const hotelHref = `/${locale}/${PATHNAMES.hotels[locale]}/${hotel.slug}`;
-const bookHref = `https://be.bookingexpert.it/book/simple/step1?layout=${hotel.layoutId}&lang=${locale}`;
+const bookHref  = buildDirectHotelUrl({ beHotelId: hotel.beHotelId, locale });
+const tagline   = hotel.tagline[locale] ?? hotel.tagline['it'] ?? '';
 
-// Feature icon map
 const featureIcons: Record<string, string> = {
-  spa: '✦',
-  pool: '◎',
-  sea: '〜',
-  mountain: '▲',
-  congress: '⊞',
-  restaurant: '✿',
+  sea: '〜', pool: '◎', mountain: '▲', spa: '✦', congress: '⊞', restaurant: '✿',
 };
 ---
 
-<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-brand-white shadow-sm hover:shadow-xl transition-shadow duration-300">
-  <!-- Image -->
-  <a href={hotelHref} class="block overflow-hidden" aria-label={hotel.name} tabindex="-1">
-    <div class="relative aspect-[4/3] overflow-hidden">
-      <img
-        src={hotel.coverImage}
-        alt={hotel.name}
-        class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        loading="lazy"
-        decoding="async"
-        width="640"
-        height="480"
-      />
-      <!-- SPA badge -->
-      {hotel.hasRelaksasiSpa && (
-        <span class="absolute top-3 right-3 rounded-full bg-brand-deep/80 backdrop-blur-sm px-3 py-1 text-[10px] font-medium uppercase tracking-widest text-brand-accent">
-          SPA Relaksasi
-        </span>
-      )}
-    </div>
-  </a>
+<article
+  class:list={[
+    'hotel-card group relative overflow-hidden cursor-pointer',
+    featured ? 'rounded-3xl' : 'rounded-2xl',
+  ]}
+>
+  <!-- ── Aspect frame ────────────────────────────────────────────── -->
+  <div
+    class="relative overflow-hidden w-full"
+    style={featured ? 'aspect-ratio: 2/1;' : 'aspect-ratio: 3/4;'}
+  >
+    <!-- Cover image -->
+    <img
+      src={hotel.coverImage}
+      alt={hotel.name}
+      class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      loading="lazy"
+      decoding="async"
+    />
 
-  <!-- Content -->
-  <div class="flex flex-1 flex-col gap-3 p-5">
-    <!-- Location -->
-    <p class="text-xs font-medium uppercase tracking-widest text-brand-deep/40">
-      {hotel.location}
-    </p>
+    <!-- Bottom-to-top gradient (always) -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style={featured
+        ? 'background: linear-gradient(to top, rgba(13,31,26,0.97) 0%, rgba(13,31,26,0.48) 42%, rgba(13,31,26,0.06) 80%);'
+        : 'background: linear-gradient(to top, rgba(13,31,26,0.95) 0%, rgba(13,31,26,0.32) 52%, rgba(13,31,26,0.04) 100%);'}
+    ></div>
 
-    <!-- Name -->
-    <h3 class="font-display text-xl font-light leading-snug text-brand-deep">
-      <a href={hotelHref} class="hover:text-brand-accent transition-colors">
-        {hotel.name}
-      </a>
-    </h3>
-
-    <!-- Tagline -->
-    <p class="text-sm leading-relaxed text-brand-deep/60 line-clamp-2">
-      {hotel.tagline[locale] ?? hotel.tagline.it}
-    </p>
-
-    <!-- Features -->
-    {hotel.features.length > 0 && (
-      <ul class="flex flex-wrap gap-2 mt-auto pt-2" aria-label="Servizi">
-        {hotel.features.map((f) => (
-          <li>
-            <span class="inline-flex items-center gap-1 rounded-full border border-brand-sand px-2.5 py-1 text-[11px] text-brand-deep/60">
-              <span aria-hidden="true">{featureIcons[f] ?? '•'}</span>
-              {featureLabels[f] ?? f}
-            </span>
-          </li>
-        ))}
-      </ul>
+    <!-- Left vignette on featured (text readability) -->
+    {featured && (
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(to right, rgba(13,31,26,0.52) 0%, transparent 55%);"
+      ></div>
     )}
 
-    <!-- CTAs -->
-    <div class="flex items-center gap-3 pt-3 border-t border-brand-sand">
-      <a
-        href={hotelHref}
-        class="text-xs font-medium uppercase tracking-widest text-brand-primary hover:text-brand-accent transition-colors"
-      >
-        {discoverLabel}
-      </a>
-      <a
-        href={bookHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="ml-auto inline-flex items-center gap-1 rounded-full bg-brand-accent px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-deep transition-opacity hover:opacity-80"
-      >
-        {bookLabel}
-      </a>
-    </div>
-  </div>
+    <!-- Hover top shimmer -->
+    <div
+      class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+      style="background: linear-gradient(to bottom, rgba(13,31,26,0.38) 0%, transparent 45%);"
+    ></div>
+
+    <!-- Full-card link (whole image area, z-10) -->
+    <a
+      href={hotelHref}
+      class="absolute inset-0"
+      style="z-index: 10;"
+      tabindex="-1"
+      aria-label={hotel.name}
+    ></a>
+
+    <!-- Info overlay (z-15, pointer-events: none except children marked auto) -->
+    <div
+      class="absolute inset-0 flex flex-col justify-between"
+      style={`z-index: 15; pointer-events: none; padding: ${featured ? '1.5rem 2rem 2rem' : '0.9rem 1.1rem 1.1rem'};`}
+    >
+
+      <!-- TOP row: SPA badge + feature icons -->
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          {hotel.hasRelaksasiSpa && (
+            <span
+              class="inline-block rounded-full"
+              style="padding: 0.18rem 0.65rem; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; background-color: var(--color-brand-accent); color: var(--color-brand-deep);"
+            >
+              SPA Relaksasi
+            </span>
+          )}
+        </div>
+        <div class="flex items-center gap-1.5">
+          {hotel.features.slice(0, 3).map((f) => (
+            <span
+              class="flex items-center justify-center rounded-full"
+              style="width: 1.6rem; height: 1.6rem; font-size: 0.65rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.7);"
+              title={featureLabels[f] ?? f}
+              aria-label={featureLabels[f] ?? f}
+            >
+              {featureIcons[f] ?? '•'}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- BOTTOM: location, name, tagline, CTAs -->
+      <div>
+        <!-- Location -->
+        <p
+          style={`font-size: 0.6rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-bottom: ${featured ? '0.5rem' : '0.3rem'};`}
+        >
+          {hotel.location}
+        </p>
+
+        <!-- Hotel name (linked, pointer-events: auto) -->
+        <h3
+          class="font-display font-light text-white leading-tight"
+          style={featured
+            ? 'font-size: clamp(1.6rem, 3vw, 2.5rem);'
+            : 'font-size: clamp(1rem, 1.8vw, 1.3rem);'}
+        >
+          <a
+            href={hotelHref}
+            style="pointer-events: auto; text-decoration: none;"
+            class="hover:text-brand-accent transition-colors"
+          >
+            {hotel.name}
+          </a>
+        </h3>
+
+        <!-- Tagline: always on featured, hover-reveal on card -->
+        <p
+          class:list={[
+            'leading-relaxed line-clamp-2',
+            !featured && 'opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out',
+          ]}
+          style={`font-size: ${featured ? '0.88rem' : '0.72rem'}; color: rgba(255,255,255,0.55); margin-top: ${featured ? '0.6rem' : '0.4rem'}; max-width: ${featured ? '36rem' : 'none'};`}
+        >
+          {tagline}
+        </p>
+
+        <!-- CTA row: hover-reveal on card, always-on for featured -->
+        <div
+          class:list={[
+            'flex items-center gap-3',
+            !featured && 'opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out',
+          ]}
+          style={`margin-top: ${featured ? '1.1rem' : '0.6rem'}; ${!featured ? 'transition-delay: 55ms;' : ''}`}
+        >
+          <!-- Discover (visual only — whole card is already linked) -->
+          <span
+            style="pointer-events: none; color: var(--color-brand-accent); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.3rem;"
+          >
+            {discoverLabel}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+
+          <!-- Book button (pointer-events: auto, stops propagation to card link) -->
+          <a
+            href={bookHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="event.stopPropagation();"
+            style="pointer-events: auto; padding: 0.3rem 0.9rem; border-radius: 9999px; background-color: var(--color-brand-accent); color: var(--color-brand-deep); font-size: 0.58rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; flex-shrink: 0;"
+          >
+            {bookLabel}
+          </a>
+        </div>
+      </div>
+    </div><!-- /info overlay -->
+  </div><!-- /aspect frame -->
 </article>

@@ -38,7 +38,9 @@
     "ctaHotels": "Hotels entdecken"
   },
   "hero": {
-    "scrollHint": "Scrollen"
+    "scrollHint": "Scrollen",
+    "heroTitle": "Die Seele der Region",
+    "heroSubtitle": "das Herz der Gastfreundschaft"
   },
   "home": {
     "welcomeTitle": "WILLKOMMEN IN DER WELT VON SWADESHI",

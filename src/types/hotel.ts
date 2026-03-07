@@ -24,7 +24,8 @@ export type Hotel = {
   description: Record<string, string>;   // locale → string
   features: string[];                    // keys matching messages.hotels.features
   rooms?: Room[];                        // room types shown on detail page
-  layoutId: number;                      // BookingExpert layout ID
+  layoutId: number;                      // BookingExpert layout ID (B2B, group fallback)
+  beHotelId?: number;                    // BookingExpert public hotel ID (→ /book/hotel/details?hotel=XXXXX)
   hasRelaksasiSpa: boolean;
   hasCongress: boolean;
   coordinates?: { lat: number; lng: number };

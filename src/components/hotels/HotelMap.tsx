@@ -76,7 +76,7 @@ export default function HotelMap({ lat, lng, hotelName, zoom = 14 }: HotelMapPro
   return (
     <div
       ref={containerRef}
-      className="h-64 w-full rounded-xl overflow-hidden shadow-sm sm:h-80"
+      className="relative isolate h-64 w-full rounded-xl overflow-hidden shadow-sm sm:h-80"
       aria-label={`Mappa di ${hotelName}`}
       role="application"
     />

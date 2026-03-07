@@ -42,15 +42,15 @@ export function buildBookingUrl(params: BookingParams): string {
    */
   const parts: string[] = [
     `layout=${layoutId}`,
-    `lang=${BE_LANG_MAP[locale]}`,
-    `currency=${currency}`,
-    // Convert ms → seconds (BookingExpert uses Unix timestamps in seconds)
-    `checkin=${Math.floor(checkin / 1000)}`,
-    `checkout=${Math.floor(checkout / 1000)}`,
+    // ms since epoch (midnight Europe/Rome) — BookingExpert expects milliseconds
+    `checkin=${checkin}`,
+    `checkout=${checkout}`,
     // One room, N adults
     `guesttypes[0][${BE_GUEST_TYPE_ID}]=${n}`,
-    // One age entry per adult
-    ...Array.from({ length: n }, () => `ages[0][${BE_GUEST_TYPE_ID}][]=18`),
+    // One age entry per adult — no trailing [] (ages[0][18177]=18, not ages[0][18177][]=18)
+    ...Array.from({ length: n }, () => `ages[0][${BE_GUEST_TYPE_ID}]=18`),
+    `lang=${BE_LANG_MAP[locale]}`,
+    `currency=${currency}`,
   ];
 
   if (promoCode) parts.push(`promo=${encodeURIComponent(promoCode)}`);
@@ -68,4 +68,24 @@ export function buildHotelBookingUrl(
   params: Omit<BookingParams, 'layoutId'>,
 ): string {
   return buildBookingUrl({ ...params, layoutId: hotelLayoutId });
+}
+
+/**
+ * Builds a direct URL to a specific hotel's detail page on BookingExpert.
+ * Uses /book/hotel/details which works without a session (nsid).
+ * Falls back to the group /book/simple/step1 URL if beHotelId is not provided.
+ */
+export function buildDirectHotelUrl({
+  beHotelId,
+  locale,
+  currency = 'EUR',
+}: {
+  beHotelId?: number;
+  locale: string;
+  currency?: string;
+}): string {
+  if (!beHotelId) {
+    return `${BE_BASE_URL}?layout=${BE_DEFAULT_LAYOUT_ID}&lang=${BE_LANG_MAP[locale as keyof typeof BE_LANG_MAP] ?? locale}&currency=${currency}`;
+  }
+  return `https://be.bookingexpert.it/book/hotel/details?hotel=${beHotelId}&layout=${BE_DEFAULT_LAYOUT_ID}&lang=${BE_LANG_MAP[locale as keyof typeof BE_LANG_MAP] ?? locale}&currency=${currency}`;
 }

@@ -3,12 +3,28 @@
  * These realistic Italian hotel offers populate the offers page in dev / staging.
  */
 import type { Offer } from '@/types/offer';
+import { buildBookingUrl } from '@/lib/bookingexpert/buildBookingUrl';
+import { BE_DEFAULT_LAYOUT_ID } from '@/lib/bookingexpert/types';
+import { toBookingExpertTimestamp, today, addDays } from '@/lib/utils/dates';
 
 /** Returns a date string N days from now */
 function daysFromNow(n: number): string {
   const d = new Date();
   d.setDate(d.getDate() + n);
   return d.toISOString().split('T')[0]!;
+}
+
+/** Builds a group-layout BookingExpert URL for a mock offer */
+function mockBookingUrl(minLOS: number): string {
+  const checkinDate = today();
+  const checkoutDate = addDays(checkinDate, minLOS);
+  return buildBookingUrl({
+    layoutId: BE_DEFAULT_LAYOUT_ID,
+    checkin: toBookingExpertTimestamp(checkinDate),
+    checkout: toBookingExpertTimestamp(checkoutDate),
+    adults: 2,
+    locale: 'it',
+  });
 }
 
 export const mockOffers: Offer[] = [
@@ -24,7 +40,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Green Park Hotel',
     hotelSlug: 'green-park-hotel',
     coverImage: '/hotels/green-park-hotel/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13835',
+    bookingUrl: mockBookingUrl(3),
   },
   {
     id: 'mock-2',
@@ -38,7 +54,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Porto Laconia',
     hotelSlug: 'porto-laconia',
     coverImage: '/hotels/porto-laconia/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13836',
+    bookingUrl: mockBookingUrl(5),
   },
   {
     id: 'mock-3',
@@ -52,7 +68,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'La Rondinaia in Eurocongressi Hotel',
     hotelSlug: 'la-rondinaia-in-eurocongressi-hotel',
     coverImage: '/hotels/la-rondinaia-in-eurocongressi-hotel/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13840',
+    bookingUrl: mockBookingUrl(2),
   },
   {
     id: 'mock-4',
@@ -66,7 +82,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Hotel Palazzo Caveja',
     hotelSlug: 'hotel-palazzo-caveja',
     coverImage: '/hotels/hotel-palazzo-caveja/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13837',
+    bookingUrl: mockBookingUrl(5),
   },
   {
     id: 'mock-5',
@@ -80,7 +96,7 @@ export const mockOffers: Offer[] = [
     hotelName: 'Palace Pontedilegno Resort',
     hotelSlug: 'palace-pontedilegno-resort',
     coverImage: '/hotels/palace-pontedilegno-resort/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13841',
+    bookingUrl: mockBookingUrl(3),
   },
   {
     id: 'mock-6',
@@ -94,6 +110,6 @@ export const mockOffers: Offer[] = [
     hotelName: 'Parc Hotel Posta',
     hotelSlug: 'parc-hotel-posta',
     coverImage: '/hotels/parc-hotel-posta/cover.jpg',
-    bookingUrl: 'https://be.bookingexpert.it/book/simple/step1?layout=13839',
+    bookingUrl: mockBookingUrl(3),
   },
 ];

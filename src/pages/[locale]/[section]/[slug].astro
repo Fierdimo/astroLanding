@@ -149,7 +149,6 @@ const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
               client:load
               {locale}
               variant="inline"
-              layoutId={hotel.layoutId}
               labels={searchLabels}
             />
           </div>
@@ -187,6 +186,7 @@ const siteOrigin = (Astro.site ?? new URL('https://www.swadeshi.it')).origin;
       rooms={hotel.rooms}
       {locale}
       layoutId={hotel.layoutId}
+      beHotelId={hotel.beHotelId}
       hotelName={hotel.name}
     />
   )}

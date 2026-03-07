@@ -38,7 +38,9 @@
     "ctaHotels": "Esplora gli hotel"
   },
   "hero": {
-    "scrollHint": "Scorri"
+    "scrollHint": "Scorri",
+    "heroTitle": "L'Anima del Territorio",
+    "heroSubtitle": "il Cuore dell'Ospitalità"
   },
   "home": {
     "welcomeTitle": "BENVENUTO NEL MONDO SWADESHI",

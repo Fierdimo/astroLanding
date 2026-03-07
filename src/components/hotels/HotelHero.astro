@@ -2,6 +2,7 @@
 import type { Hotel } from '@/types/hotel';
 import type { Locale } from '@/i18n/config';
 import { loadMessages } from '@/i18n/utils';
+import { buildDirectHotelUrl } from '@/lib/bookingexpert/buildBookingUrl';
 
 export interface Props {
   hotel: Hotel;
@@ -14,7 +15,9 @@ const common = t.common as Record<string, string>;
 const hotelsT = t.hotels as Record<string, unknown>;
 const featureLabels = (hotelsT.features as Record<string, string>) ?? {};
 
-const bookHref = `https://be.bookingexpert.it/book/simple/step1?layout=${hotel.layoutId}&lang=${locale}`;
+// Direct link to the specific hotel on BookingExpert.
+// Falls back to group layout 13833 for hotels without a confirmed beHotelId.
+const bookHref = buildDirectHotelUrl({ beHotelId: hotel.beHotelId, locale });
 
 const featureIcons: Record<string, string> = {
   spa: '✦', pool: '◎', sea: '〜', mountain: '▲', congress: '⊞', restaurant: '✿',

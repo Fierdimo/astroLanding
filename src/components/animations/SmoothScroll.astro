@@ -1,0 +1,48 @@
+---
+/**
+ * SmoothScroll — Lenis-based smooth scrolling integrated with GSAP ScrollTrigger.
+ * Must be included ONCE, before ScrollReveal.astro, in BaseLayout.
+ *
+ * Re-initializes Lenis on every Astro View Transition (astro:page-load) so the
+ * scroll position and Lenis state are always in sync with the new page DOM.
+ */
+---
+<script>
+  import Lenis from 'lenis';
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let lenis: InstanceType<typeof Lenis> | null = null;
+
+  function initLenis() {
+    // Destroy previous instance to avoid stacking RAF loops
+    if (lenis) {
+      lenis.destroy();
+      lenis = null;
+    }
+
+    lenis = new Lenis({
+      duration: 1.4,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 2,
+    });
+
+    // Keep ScrollTrigger in sync with Lenis scroll position
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // Drive Lenis via the GSAP ticker for frame-perfect sync
+    gsap.ticker.add((time) => {
+      lenis!.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    // Expose globally so other components can call window.__lenis.stop() / .start()
+    (window as unknown as Record<string, unknown>).__lenis = lenis;
+  }
+
+  // astro:page-load fires on initial load AND after every View Transition
+  document.addEventListener('astro:page-load', initLenis);
+</script>

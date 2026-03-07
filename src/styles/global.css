@@ -13,11 +13,36 @@
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body:    'Inter', system-ui, sans-serif;
 
-  /* Fluid typography scale using clamp() */
-  --text-display: clamp(2.5rem, 6vw, 5rem);
-  --text-hero:    clamp(1.75rem, 4vw, 3.25rem);
-  --text-section: clamp(1.5rem, 3vw, 2.5rem);
-  --text-card:    clamp(1.125rem, 2vw, 1.5rem);
+  /* ── Override Tailwind default text scale ────────────────────────
+   * Bumped up across the board so text never feels tiny on any device.
+   * These replace Tailwind's built-in sizes globally.
+   * ─────────────────────────────────────────────────────────────── */
+  --text-xs:   0.8125rem;   /* 13px  → was 12px */
+  --text-sm:   0.9375rem;   /* 15px  → was 14px */
+  --text-base: 1.0625rem;   /* 17px  → was 16px */
+  --text-lg:   1.1875rem;   /* 19px  → was 18px */
+  --text-xl:   1.3125rem;   /* 21px  → was 20px */
+  --text-2xl:  1.5625rem;   /* 25px  → was 24px */
+  --text-3xl:  1.9375rem;   /* 31px  → was 30px */
+  --text-4xl:  2.3125rem;   /* 37px  → was 36px */
+
+  /* ── Fluid typography scale ──────────────────────────────────────
+   * text-fluid-{name} maps directly to Tailwind utility classes.
+   * Formula: clamp(min, preferred-vw, max)
+   * All minimums are generous enough to stay readable on 320 px screens.
+   * ────────────────────────────────────────────────────────────── */
+  --text-fluid-5xl:  clamp(3rem,    7.5vw, 6.5rem);   /* Hero principal */
+  --text-fluid-4xl:  clamp(2.5rem,  5.5vw, 5rem);     /* Hero secundario / page h1 */
+  --text-fluid-3xl:  clamp(2rem,    4vw,   3.5rem);    /* Subtítulo hero / BrandStatement h2 */
+  --text-fluid-2xl:  clamp(1.625rem,2.75vw,2.625rem);  /* Section headings */
+  --text-fluid-xl:   clamp(1.25rem, 2vw,   1.875rem);  /* Card titles / subsections */
+  --text-fluid-lg:   clamp(1.0625rem,1.5vw,1.375rem);  /* Lead / intro paragraphs */
+
+  /* Legacy aliases (keep for backward compatibility) */
+  --text-display: var(--text-fluid-5xl);
+  --text-hero:    var(--text-fluid-4xl);
+  --text-section: var(--text-fluid-2xl);
+  --text-card:    var(--text-fluid-xl);
 
   /* Spacing */
   --spacing-section: clamp(4rem, 10vw, 8rem);
@@ -38,8 +63,8 @@
     background-color: var(--color-brand-white);
     color: var(--color-brand-primary);
     font-family: var(--font-body);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.0625rem;  /* 17px — more generous base for luxury readability */
+    line-height: 1.7;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -63,6 +88,11 @@
     max-width: 100%;
     height: auto;
   }
+
+  /* Smooth 3D transform defaults */
+  * {
+    transform-style: flat;
+  }
 }
 
 /* ─── Keyframe Animations ─────────────────────────────────────────── */
@@ -79,6 +109,24 @@
 @keyframes slide-up {
   from { transform: translateY(100%); opacity: 0; }
   to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes scroll-line {
+  0%   { transform: scaleY(0) translateY(-100%); opacity: 0; }
+  40%  { transform: scaleY(1) translateY(0);     opacity: 1; }
+  80%  { transform: scaleY(1) translateY(0);     opacity: 1; }
+  100% { transform: scaleY(0) translateY(100%);  opacity: 0; }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(1deg); }
+  66%       { transform: translateY(4px) rotate(-0.5deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
 }
 
 /* ─── Utilities ────────────────────────────────────────────────────── */
@@ -139,5 +187,61 @@
   }
   .pause-on-hover:hover {
     animation-play-state: paused;
+  }
+
+  /* Hero scroll-hint line */
+  .animate-scroll-line {
+    transform-origin: top center;
+    animation: scroll-line 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Floating animation for decorative elements */
+  .animate-float {
+    animation: float-gentle 6s ease-in-out infinite;
+  }
+
+  /* Shimmer / glint effect on text */
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-brand-accent) 0%,
+      #f0d898 30%,
+      var(--color-brand-accent) 60%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* ── 3D / Perspective utilities ───────────────────────────────────── */
+  .perspective-600  { perspective: 600px; }
+  .perspective-900  { perspective: 900px; }
+  .perspective-1200 { perspective: 1200px; }
+  .perspective-2000 { perspective: 2000px; }
+
+  .preserve-3d      { transform-style: preserve-3d; }
+  .backface-hidden  { backface-visibility: hidden; }
+
+  /* Force GPU compositing on animated elements */
+  .gpu            { will-change: transform; }
+
+  /* ── Split-text base styles ─────────────────────────────────────── */
+  /* Prevent flash before JS runs */
+  [data-split-text] { overflow: hidden; }
+
+  /* ── Clip-path base — prevents FOUC ─────────────────────────────── */
+  [data-clip-reveal] { will-change: clip-path; }
+
+  /* ── Horizontal scroll section ──────────────────────────────────── */
+  [data-horizontal-scroll] {
+    position: relative;
+    overflow: hidden;
+  }
+  [data-horizontal-track] {
+    display: flex;
+    align-items: center;
+    will-change: transform;
   }
 }

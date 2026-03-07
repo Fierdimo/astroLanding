@@ -12,38 +12,55 @@ const home = t.home as Record<string, string>;
 const common = t.common as Record<string, string>;
 ---
 
-<section class="py-section bg-brand-white" aria-labelledby="brand-heading">
+<section class="py-section bg-brand-white overflow-hidden" aria-labelledby="brand-heading">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
 
       <!-- Text column -->
-      <div class="flex flex-col gap-6" data-scroll-reveal>
+      <div class="flex flex-col gap-6">
         <!-- Decorative rule -->
-        <div class="flex items-center gap-3" aria-hidden="true">
+        <div class="flex items-center gap-3" aria-hidden="true" data-scroll-reveal>
           <span class="h-px w-8 bg-brand-accent" data-scroll-line></span>
-          <span class="text-xs font-medium uppercase tracking-[0.3em] text-brand-accent">
+          <span class="text-sm font-medium uppercase tracking-[0.3em] text-brand-accent">
             Swadeshi S.p.A.
           </span>
         </div>
 
+        <!-- Split-text heading -->
         <h2
           id="brand-heading"
           class="font-display text-fluid-3xl font-light leading-tight text-brand-deep"
+          data-split-text="words"
         >
           {home.welcomeTitle}
         </h2>
 
-        <p class="font-display text-lg italic font-light text-brand-accent leading-snug">
+        <!-- Tagline fades in with delay -->
+        <p
+          class="font-display text-lg italic font-light text-brand-accent leading-snug"
+          data-scroll-reveal
+          data-scroll-delay="0.3"
+        >
           {home.brandTagline}
         </p>
 
-        <p class="text-base leading-relaxed text-brand-deep/70">
+        <!-- Body text: clip-reveal -->
+        <p
+          class="text-base leading-relaxed text-brand-deep/70"
+          data-scroll-reveal
+          data-scroll-delay="0.4"
+        >
           {home.brandBody}
         </p>
 
+        <!-- CTA: magnetic -->
         <a
           href={getLocalePath('hotels', locale)}
-          class="group inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-brand-primary hover:text-brand-accent transition-colors self-start"
+          class="group inline-flex items-center gap-2 text-base font-medium uppercase tracking-widest text-brand-primary hover:text-brand-accent transition-colors self-start"
+          data-magnetic
+          data-magnetic-strength="0.3"
+          data-scroll-reveal
+          data-scroll-delay="0.5"
         >
           {common.discoverMore}
           <svg
@@ -63,35 +80,40 @@ const common = t.common as Record<string, string>;
         </a>
       </div>
 
-      <!-- Image mosaic -->
-      <div class="grid grid-cols-2 grid-rows-2 gap-3 h-[420px]" data-scroll-reveal data-scroll-delay="0.2">
-        <div class="row-span-2 overflow-hidden rounded-2xl">
+      <!-- Image mosaic — each image clips in from a different direction -->
+      <div class="grid grid-cols-2 grid-rows-2 gap-3 h-[420px]">
+        <!-- Tall left image: clip from bottom -->
+        <div class="row-span-2 overflow-hidden rounded-2xl" data-clip-reveal="bottom">
           <img
             src="/brand/mosaic-1.jpg"
             alt="Swadeshi Hotels — Cortile interno"
-            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            class="h-full w-full object-cover scale-[1.08] hover:scale-100 transition-transform duration-700"
+            data-parallax
+            data-parallax-speed="-0.08"
             loading="lazy"
             decoding="async"
             width="400"
             height="560"
           />
         </div>
-        <div class="overflow-hidden rounded-2xl">
+        <!-- Top-right: clip from right -->
+        <div class="overflow-hidden rounded-2xl" data-clip-reveal data-scroll-delay="0.15">
           <img
             src="/brand/mosaic-2.jpg"
             alt="SPA Relaksasi"
-            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            class="h-full w-full object-cover scale-[1.08] hover:scale-100 transition-transform duration-700"
             loading="lazy"
             decoding="async"
             width="400"
             height="270"
           />
         </div>
-        <div class="overflow-hidden rounded-2xl">
+        <!-- Bottom-right: clip from right -->
+        <div class="overflow-hidden rounded-2xl" data-clip-reveal data-scroll-delay="0.3">
           <img
             src="/brand/mosaic-3.jpg"
             alt="Ristorazione"
-            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+            class="h-full w-full object-cover scale-[1.08] hover:scale-100 transition-transform duration-700"
             loading="lazy"
             decoding="async"
             width="400"

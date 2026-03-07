@@ -6,15 +6,18 @@
 import type { Room } from '@/types/hotel';
 import type { Locale } from '@/i18n/config';
 import { loadMessages } from '@/i18n/utils';
+import { buildDirectHotelUrl } from '@/lib/bookingexpert/buildBookingUrl';
 
 export interface Props {
   rooms: Room[];
   locale: Locale;
   layoutId: number;
+  beHotelId?: number;
   hotelName: string;
 }
 
-const { rooms, locale, layoutId, hotelName } = Astro.props;
+const { rooms, locale, layoutId, beHotelId, hotelName } = Astro.props;
+const bookHrefBase = buildDirectHotelUrl({ beHotelId, locale });
 const t = await loadMessages(locale);
 const common = t.common as Record<string, string>;
 const hotelsT = t.hotels as Record<string, unknown>;
@@ -47,7 +50,7 @@ const highlightIcons: Record<string, { icon: string; label: string }> = {
       data-sr-stagger="0.1"
     >
       {rooms.map((room) => {
-        const bookHref = `https://be.bookingexpert.it/book/simple/step1?layout=${layoutId}&lang=${locale}`;
+        const bookHref = bookHrefBase;
         const name = room.name[locale] ?? room.name['it'] ?? '';
 
         return (
